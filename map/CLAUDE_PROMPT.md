@@ -21,7 +21,8 @@ Je souhaite créer une map jouable continue dans Unreal Engine 5 réunissant deu
 Contraintes clés :
 - Respecte le repère de coordonnées unifié défini dans `map/MAP_SPEC.md` et `map/school/SCHOOL_AND_PATH_SPEC.md` (origine `(0, 0, 0)` au Pont Rouge Central du village ; le sentier démarre au sud-est de l'Auberge, traverse le pont de pierre devant la cascade, passe sous le torii en bois sombre et monte en lacet jusqu'au portail de l'école à `Z ≈ +1900 cm`).
 - Les intérieurs de l'école (couloir, salle de classe, bureau du directeur) doivent s'emboîter directement dans le bâtiment principal sans rupture visuelle avec la véranda extérieure (*engawa*), l'estrade et les cèdres.
+- Respecte les contraintes de collisions gameplay décrites dans `docs/MOVEMENT_SPEC.md` (section 8.2) : rampes de collision invisibles lisses sur tous les escaliers, ouvertures de portes coulissantes ≥ `150 cm × 220 cm`, et murets/clôtures franchissables en *Vault* entre `80 cm` et `150 cm`.
 - Map vide sans personnages ni UI.
 
-Commence par analyser `map/MAP_SPEC.md`, `map/school/SCHOOL_AND_PATH_SPEC.md` et les 15 images de référence, puis propose-moi un plan d'exécution étape par étape adapté à mon projet Unreal Engine 5 (World Partition / Landscape unifié + splines eau/cascade → Blockout + 15 caméras de contrôle → Kits modulaires extérieurs & intérieurs → Props & Foliage → Lighting Lumen & Water Shader) avant de lancer la construction.
+Commence par analyser `map/MAP_SPEC.md`, `map/school/SCHOOL_AND_PATH_SPEC.md`, `docs/MOVEMENT_SPEC.md` (section 8.2) et les 15 images de référence, puis propose-moi un plan d'exécution étape par étape adapté à mon projet Unreal Engine 5 (World Partition / Landscape unifié + splines eau/cascade → Blockout + 15 caméras de contrôle → Kits modulaires extérieurs & intérieurs → Props & Foliage → Lighting Lumen & Water Shader) avant de lancer la construction.
 ```

@@ -125,6 +125,10 @@ Les intérieurs sont conçus pour s'emboîter **directement dans la géométrie 
   - Lanternes suspendues et *andon* : `Emissive` chaud (`2700K`) + `PointLight` faible portée (`250–350 cm`, ombres désactivées sur les lumières secondaires pour la performance).
 - **World Partition / Streaming** :
   - La carte unifiée (Village + Chemin de montagne + Campus École + Intérieurs) s'organise idéalement en **World Partition** avec 3 cellules logiques : `Cell_Village`, `Cell_MountainTrail`, `Cell_JujutsuSchool` (+ sous-niveau ou streaming léger pour les props intérieurs).
+- **Collisions gameplay (compatibilité nanos world — cf. [`../../docs/MOVEMENT_SPEC.md`](../../docs/MOVEMENT_SPEC.md))** :
+  - **Escaliers lisses** : placer une rampe de collision invisible inclinée sur tous les escaliers (sentier de la cascade, grand escalier d'entrée, escalier du bâtiment principal, marches de l'estrade, escalier intérieur) afin d'éviter le tremblement de la caméra TPS.
+  - **Portes intérieures** : prévoir une ouverture libre minimale de **`150 cm` de large × `220 cm` de haut** sur toutes les portes coulissantes (*shoji/fusuma*) pour le passage fluide de la capsule `Character`.
+  - **Murets franchissables (*Vault*)** : garder les murets du terrain d'entraînement et les rambardes basses dans la plage **`80`–`150 cm`** avec collision simple propre.
 
 ---
 
