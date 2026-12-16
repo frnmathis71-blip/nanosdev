@@ -1,23 +1,24 @@
-# nanosdev — Monde Connecté Naruto × Jujutsu Kaisen (Unreal Engine 5)
+# nanosdev — Serveur RP *Jujutsu Kaisen* (Unreal Engine 5 + nanos world)
 
-Ce dépôt rassemble un **pack complet de 15 références visuelles 3D cohérentes** (`1344×756`, 16:9, sans personnages) et les **spécifications techniques Unreal Engine 5** pour construire un niveau ouvert continu combinant :
+Ce dépôt rassemble les **spécifications techniques Unreal Engine 5**, les **références visuelles multi-angles** et le **cahier des charges gameplay** pour construire un monde ouvert continu destiné à un **serveur RP *Jujutsu Kaisen* sur nanos world** :
 
-1. **Un village rural du Pays du Feu (univers *Naruto*)** dans une vallée traversée par une rivière principale et un canal secondaire.
-2. **Un chemin forestier de montagne** (pont de pierre, cascade, marches moussues, torii en bois sombre et lacet de falaise) reliant directement le village à l'école en hauteur.
-3. **Une École d'Exorcisme (univers *Jujutsu Kaisen*)** perchée sur un plateau boisé, avec **extérieurs complets** (portail, terrain d'entraînement, place de réunion avec estrade) et **intérieurs jouables** (couloir principal, salle de classe, bureau du directeur).
+1. **Un village rural japonais en vallée** traversé par une rivière principale et un canal secondaire.
+2. **Une forêt montagneuse verticale** entourant le village (gorge aux cascades & pont suspendu, monolithe scellé en surplomb, terrasses de bambous, sentier de crête parkour et 6 espèces d'arbres).
+3. **Un chemin forestier de montagne** (pont de pierre, cascade, marches moussues, torii en bois sombre et lacet de falaise) reliant directement le village à l'école en hauteur.
+4. **Une École d'Exorcisme (*Jujutsu Kaisen*)** perchée sur un plateau boisé, avec **extérieurs complets** (portail, terrain d'entraînement, place de réunion avec estrade) et **intérieurs jouables** (couloir principal, salle de classe, bureau du directeur).
 
-Direction artistique unifiée : **3D stylisée semi-réaliste (AAA Manga / JRPG)** sous Unreal Engine 5 (matériaux PBR patinés, eau `SingleLayerWater` transparente, végétation dense et éclairage volumétrique **Lumen** de fin d'après-midi).
+Direction artistique cible : **Thème & Architecture Manga × Rendu Réaliste Unreal Engine 5** (PBR réaliste / Megascans / Nanite / Lumen temps réel optimisé 60 FPS pour serveur RP — voir [`docs/ART_DIRECTION_UE5.md`](./docs/ART_DIRECTION_UE5.md)).
 
 ---
 
 ## Structure du dépôt
 
-- [`docs/MOVEMENT_SPEC.md`](./docs/MOVEMENT_SPEC.md) — Cahier des charges complet des **déplacements joueur & animations** (UE5 + nanos world, caméra TPS/Lock-On, double jauge Endurance/Énergie Occulte, parkour JJK, course sur l'eau et architecture Lua Client/Serveur).
+- [`docs/ART_DIRECTION_UE5.md`](./docs/ART_DIRECTION_UE5.md) — **Bible de rendu réaliste UE5** (thème manga × PBR photoréaliste, Lumen temps réel, Post-Process et budget performance serveur RP nanos world).
+- [`docs/MOVEMENT_SPEC.md`](./docs/MOVEMENT_SPEC.md) — Cahier des charges complet des **déplacements joueur & animations** (v1.1 : caméra TPS/Lock-On, double jauge Endurance/Énergie Occulte, parkour JJK, course sur l'eau, dégâts de chute, Esquive Parfaite et collisions UE5).
 - [`map/CLAUDE_PROMPT.md`](./map/CLAUDE_PROMPT.md) — Prompt prêt à copier-coller pour confier la création de la map complète à Claude dans UE5.
-- [`map/MAP_SPEC.md`](./map/MAP_SPEC.md) — Spécification complète du **Village Naruto** (coordonnées UE5, zones, splines d'eau, matériaux, éclairage).
-- [`map/references/`](./map/references/) — **6 vues 3D** du village (couverture 360° + Top-Down).
-- [`map/school/SCHOOL_AND_PATH_SPEC.md`](./map/school/SCHOOL_AND_PATH_SPEC.md) — Spécification complète du **Chemin de liaison** et de l'**École d'Exorcisme** (extérieurs + intérieurs + raccordement monde).
-- [`map/school/references/`](./map/school/references/) — **9 vues 3D** (chemin village ↔ école, campus global/Top-Down, extérieurs et intérieurs).
+- [`map/MAP_SPEC.md`](./map/MAP_SPEC.md) — Spécification complète du **Village en vallée** + [`map/references/`](./map/references/) (**6 vues 3D** 360° + Top-Down).
+- [`map/school/SCHOOL_AND_PATH_SPEC.md`](./map/school/SCHOOL_AND_PATH_SPEC.md) — Spécification du **Chemin de liaison** et de l'**École d'Exorcisme** + [`map/school/references/`](./map/school/references/) (**9 vues 3D** extérieurs + intérieurs).
+- [`map/forest/FOREST_AND_TREES_SPEC.md`](./map/forest/FOREST_AND_TREES_SPEC.md) — Spécification de la **Forêt montagneuse verticale** (5 points d'intérêt RP) et **catalogue de 6 espèces d'arbres** (dimensions, matériaux PBR, PCG/Foliage).
 
 ---
 
