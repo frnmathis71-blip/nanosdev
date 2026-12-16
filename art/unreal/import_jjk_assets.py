@@ -133,6 +133,23 @@ def glass_material():
     return mat
 
 
+SPECIAL = (('Foliage_', 'M_JJK_Foliage'), ('Waterfall', 'M_JJK_Waterfall'), ('Water', 'M_JJK_Water'))
+
+
+def parent_for(n, master):
+    """Parent d'une instance : verre, ou maîtres spéciaux créés par environment_setup.py s'ils existent déjà
+    (une réimportation ne défait donc pas le reparentage feuillage / eau / cascade)."""
+    if n == 'Glass':
+        return GLASS
+    for pre, mname in SPECIAL:
+        if n == pre or (pre.endswith('_') and n.startswith(pre)):
+            path = f'{ROOT}/Materials/{mname}'
+            if eal.does_asset_exist(path):
+                return eal.load_asset(path)
+            break
+    return master
+
+
 def material_instances(master):
     names = sorted({os.path.basename(p)[2:-len('_BC.png')] for p in glob.glob(os.path.join(ART, 'textures', 'T_*_BC.png'))})
     out = {}
@@ -140,7 +157,7 @@ def material_instances(master):
         path = f'{ROOT}/Materials/MI_{n}'
         mi = eal.load_asset(path) if eal.does_asset_exist(path) else \
             at.create_asset(f'MI_{n}', ROOT + '/Materials', unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
-        mel.set_material_instance_parent(mi, GLASS if n == 'Glass' else master)
+        mel.set_material_instance_parent(mi, parent_for(n, master))
         for slot, suf in (('BaseColor', 'BC'), ('Normal', 'N'), ('Roughness', 'R')):
             tex = eal.load_asset(f'{ROOT}/Textures/T_{n}_{suf}')
             if tex:

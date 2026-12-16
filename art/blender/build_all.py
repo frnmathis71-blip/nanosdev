@@ -17,7 +17,7 @@ sys.path.insert(0, HERE)
 
 from kit import core, textures  # noqa: E402
 from kit.registry import ASSETS  # noqa: E402
-import assets.doors, assets.props, assets.props_ext, assets.decor, assets.village, assets.path, assets.furniture, assets.school_main, assets.school_misc  # noqa: E402,F401
+import assets.doors, assets.props, assets.props_ext, assets.decor, assets.trees, assets.water, assets.village, assets.path, assets.furniture, assets.school_main, assets.school_misc  # noqa: E402,F401
 
 ART = os.path.normpath(os.path.join(HERE, '..'))
 

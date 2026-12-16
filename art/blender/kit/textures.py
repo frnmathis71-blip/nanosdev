@@ -645,6 +645,297 @@ def sudare():
     return col, np.sin(reed * np.pi) * 0.6 + cord * 0.4, 0.7 + 0 * n
 
 
+# ================================================================ nature (lot 3) : terrain, eau, écorces, feuillages
+def _wrap_img(mode='L', bg=0):
+    return Image.new(mode, (S, S), bg)
+
+
+def _wrapped(fn):
+    """Appelle fn(dx, dy) pour les 9 décalages : le dessin reste tuilable."""
+    for dx in (-S, 0, S):
+        for dy in (-S, 0, S):
+            fn(dx, dy)
+
+
+def _blades(rng, n, lmin, lmax, wmin, wmax, lean=0.4):
+    """Masque de brins (herbe, aiguilles) : intensité 0..1 par brin (tuilable)."""
+    from PIL import ImageDraw
+    img = _wrap_img('L')
+    d = ImageDraw.Draw(img)
+    for _ in range(n):
+        x, y = rng.random() * S, rng.random() * S
+        L = rng.uniform(lmin, lmax) * S
+        a = -np.pi / 2 + rng.normal(0, lean)
+        x1, y1 = x + np.cos(a) * L, y + np.sin(a) * L
+        w = max(1, int(rng.uniform(wmin, wmax) * S))
+        v = int(rng.uniform(70, 255))
+        _wrapped(lambda dx, dy: d.line([(x + dx, y + dy), (x1 + dx, y1 + dy)], fill=v, width=w))
+    return np.asarray(img, float) / 255
+
+
+def _pebbles(rng, n, rmin, rmax):
+    """Galets : (masque, hauteur bombée, teinte aléatoire par galet)."""
+    from PIL import ImageDraw
+    hm = _wrap_img('L')
+    tm = _wrap_img('L')
+    dh, dt = ImageDraw.Draw(hm), ImageDraw.Draw(tm)
+    for _ in range(n):
+        x, y = rng.random() * S, rng.random() * S
+        rx, ry = rng.uniform(rmin, rmax) * S, rng.uniform(rmin, rmax) * S * rng.uniform(0.6, 1.0)
+        tone = int(rng.uniform(40, 255))
+        for k in range(4):
+            f = 1 - k * 0.22
+            v = int(90 + 50 * k)
+            _wrapped(lambda dx, dy, f=f, v=v: dh.ellipse([x + dx - rx * f, y + dy - ry * f, x + dx + rx * f, y + dy + ry * f], fill=v))
+        _wrapped(lambda dx, dy: dt.ellipse([x + dx - rx, y + dy - ry, x + dx + rx, y + dy + ry], fill=tone))
+    h = blur(np.asarray(hm, float) / 255, 1.5)
+    return (h > 0.2).astype(float), h, np.asarray(tm, float) / 255
+
+
+def ground_grass():
+    rng = np.random.default_rng(101)
+    base = fbm(6, 80, 0.55)
+    patch = fbm(5, 220, 0.5)
+    col = colorize(base, _h('#3f5a24'), _h('#6c8638'))
+    dry = np.clip((patch - 0.55) * 4, 0, 1)
+    col = col * (1 - dry[..., None] * 0.6) + colorize(base, _h('#7d7a3e'), _h('#a39a58')) * dry[..., None] * 0.6
+    soil = np.clip((0.3 - patch) * 6, 0, 1) * (fbm(4, 20) > 0.5)
+    col = col * (1 - soil[..., None]) + colorize(base, _h('#4d3b28'), _h('#6a523a')) * soil[..., None]
+    b1 = _blades(rng, 9000, 0.008, 0.025, 0.0015, 0.003, 0.45)
+    b2 = _blades(rng, 5000, 0.006, 0.018, 0.0012, 0.0025, 0.6)
+    col = col * (1 - b1[..., None] * 0.5) + colorize(b1, _h('#5f7f2e'), _h('#9cb456')) * (b1[..., None] * 0.5)
+    col = col * (1 - b2[..., None] * 0.4)
+    h = b1 * 0.7 - b2 * 0.3 + base * 0.4 - soil * 0.3
+    return col, h, 0.82 + 0.12 * base - 0.1 * b1
+
+
+def ground_dirt():
+    rng = np.random.default_rng(102)
+    n = fbm(7, 60, 0.6)
+    col = colorize(n, _h('#5a4632'), _h('#86694a'))
+    cr = fbm(6, 30)
+    crack = np.clip(1 - np.abs(cr - 0.5) * 45, 0, 1) * (fbm(4, 120) > 0.45)
+    col = col * (1 - 0.35 * crack[..., None])
+    mask, ph, tone = _pebbles(rng, 260, 0.004, 0.012)
+    col = col * (1 - mask[..., None]) + colorize(tone, _h('#6e665c'), _h('#a59c8e')) * mask[..., None]
+    roots = _blades(rng, 60, 0.05, 0.15, 0.002, 0.005, 1.4)
+    col = col * (1 - roots[..., None] * 0.35)
+    return col, n * 0.5 + ph * 0.8 - crack * 0.4, 0.9 - 0.15 * mask
+
+
+def ground_forest():
+    rng = np.random.default_rng(103)
+    n = fbm(6, 50, 0.6)
+    col = colorize(n, _h('#2e2418'), _h('#4c3b27'))
+    nd = _blades(rng, 7000, 0.01, 0.03, 0.0012, 0.0022, 2.5)
+    col = col * (1 - nd[..., None] * 0.8) + colorize(nd, _h('#6b4a2a'), _h('#a6743e')) * (nd[..., None] * 0.8)
+    from PIL import ImageDraw
+    lf = _wrap_img('L')
+    dl = ImageDraw.Draw(lf)
+    for _ in range(500):
+        x, y, r = rng.random() * S, rng.random() * S, rng.uniform(0.006, 0.014) * S
+        v = int(rng.uniform(80, 255))
+        _wrapped(lambda dx, dy: dl.ellipse([x + dx - r, y + dy - r * 0.55, x + dx + r, y + dy + r * 0.55], fill=v))
+    leaf = np.asarray(lf, float) / 255
+    col = col * (1 - (leaf > 0)[..., None] * 0.85) + colorize(leaf, _h('#6a3b1f'), _h('#b0702e')) * ((leaf > 0)[..., None] * 0.85)
+    moss = np.clip((fbm(5, 150) - 0.62) * 6, 0, 1)
+    col = col * (1 - moss[..., None] * 0.7) + colorize(n, _h('#3b5226'), _h('#5d7a34')) * (moss[..., None] * 0.7)
+    return col, n * 0.4 + nd * 0.5 + (leaf > 0) * 0.3 + moss * 0.3, 0.85 + 0.1 * n
+
+
+def ground_gravel():
+    rng = np.random.default_rng(104)
+    n = fbm(5, 40, 0.6)
+    col = colorize(n, _h('#4f4a43'), _h('#6b655c'))
+    for (k, (a, b)) in enumerate(((0.006, 0.014), (0.004, 0.009), (0.003, 0.006))):
+        mask, ph, tone = _pebbles(rng, (450, 900, 1600)[k], a, b)
+        col = col * (1 - mask[..., None]) + colorize(tone, _h('#77726a'), _h('#b8b2a6')) * mask[..., None]
+        n = n * (1 - mask) + ph * mask
+    return col, n, 0.75 + 0.15 * fbm(4, 30)
+
+
+def ground_moss():
+    rng = np.random.default_rng(105)
+    n = fbm(7, 30, 0.62)
+    lump = fbm(4, 90, 0.5)
+    col = colorize(n * 0.6 + lump * 0.4, _h('#2f4a1c'), _h('#6f8c34'))
+    tips = _blades(rng, 6000, 0.003, 0.008, 0.0012, 0.002, 1.5)
+    col = col + tips[..., None] * 0.12
+    return col, lump * 0.7 + n * 0.3 + tips * 0.2, 0.88 + 0.08 * n
+
+
+def ground_rock():
+    """Granit stratifié de falaise (projection triplanaire dans le matériau du terrain)."""
+    x, y = grid_uv()
+    n = fbm(7, 50, 0.6)
+    warp = fbm(5, 160, 0.5)
+    strata = np.sin((y + (warp - 0.5) * 0.18) * 2 * np.pi * 7)
+    layer = np.clip(strata * 3, -1, 1) * 0.5 + 0.5
+    col = colorize(n, _h('#4e4d4a'), _h('#8a8780'))
+    col = col * (0.82 + 0.18 * layer[..., None])
+    band = colorize(fbm(4, 40), _h('#6b5f50'), _h('#8f826f'))
+    bm = np.clip((np.sin((y + (warp - 0.5) * 0.18) * 2 * np.pi * 3.5) - 0.75) * 6, 0, 1)
+    col = col * (1 - bm[..., None] * 0.5) + band * (bm[..., None] * 0.5)
+    cr = fbm(6, 14)
+    crack = np.clip(1 - np.abs(cr - 0.5) * 35, 0, 1)
+    ledge = np.clip(1 - np.abs(strata) * 12, 0, 1) * (fbm(4, 60) > 0.4)
+    col = col * (1 - 0.45 * np.maximum(crack, ledge)[..., None])
+    lich = np.clip((fbm(5, 20) - 0.7) * 8, 0, 1)
+    col = col * (1 - lich[..., None] * 0.6) + colorize(n, _h('#8a8c62'), _h('#b0ae7c')) * (lich[..., None] * 0.6)
+    h = n * 0.6 + layer * 0.5 - crack * 0.6 - ledge * 0.4
+    return col, h, 0.72 + 0.2 * n - 0.1 * lich
+
+
+def ground_macro():
+    """Variation à grande échelle (anti-répétition) : niveaux de gris autour de 0,5."""
+    n = fbm(6, 140, 0.55)
+    g = np.dstack([n, n, n]) * 0.6 + 0.2
+    return g, n, 0.5 + 0 * n
+
+
+def water():
+    """Rides d'eau (normal map tuilable) ; couleur indicative."""
+    a = fbm(6, 25, 0.55, aniso=(1.0, 2.2))
+    b = fbm(5, 60, 0.5)
+    h = a * 0.7 + b * 0.3
+    col = colorize(h, _h('#1f4d55'), _h('#2f6f73'))
+    return col, h, 0.05 + 0 * h
+
+
+def foam():
+    """Écume : filaments blancs (cellules de Voronoï) sur fond noir (masque)."""
+    cid, d1, d2 = voronoi_cells(140, seed=9)
+    edge = np.clip(1 - (d2 - d1) * 60, 0, 1)
+    n = fbm(5, 10, 0.6)
+    m = np.clip(edge * (0.5 + n) + np.clip((n - 0.6) * 3, 0, 1), 0, 1)
+    col = np.dstack([m, m, m]) * 0.92 + 0.02
+    return col, m, 0.3 + 0 * m
+
+
+def waterfall():
+    """Cascade : filets d'écume verticaux (R = densité d'écume, tuilable), utilisé par M_JJK_Waterfall."""
+    a = fbm(6, 30, 0.55, aniso=(0.06, 10.0))
+    b = fbm(5, 80, 0.5, aniso=(0.12, 6.0))
+    m = np.clip((a * 0.7 + b * 0.3 - 0.35) * 2.2, 0, 1) ** 1.4
+    col = np.dstack([m, m, m]) * 0.95 + 0.03
+    return col, a * 0.6 + b * 0.4, 0.15 + 0 * m
+
+
+def _bark(c0, c1, fiber=(0.15, 6.0), plates=False, moss=0.25, seed=0):
+    n = fbm(7, 40, 0.6, aniso=fiber)
+    col = colorize(n, _h(c0), _h(c1))
+    h = n.copy()
+    if plates:
+        cid, d1, d2 = voronoi_cells(70, seed=seed, aspect=(1.0, 0.45))
+        gap = np.clip(1 - (d2 - d1) * 35, 0, 1)
+        col = col * (1 - gap[..., None] * 0.65)
+        h = h - gap * 0.8 + (d2 - d1) * 2
+    else:
+        gr = fbm(6, 10, 0.5, aniso=(0.08, 8.0))
+        groove = np.clip(1 - np.abs(gr - 0.5) * 18, 0, 1)
+        col = col * (1 - groove[..., None] * 0.55)
+        h = h - groove * 0.7
+    m = moss_mask(moss, 70)
+    mc = colorize(fbm(4, 6), _h('#3a5224'), _h('#66843a'))
+    col = col * (1 - m[..., None] * 0.85) + mc * (m[..., None] * 0.85)
+    return col, h + m * 0.3, 0.85 + 0.1 * n
+
+
+def _foliage(kind, seed, colors, n, flower=None):
+    """Grappe de feuilles sur fond transparent (cartes de feuillage, matériau masqué) : RGBA."""
+    from PIL import ImageDraw
+    rng = np.random.default_rng(seed)
+    SS = S * 2
+    img = Image.new('RGBA', (SS, SS), (0, 0, 0, 0))
+    hm = Image.new('L', (SS, SS), 0)
+    d, dh = ImageDraw.Draw(img), ImageDraw.Draw(hm)
+    c0, c1, stem = _h(colors[0]), _h(colors[1]), tuple(int(v) for v in _h(colors[2]))
+
+    def col():
+        t = rng.random()
+        c = c0 + (c1 - c0) * t
+        return tuple(int(v) for v in c) + (255,)
+    # tige principale et rameaux
+    twigs = []
+    base = (SS * 0.5, SS * 0.98)
+    for k in range(rng.integers(9, 14)):
+        a = -np.pi / 2 + rng.uniform(-1.15, 1.15)
+        L = rng.uniform(0.55, 0.92) * SS
+        p0 = (base[0] + rng.uniform(-0.05, 0.05) * SS, base[1] - rng.uniform(0.0, 0.25) * SS)
+        p1 = (p0[0] + np.cos(a) * L, p0[1] + np.sin(a) * L)
+        d.line([base, p0, p1], fill=stem + (255,), width=int(SS * 0.006))
+        twigs.append((p0, p1, a))
+    # rameaux secondaires
+    for p0, p1, a in list(twigs):
+        for k in range(3):
+            t = rng.uniform(0.3, 0.9)
+            q0 = (p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t)
+            aa = a + rng.choice((-1, 1)) * rng.uniform(0.4, 0.9)
+            L = rng.uniform(0.12, 0.25) * SS
+            q1 = (q0[0] + np.cos(aa) * L, q0[1] + np.sin(aa) * L)
+            d.line([q0, q1], fill=stem + (255,), width=int(SS * 0.004))
+            twigs.append((q0, q1, aa))
+    for _ in range(int(n * 2.6)):
+        p0, p1, a = twigs[int(rng.integers(len(twigs)))]
+        t = rng.uniform(0.15, 1.0)
+        x, y = p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t
+        if kind == 'needle':
+            for k in range(rng.integers(6, 12)):
+                aa = a + rng.normal(0, 0.9)
+                L = rng.uniform(0.03, 0.07) * SS
+                d.line([(x, y), (x + np.cos(aa) * L, y + np.sin(aa) * L)], fill=col(), width=max(2, int(SS * 0.003)))
+        elif kind == 'scale':        # cèdre : rameaux écailleux
+            for k in range(rng.integers(4, 8)):
+                aa = a + rng.normal(0, 0.7)
+                L = rng.uniform(0.04, 0.09) * SS
+                pts = [(x + np.cos(aa) * L * s_, y + np.sin(aa) * L * s_) for s_ in np.linspace(0, 1, 6)]
+                d.line(pts, fill=col(), width=max(3, int(SS * 0.009)))
+        elif kind == 'palm':          # érable : feuille palmée à 5–7 lobes
+            r = rng.uniform(0.025, 0.045) * SS
+            lobes = int(rng.integers(5, 8))
+            rot = a + np.pi + rng.normal(0, 0.5)
+            pts = []
+            for i in range(lobes * 2):
+                ang = rot + np.pi * 2 * i / (lobes * 2)
+                rr = r if i % 2 == 0 else r * 0.38
+                pts.append((x + np.cos(ang) * rr, y + np.sin(ang) * rr))
+            d.polygon(pts, fill=col())
+        elif kind in ('oval', 'lance', 'long'):
+            L = {'oval': (0.03, 0.05), 'lance': (0.05, 0.09), 'long': (0.08, 0.16)}[kind]
+            Lx = rng.uniform(*L) * SS
+            W = Lx * {'oval': 0.45, 'lance': 0.18, 'long': 0.1}[kind]
+            aa = a + (rng.normal(0, 0.8) if kind != 'long' else rng.normal(np.pi / 2 - a, 0.25))
+            ca, sa = np.cos(aa), np.sin(aa)
+            pts = []
+            for s_ in np.linspace(0, 1, 9):
+                w_ = W * np.sin(np.pi * s_) ** 0.8
+                pts.append((x + ca * Lx * s_ - sa * w_, y + sa * Lx * s_ + ca * w_))
+            for s_ in np.linspace(1, 0, 9):
+                w_ = W * np.sin(np.pi * s_) ** 0.8
+                pts.append((x + ca * Lx * s_ + sa * w_, y + sa * Lx * s_ - ca * w_))
+            d.polygon(pts, fill=col())
+        dh.ellipse([x - 6, y - 6, x + 6, y + 6], fill=int(rng.uniform(100, 255)))
+        if flower and rng.random() < 0.12:
+            r = rng.uniform(0.01, 0.018) * SS
+            d.ellipse([x - r, y - r, x + r, y + r], fill=tuple(int(v) for v in _h(flower)) + (255,))
+    img = img.resize((S, S), Image.LANCZOS)
+    a = np.asarray(img, float) / 255
+    rgb, alpha = a[..., :3], a[..., 3]
+    # teinte un peu plus sombre au cœur de la grappe (ombrage)
+    shade = blur(alpha, 25)
+    rgb = rgb * (0.75 + 0.25 * norm01(1 - shade))[..., None]
+    h = blur(alpha, 2) * 0.8 + np.asarray(hm.resize((S, S)), float) / 255 * 0.2
+    rgba = np.dstack([rgb, (alpha > 0.45).astype(float) * 0 + np.clip((alpha - 0.3) * 3, 0, 1)])
+    return rgba, h, 0.6 + 0 * h
+
+
+def leaves_tint(c0, c1, seed=4):
+    cid, d1, d2 = voronoi_cells(600, seed=seed)
+    t = np.clip((d2 - d1) * 40, 0, 1)
+    n = fbm(5, 20, 0.6)
+    return colorize(n * 0.6 + t * 0.4, _h(c0), _h(c1)), t * 0.7 + n * 0.3, 0.75 + 0.1 * n
+
+
 def noren():
     """Rideau d'entrée (noren) indigo à blason blanc."""
     x, y = grid_uv()
@@ -739,14 +1030,40 @@ MATERIALS = {
     'Calligraphy_3':   (_calligraphy_v(62, '#e6dcc0', 2), 1.0),
     'Glass':           (glass, 2.0),
     'Sudare':          (sudare, 1.0),
+    # nature (lot 3) : terrain (tuiles en m), eau, écorces, feuillages (cartes masquées, UV 0..1)
+    'Ground_Grass':    (ground_grass, 3.0),
+    'Ground_Dirt':     (ground_dirt, 3.0),
+    'Ground_Forest':   (ground_forest, 3.0),
+    'Ground_Gravel':   (ground_gravel, 2.0),
+    'Ground_Moss':     (ground_moss, 2.5),
+    'Ground_Rock':     (ground_rock, 4.0),
+    'Ground_Macro':    (ground_macro, 40.0),
+    'Water':           (water, 4.0),
+    'Foam':            (foam, 3.0),
+    'Waterfall':       (waterfall, 4.0),
+    'Bark_Cedar':      (lambda: _bark('#4a2c1e', '#8a5a3c', fiber=(0.1, 9.0), moss=0.3), 2.0),
+    'Bark_Pine':       (lambda: _bark('#3a2f28', '#6f5e50', plates=True, moss=0.15, seed=3), 1.5),
+    'Bark_Oak':        (lambda: _bark('#4a4640', '#7a746a', fiber=(0.3, 3.0), moss=0.4), 2.0),
+    'Bark_Maple':      (lambda: _bark('#55514c', '#827c74', fiber=(0.5, 2.0), moss=0.1), 1.5),
+    'Foliage_Cedar':   (lambda: _foliage('scale', 201, ('#1f3a1c', '#4b6a2c', '#4a3020'), 260), 1.0),
+    'Foliage_Pine':    (lambda: _foliage('needle', 202, ('#1c3320', '#3f5f32', '#4a3828'), 220), 1.0),
+    'Foliage_Oak':     (lambda: _foliage('oval', 203, ('#2c4a1e', '#6a8a34', '#4a3a28'), 420), 1.0),
+    'Foliage_Maple':   (lambda: _foliage('palm', 204, ('#9c2416', '#e0662a', '#5a2a1c'), 380), 1.0),
+    'Foliage_Willow':  (lambda: _foliage('long', 205, ('#5a7a2e', '#9cb050', '#5a4a30'), 360), 1.0),
+    'Foliage_Bamboo':  (lambda: _foliage('lance', 206, ('#4a6a28', '#8aa448', '#6a7a3a'), 300), 1.0),
+    'Foliage_Bush':    (lambda: _foliage('oval', 207, ('#1e3a1e', '#3f6030', '#3a2c20'), 520, flower='#d45a7a'), 1.0),
+    'Foliage_Fern':    (lambda: _foliage('lance', 208, ('#2f5a22', '#6a9a3a', '#3a5a24'), 600), 1.0),
+    'Leaves_Dark':     (lambda: leaves_tint('#172b16', '#3a5628', 11), 1.5),
+    'Leaves_Red':      (lambda: leaves_tint('#6e1a10', '#c4502a', 12), 1.5),
+    'Leaves_Light':    (lambda: leaves_tint('#3f5a20', '#86a042', 13), 1.5),
 }
 
-NORMAL_STRENGTH = {'Plaster': 4, 'Paper': 2, 'Blackboard': 1, 'Chalk': 2}
+NORMAL_STRENGTH = {'Plaster': 4, 'Paper': 2, 'Blackboard': 1, 'Chalk': 2, 'Water': 3, 'Foam': 2, 'Waterfall': 3, 'Ground_Macro': 1}
 
 
 def save(name, col, h, rough, outdir):
     col = np.clip(col, 0, 1)
-    Image.fromarray((col * 255).astype(np.uint8)).save(os.path.join(outdir, f'T_{name}_BC.png'))
+    Image.fromarray((col * 255).astype(np.uint8), 'RGBA' if col.shape[2] == 4 else 'RGB').save(os.path.join(outdir, f'T_{name}_BC.png'))
     n = height_to_normal(norm01(h), NORMAL_STRENGTH.get(name, 8))
     Image.fromarray((n * 255).astype(np.uint8)).save(os.path.join(outdir, f'T_{name}_N.png'))
     r = np.clip(rough, 0, 1)

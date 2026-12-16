@@ -2,7 +2,7 @@
 
 Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensions en mètres (X nord-sud × Y est-ouest × Z hauteur), pivot au centre de l'emprise au niveau du sol. « Fermé » et « posé » : résultat du contrôle automatique (chaque pièce est un solide fermé ; chaque pièce touche le sol ou une autre pièce qui le touche).
 
-**133 modèles.**
+**162 modèles.**
 
 ## Village
 
@@ -171,4 +171,38 @@ Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensio
 | `SM_Door_Wood_300x300` | Vantail coulissant Wood pour ouverture 3.00 × 3.00 m (deux par porte  pose : art/doors/doors.json) | 0.06 × 1.54 × 2.92 | 496 | 1 | ✅ | [voir](previews/SM_Door_Wood_300x300_3q.jpg) |
 | `SM_Door_Wood_320x300` | Vantail coulissant Wood pour ouverture 3.20 × 3.00 m (deux par porte  pose : art/doors/doors.json) | 0.06 × 1.64 × 2.92 | 508 | 1 | ✅ | [voir](previews/SM_Door_Wood_320x300_3q.jpg) |
 | `SM_Door_Wood_360x340` | Vantail coulissant Wood pour ouverture 3.60 × 3.40 m (deux par porte  pose : art/doors/doors.json) | 0.06 × 1.84 × 3.32 | 544 | 1 | ✅ | [voir](previews/SM_Door_Wood_360x340_3q.jpg) |
+
+## Nature : arbres, sous-bois, rochers, eau (matériaux : art/unreal/environment_setup.py)
+
+| Modèle | Description | Taille (m) | Triangles | Collisions UCX | Fermé / posé | Aperçu |
+|---|---|---|---:|---:|---|---|
+| `SM_Tree_Cedar_A` | Cèdre du Japon (sugi)  h 26 m | 11.29 × 12.24 × 28.55 | 12 436 | 1 | ✅ | [voir](previews/SM_Tree_Cedar_A_3q.jpg) |
+| `SM_Tree_Oak_B` | Grand feuillu ancien (konara)  h 17 m  branches maîtresses praticables | 20.85 × 24.51 × 14.9 | 15 484 | 3 | ✅ | [voir](previews/SM_Tree_Oak_B_3q.jpg) |
+| `SM_Tree_Maple_B` | Érable du Japon rouge (momiji)  h 8 m | 8.09 × 8.19 × 8.41 | 6 208 | 1 | ✅ | [voir](previews/SM_Tree_Maple_B_3q.jpg) |
+| `SM_Tree_Pine_B` | Pin tortueux de falaise (matsu)  h 11 m  incliné | 9.84 × 9.08 × 12.37 | 3 964 | 1 | ✅ | [voir](previews/SM_Tree_Pine_B_3q.jpg) |
+| `SM_Tree_Willow_A` | Saule pleureur de berge (yanagi)  h 10 m | 9.14 × 10.76 × 9.43 | 8 268 | 1 | ✅ | [voir](previews/SM_Tree_Willow_A_3q.jpg) |
+| `SM_Tree_Bamboo_B` | Bosquet de bambous géants (mōsō)  9 chaumes de 10 à 18 m | 6.52 × 6.29 × 19.26 | 8 712 | 1 | ✅ | [voir](previews/SM_Tree_Bamboo_B_3q.jpg) |
+| `SM_Nature_Fern` | Fougère (touffe de 12 frondes)  sans collision | 1.98 × 1.88 × 1.02 | 192 | 0 | ✅ | [voir](previews/SM_Nature_Fern_3q.jpg) |
+| `SM_Nature_Bush_A` | Buisson de camélias sauvages en fleurs | 3.34 × 3.28 × 2.11 | 972 | 1 | ✅ | [voir](previews/SM_Nature_Bush_A_3q.jpg) |
+| `SM_Nature_Rock_M` | Rocher de granit 3 m | 2.51 × 2.88 × 2 | 840 | 1 | ✅ | [voir](previews/SM_Nature_Rock_M_3q.jpg) |
+| `SM_Nature_Log` | Tronc mort couché (7 m)  mousse | 7.04 × 2.38 × 1.86 | 424 | 1 | ✅ | [voir](previews/SM_Nature_Log_3q.jpg) |
+| `SM_Tree_Cedar_B` | Cèdre du Japon (sugi)  h 33 m | 14.25 × 14.65 × 35.31 | 16 932 | 1 | ✅ | [voir](previews/SM_Tree_Cedar_B_3q.jpg) |
+| `SM_Tree_Cedar_C` | Cèdre du Japon (sugi)  h 40 m | 16.48 × 13.91 × 42.3 | 20 724 | 1 | ✅ | [voir](previews/SM_Tree_Cedar_C_3q.jpg) |
+| `SM_Tree_Oak_A` | Grand feuillu ancien (konara)  h 13 m  branches maîtresses praticables | 17.27 × 19.07 × 11.94 | 11 832 | 3 | ✅ | [voir](previews/SM_Tree_Oak_A_3q.jpg) |
+| `SM_Tree_Oak_C` | Grand feuillu ancien (konara)  h 21 m  branches maîtresses praticables | 24.67 × 25.93 × 17.39 | 15 484 | 3 | ✅ | [voir](previews/SM_Tree_Oak_C_3q.jpg) |
+| `SM_Tree_Maple_A` | Érable du Japon rouge (momiji)  h 6 m | 7.48 × 6.67 × 5.82 | 3 144 | 1 | ✅ | [voir](previews/SM_Tree_Maple_A_3q.jpg) |
+| `SM_Tree_Maple_C` | Érable du Japon rouge (momiji)  h 10 m | 9.96 × 10.68 × 9.68 | 9 272 | 1 | ✅ | [voir](previews/SM_Tree_Maple_C_3q.jpg) |
+| `SM_Tree_Pine_A` | Pin tortueux de falaise (matsu)  h 8 m  incliné | 9.25 × 7.19 × 8.57 | 3 964 | 1 | ✅ | [voir](previews/SM_Tree_Pine_A_3q.jpg) |
+| `SM_Tree_Pine_C` | Pin tortueux de falaise (matsu)  h 14 m  incliné | 8.58 × 10.62 × 15.47 | 3 964 | 1 | ✅ | [voir](previews/SM_Tree_Pine_C_3q.jpg) |
+| `SM_Tree_Willow_B` | Saule pleureur de berge (yanagi)  h 13 m | 11.54 × 11.09 × 13.96 | 8 268 | 1 | ✅ | [voir](previews/SM_Tree_Willow_B_3q.jpg) |
+| `SM_Tree_Bamboo_A` | Bosquet de bambous géants (mōsō)  6 chaumes de 10 à 18 m | 5.08 × 5.66 × 18.69 | 5 808 | 1 | ✅ | [voir](previews/SM_Tree_Bamboo_A_3q.jpg) |
+| `SM_Tree_Bamboo_C` | Bosquet de bambous géants (mōsō)  12 chaumes de 10 à 18 m | 7.06 × 7.53 × 18.82 | 11 616 | 1 | ✅ | [voir](previews/SM_Tree_Bamboo_C_3q.jpg) |
+| `SM_Nature_Fern_Large` | Grande fougère des sous-bois humides | 3.36 × 3.07 × 1.58 | 192 | 0 | ✅ | [voir](previews/SM_Nature_Fern_Large_3q.jpg) |
+| `SM_Nature_Bush_B` | Grand buisson d'azalées | 5.01 × 4.93 × 3.16 | 972 | 1 | ✅ | [voir](previews/SM_Nature_Bush_B_3q.jpg) |
+| `SM_Nature_Stump` | Souche moussue | 2.33 × 2.29 × 1.93 | 404 | 1 | ✅ | [voir](previews/SM_Nature_Stump_3q.jpg) |
+| `SM_Nature_Rock_S` | Rocher de granit 1 6 m | 1.34 × 1.53 × 1.07 | 840 | 1 | ✅ | [voir](previews/SM_Nature_Rock_S_3q.jpg) |
+| `SM_Nature_Rock_L` | Gros bloc de granit 6 m | 5.02 × 5.75 × 4 | 840 | 1 | ✅ | [voir](previews/SM_Nature_Rock_L_3q.jpg) |
+| `SM_Water_Plane_20m` | Plan d'eau 20 × 20 m (surface à Z = 0  à mettre à l'échelle pour rivières et bassins) | 20 × 20 × 0.05 | 12 | 0 | ✅ | [voir](previews/SM_Water_Plane_20m_3q.jpg) |
+| `SM_Water_Fall_A` | Cascade 6 m de large  12 m de haut (pied à Z = 0  chute vers +X) | 4.9 × 7.6 × 12.13 | 60 | 0 | ✅ | [voir](previews/SM_Water_Fall_A_3q.jpg) |
+| `SM_Water_Fall_B` | Cascade étroite de falaise  3 m de large  25 m de haut | 6.2 × 4.6 × 25.13 | 60 | 0 | ✅ | [voir](previews/SM_Water_Fall_B_3q.jpg) |
 
