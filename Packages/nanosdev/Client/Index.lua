@@ -28,3 +28,6 @@ HUD:Subscribe("Ready", function()
 	HUD_SetHealth(NANOSDEV.HEALTH_MAX, NANOSDEV.HEALTH_MAX)
 	HUD_SetEnergy(NANOSDEV.ENERGY_MAX, NANOSDEV.ENERGY_MAX)
 end)
+
+-- Déplacements du personnage (docs/MOVEMENT_SPEC.md)
+Package.Require("movement/Index.lua")

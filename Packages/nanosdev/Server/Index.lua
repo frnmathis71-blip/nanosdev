@@ -25,3 +25,6 @@ Player.Subscribe("Destroy", function(player)
 end)
 
 Console.Log("[nanosdev] serveur chargé, version " .. NANOSDEV.VERSION)
+
+-- Déplacements du personnage (docs/MOVEMENT_SPEC.md)
+Package.Require("movement/Index.lua")

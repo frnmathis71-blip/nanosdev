@@ -11,3 +11,6 @@ NANOSDEV = {
 	HEALTH_MAX = 100,
 	ENERGY_MAX = 100,
 }
+
+-- Déplacements du personnage (docs/MOVEMENT_SPEC.md)
+Package.Require("movement/Index.lua")
