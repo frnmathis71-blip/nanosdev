@@ -1941,17 +1941,22 @@
  "SM_School_Main": {
   "group": "school",
   "desc": "Bâtiment principal : grand temple sur pilotis 54 × 78 m, 6 niveaux de 4,2 m, galeries derrière une forêt de piliers, balcon de couronnement, toit irimoya, 2 sous-sols",
-  "tris": 295888,
-  "shells": 11005,
-  "ucx": 1026,
+  "tris": 296240,
+  "shells": 10917,
+  "ucx": 1070,
   "materials": [
+   "Bamboo",
+   "Glass",
+   "Lacquer_Red",
    "Paper",
    "Paving",
    "Plaster",
    "Roof_Slate",
    "Roof_Slate_Pan",
+   "Rope",
    "Stone",
    "Stone_Clean",
+   "Sudare",
    "Wood_Dark",
    "Wood_Floor",
    "Wood_Raw"
@@ -1974,7 +1979,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Main.fbx",
-  "fbx_bytes": 10133276,
+  "fbx_bytes": 10270524,
   "preview": "previews/SM_School_Main_3q.jpg"
  },
  "SM_School_Main_Furniture": {
@@ -2040,7 +2045,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Main_Furniture.fbx",
-  "fbx_bytes": 17702636,
+  "fbx_bytes": 17702588,
   "preview": "previews/SM_School_Main_Furniture_3q.jpg"
  },
  "SM_School_Gym": {

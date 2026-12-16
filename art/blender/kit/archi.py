@@ -109,7 +109,7 @@ def _fill_opening(m, M, o, t, ft, fmat):
     w = u1 - u0
     # linteau et appui sur toute la largeur (portent le mur au-dessus)
     m.box((u0 - 0.02, -ft / 2, v1), (u1 + 0.02, ft / 2, v1 + 0.10), fmat, M=M, bevel=0.01)
-    if k in ('window', 'shoji', 'bars', 'round'):
+    if k in ('window', 'shoji', 'bars', 'round', 'glazed'):
         m.box((u0 - 0.02, -ft / 2 - 0.02, v0 - 0.08), (u1 + 0.02, ft / 2 + 0.02, v0), fmat, M=M, bevel=0.01)
     if k == 'window' or k == 'shoji':
         _lattice(m, M, u0, u1, v0, v1, 0.0, fmat, pane=True, cell=0.28 if k == 'window' else 0.33)
@@ -121,11 +121,46 @@ def _fill_opening(m, M, o, t, ft, fmat):
         m.box((u0, -t / 2 + 0.01, v0), (u1, -t / 2 + 0.02, v1), 'Paper', M=M)
     elif k == 'round':
         _round_window(m, M, u0, u1, v0, v1, t, fmat)
+    elif k == 'glazed':
+        _glazed(m, M, o, t, fmat)
     elif k == 'door':
         # rails du haut (kamoi) : les vantaux coulissants sont des modèles séparés (SM_Door_*)
         m.box((u0 - 0.02, -ft / 2 + 0.01, v1 - 0.05), (u1 + 0.02, ft / 2 - 0.01, v1), fmat, M=M)
         # seuil
         m.box((u0, -ft / 2, v0), (u1, ft / 2, v0 + 0.025), fmat, M=M)
+
+
+def _glazed(m, M, o, t, fmat):
+    """Fenêtre vitrée à deux châssis coulissants (garasu-do) + store de bambou (sudare) côté intérieur,
+    descendu à mi-hauteur ou au quart de la fenêtre (o['blind'] = 0.5 / 0.25, sinon tiré au hasard)."""
+    u0, u1, v0, v1 = o['u0'], o['u1'], o['z0'], o['z1']
+    w, h = u1 - u0, v1 - v0
+    um = (u0 + u1) / 2
+    for (a, b, off) in ((u0, um + 0.03, 0.025), (um - 0.03, u1, -0.025)):
+        fr = 0.05
+        m.box((a, off - 0.02, v0), (a + fr, off + 0.02, v1), fmat, M=M, grain=2)
+        m.box((b - fr, off - 0.02, v0), (b, off + 0.02, v1), fmat, M=M, grain=2)
+        m.box((a + fr, off - 0.02, v0), (b - fr, off + 0.02, v0 + 0.08), fmat, M=M)
+        m.box((a + fr, off - 0.02, v1 - fr), (b - fr, off + 0.02, v1), fmat, M=M)
+        m.box((a + fr, off - 0.003, v0 + 0.08), (b - fr, off + 0.003, v1 - fr), 'Glass', M=M)
+        # petits bois : traverse au tiers, montant au milieu de la partie haute
+        zt = v0 + h * 0.36
+        m.box((a + fr, off - 0.012, zt), (b - fr, off + 0.012, zt + 0.03), fmat, M=M)
+        m.box(((a + b) / 2 - 0.012, off - 0.012, zt + 0.03), ((a + b) / 2 + 0.012, off + 0.012, v1 - fr), fmat, M=M, grain=2)
+    m.collision_box((um, 0.0, (v0 + v1) / 2), (w, 0.1, h), M=M)
+    f = o.get('blind')
+    if f is None:
+        rng = np.random.default_rng(int(abs(u0) * 1013 + abs(v0) * 97 + abs(M[0, 3]) * 31 + abs(M[1, 3]) * 17))
+        f = 0.5 if rng.random() < 0.5 else 0.25
+    vi = -t / 2 - 0.035
+    zh = v1 - 0.09
+    m.box((u0 - 0.06, vi - 0.03, zh), (u1 + 0.06, vi + 0.035, v1 + 0.02), fmat, M=M, bevel=0.008)
+    zb = v1 - 0.09 - f * h
+    m.box((u0 - 0.03, vi - 0.005, zb), (u1 + 0.03, vi + 0.005, zh), 'Sudare', M=M, grain=1)
+    m.box((u0 - 0.04, vi - 0.015, zb - 0.03), (u1 + 0.04, vi + 0.015, zb), 'Bamboo', M=M, grain=0)
+    for uc in (u0 + 0.3, u1 - 0.3):
+        m.box((uc - 0.006, vi - 0.02, zb - 0.03), (uc + 0.006, vi - 0.008, zh), 'Rope', M=M, grain=2)
+        m.box((uc - 0.015, vi - 0.03, zb - 0.16), (uc + 0.015, vi - 0.008, zb - 0.03), 'Lacquer_Red', M=M)
 
 
 def _lattice(m, M, u0, u1, v0, v1, yc, fmat, pane=True, cell=0.3, depth=0.05, bar=0.025):

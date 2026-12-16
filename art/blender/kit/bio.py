@@ -63,6 +63,9 @@ def material(name):
         nt.links.new(nmap.outputs['Normal'], bsdf.inputs['Normal'])
     if name == 'Paper':
         bsdf.inputs['Transmission Weight'].default_value = 0.3
+    if name == 'Glass':
+        bsdf.inputs['Transmission Weight'].default_value = 1.0
+        bsdf.inputs['IOR'].default_value = 1.05
     return m
 
 

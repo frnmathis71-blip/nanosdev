@@ -139,7 +139,7 @@ def _base(m):
     E = 1.2
     A.slab(m, -GX - E, GX + E, -GY - E, GY + E, -0.6, -0.04, 'Stone', holes=holes())
     A.slab(m, -GX + 0.4, GX - 0.4, -GY + 0.4, GY - 0.4, -0.04, 0.0, 'Wood_Floor', holes=holes(), col=False)
-    _rect_walls(m, GX, GY, -0.04, FH - SLAB, 0.8, GF_DOORS, wkind='bars', sill=1.2, wh=1.6, frame=False, mat='Stone')
+    _rect_walls(m, GX, GY, -0.04, FH - SLAB, 0.8, GF_DOORS, wkind='glazed', sill=0.94, wh=2.0, frame=False, mat='Stone')
     # encadrement monumental de l'entrée principale
     for s in (-1, 1):
         m.box((-GX - 0.75, s * 3.45 - 0.45, -0.04), (-GX + 0.45, s * 3.45 + 0.45, FH - SLAB), W, bevel=0.03)
@@ -431,7 +431,7 @@ LEVEL_DOORS = {
 def level_openings(k):
     """Portes et fenêtres des murs du niveau k au format Room : [(axe, c, u, demi-largeur)] (faces intérieures)."""
     if k == 0:
-        hx, hy, t, dd, sill, wh = GX, GY, 0.8, LEVEL_DOORS['GF'], 1.2, 1.6
+        hx, hy, t, dd, sill, wh = GX, GY, 0.8, LEVEL_DOORS['GF'], 0.94, 2.0
     elif k == NL - 1:
         hx, hy, t, dd, sill, wh = GX, GY, 0.32, LEVEL_DOORS['TOP'], 0.9, 2.3
     else:

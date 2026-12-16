@@ -23,6 +23,7 @@ NANITE_MIN_TRIS = 20000
 at = unreal.AssetToolsHelpers.get_asset_tools()
 eal = unreal.EditorAssetLibrary
 mel = unreal.MaterialEditingLibrary
+GLASS = None
 
 
 def import_textures():
@@ -101,6 +102,37 @@ def master_material():
     return mat
 
 
+def glass_material():
+    """Matériau maître translucide pour les vitres (MI_Glass) : teinte, opacité, rugosité réglables."""
+    path = ROOT + '/Materials/M_JJK_Glass'
+    if eal.does_asset_exist(path):
+        mat = eal.load_asset(path)
+        mel.delete_all_material_expressions(mat)
+    else:
+        mat = at.create_asset('M_JJK_Glass', ROOT + '/Materials', unreal.Material, unreal.MaterialFactoryNew())
+    mat.set_editor_property('blend_mode', unreal.BlendMode.BLEND_TRANSLUCENT)
+    mat.set_editor_property('translucency_lighting_mode', unreal.TranslucencyLightingMode.TLM_SURFACE)
+    mat.set_editor_property('two_sided', True)
+    col = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -500, -200)
+    col.set_editor_property('parameter_name', 'Tint')
+    col.set_editor_property('default_value', unreal.LinearColor(0.72, 0.8, 0.78, 1))
+    op = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -500, 0)
+    op.set_editor_property('parameter_name', 'Opacity')
+    op.set_editor_property('default_value', 0.18)
+    rg = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -500, 150)
+    rg.set_editor_property('parameter_name', 'Roughness')
+    rg.set_editor_property('default_value', 0.05)
+    sp = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -500, 300)
+    sp.set_editor_property('r', 0.9)
+    mel.connect_material_property(col, '', unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(op, '', unreal.MaterialProperty.MP_OPACITY)
+    mel.connect_material_property(rg, '', unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.connect_material_property(sp, '', unreal.MaterialProperty.MP_SPECULAR)
+    mel.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    return mat
+
+
 def material_instances(master):
     names = sorted({os.path.basename(p)[2:-len('_BC.png')] for p in glob.glob(os.path.join(ART, 'textures', 'T_*_BC.png'))})
     out = {}
@@ -108,11 +140,15 @@ def material_instances(master):
         path = f'{ROOT}/Materials/MI_{n}'
         mi = eal.load_asset(path) if eal.does_asset_exist(path) else \
             at.create_asset(f'MI_{n}', ROOT + '/Materials', unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
-        mel.set_material_instance_parent(mi, master)
+        mel.set_material_instance_parent(mi, GLASS if n == 'Glass' else master)
         for slot, suf in (('BaseColor', 'BC'), ('Normal', 'N'), ('Roughness', 'R')):
             tex = eal.load_asset(f'{ROOT}/Textures/T_{n}_{suf}')
             if tex:
                 mel.set_material_instance_texture_parameter_value(mi, slot, tex)
+        if n == 'Glass':
+            eal.save_loaded_asset(mi)
+            out['M_' + n] = mi
+            continue
         if n == 'Paper':
             # papier des lanternes et shoji : légère lueur (à monter la nuit, ex. 2 à 6)
             mel.set_material_instance_scalar_parameter_value(mi, 'EmissiveStrength', 0.15)
@@ -239,6 +275,8 @@ def main():
         import_textures()
         task.enter_progress_frame(1, 'Matériau maître')
         master = master_material()
+        global GLASS
+        GLASS = glass_material()
         task.enter_progress_frame(1, 'Instances de matériau')
         mis = material_instances(master)
         task.enter_progress_frame(1, 'Modèles FBX')

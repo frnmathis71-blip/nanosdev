@@ -621,6 +621,30 @@ def _calligraphy_v(seed, tone, lines):
     return fn
 
 
+def glass():
+    """Verre clair (rendu translucide dans Unreal par M_JJK_Glass) : très légère teinte verte, quelques reflets."""
+    x, y = grid_uv()
+    n = fbm(4, 3, 0.5)
+    col = colorize(n, _h('#a9bcb8'), _h('#c4d3cf'))
+    return col, 0 * n, 0.04 + 0.04 * n
+
+
+def sudare():
+    """Store de bambou (sudare) : fines lattes horizontales liées par des cordelettes verticales."""
+    x, y = grid_uv()
+    n = fbm(5, 40, 0.5, aniso=(4.0, 0.2))
+    reed = (y * 60) % 1.0
+    col = colorize(n, _h('#9a8452'), _h('#c8b27a'))
+    col = col * (0.72 + 0.28 * np.sin(reed * np.pi))[..., None]
+    gap = reed < 0.12
+    col = np.where(gap[..., None], col * 0.45, col)
+    cord = np.zeros_like(x, dtype=bool)
+    for cx in (0.125, 0.375, 0.625, 0.875):
+        cord |= np.abs(x - cx) < 0.006
+    col = np.where(cord[..., None], _h('#4a2e1e') / 255, col)
+    return col, np.sin(reed * np.pi) * 0.6 + cord * 0.4, 0.7 + 0 * n
+
+
 def noren():
     """Rideau d'entrée (noren) indigo à blason blanc."""
     x, y = grid_uv()
@@ -713,6 +737,8 @@ MATERIALS = {
     'Ofuda':           (ofuda, 1.0),
     'Calligraphy_2':   (_calligraphy_v(61, '#efe6cf', 3), 1.0),
     'Calligraphy_3':   (_calligraphy_v(62, '#e6dcc0', 2), 1.0),
+    'Glass':           (glass, 2.0),
+    'Sudare':          (sudare, 1.0),
 }
 
 NORMAL_STRENGTH = {'Plaster': 4, 'Paper': 2, 'Blackboard': 1, 'Chalk': 2}
