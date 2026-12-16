@@ -24,6 +24,7 @@ def desk(m, x, y, z, rot=0.0, w=1.2, d=0.6, h=0.74, book=False):
 
 
 def chair(m, x, y, z, rot=0.0):
+    """Chaise : assis face à +X local (dossier côté −X)."""
     M = chain(T(x, y, z), Rz(rot))
     m.box((-0.21, -0.21, 0.42), (0.21, 0.21, 0.46), R, M=M, bevel=0.008)
     for sx in (-1, 1):
@@ -131,7 +132,7 @@ def long_table(m, x, y, z, L=8.0, wd=1.2, rot=0.0, chairs=True):
             yy = -L / 2 + 0.45 + (L - 0.9) * i / max(k - 1, 1)
             for s in (-1, 1):
                 p = apply_pt(M, (s * (wd / 2 + 0.35), yy, 0))
-                chair(m, p[0], p[1], z, rot=rot + (0 if s > 0 else 180))
+                chair(m, p[0], p[1], z, rot=rot + (180 if s > 0 else 0))
 
 
 def low_table(m, x, y, z, rot=0.0, L=1.4, wd=0.8, cushions=True):

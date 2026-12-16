@@ -141,7 +141,7 @@ def classroom(m, r, front):
     F.blackboard(m, bx, yf, r.z, rot=rf, w=7.0, h=1.9)
     m.box((bx - 4.2, min(yf, yf + sg * 2.55), r.z), (bx + 4.2, max(yf, yf + sg * 2.55), r.z + 0.22), W, bevel=0.02)
     F.desk(m, bx, yf + sg * 2.0, r.z + 0.22, rot=rf, w=1.8, d=0.8)
-    F.chair(m, bx, yf + sg * 1.3, r.z + 0.22, rot=rf + 180)
+    F.chair(m, bx, yf + sg * 1.3, r.z + 0.22, rot=rf)
     D.ikebana(m, bx + 0.6, yf + sg * 2.0, r.z + 0.22 + 0.74, s=0.45)
     nx = max(4, min(7, int((r.x1 - r.x0 - 2.8) / 2.6) + 1))
     for i in range(nx):
@@ -151,7 +151,7 @@ def classroom(m, r, front):
             if sg * (r.face(back) - yy) < 4.3:
                 continue
             F.desk(m, xx, yy, r.z, rot=rf, book=(i + j) % 3 == 0)
-            F.chair(m, xx, yy + sg * 0.6, r.z, rot=rf)
+            F.chair(m, xx, yy + sg * 0.6, r.z, rot=rf + 180)
     # mur du fond : étagères et commodes entre les portes
     for k, u in enumerate(r.along(back, 2.0, 2.3, tall=True)):
         if k >= 6:
@@ -186,7 +186,7 @@ def staff_room(m, r):
             for k in range(2):
                 yy = cy + (k - 0.5) * 1.6
                 F.desk(m, gx + s * 0.45, yy, r.z, rot=0 if s > 0 else 180, w=1.4, d=0.9, book=(k + s) % 2 == 0)
-                F.chair(m, gx + s * 1.25, yy, r.z, rot=0 if s > 0 else 180)
+                F.chair(m, gx + s * 1.25, yy, r.z, rot=180 if s > 0 else 0)
     ext = 'y0' if r.hall == 'y1' else 'y1'
     for k, u in enumerate(r.along(ext, 2.0, 2.2, tall=True)):
         x, y = r.at(ext, u, 0.2)

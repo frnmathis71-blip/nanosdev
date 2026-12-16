@@ -86,6 +86,53 @@ def pagoda():
 
 
 # ====================================================================== hall générique
+HALL_T = 0.24
+
+
+def hall_openings(DX, DY, h, zf=1.0):
+    """Ouvertures des murs d'un hall : {côté: [dict(u0, u1, z0, z1, kind)]}.
+    Porte de 3,6 m au milieu des côtés S, E, W ; baies shoji de 2,4 m (trumeaux de 2 m pour accrocher le décor) ;
+    impostes à croisillons au-dessus de chaque baie et de chaque porte (étage haut : au-dessus de la galerie si h ≥ 8)."""
+    out = {}
+    zh0 = zf + (5.4 if h >= 8.0 else 4.0)
+    zh1 = zf + h - 0.8
+    for sd, (a, b) in A.footprint_walls(DX, DY).items():
+        L = float(np.hypot(b[0] - a[0], b[1] - a[1]))
+        o = []
+        door = sd != 'N'
+        if door:
+            o.append(dict(u0=L / 2 - 1.8, u1=L / 2 + 1.8, z0=zf, z1=zf + 3.4, kind='door', leaf_side=1))
+        n = int((L - 2.0 + 2.0) // 4.4)
+        u0 = (L - (n * 4.4 - 2.0)) / 2
+        for i in range(n):
+            u = u0 + i * 4.4
+            if door and u < L / 2 + 1.8 + 1.0 and u + 2.4 > L / 2 - 1.8 - 1.0:
+                continue
+            o.append(dict(u0=u, u1=u + 2.4, z0=zf + 0.9, z1=zf + 3.4, kind='shoji'))
+        if zh1 - zh0 >= 0.9:
+            o += [dict(u0=x['u0'], u1=x['u1'], z0=zh0, z1=zh1, kind='window') for x in list(o)]
+        out[sd] = sorted(o, key=lambda x: (x['u0'], x['z0']))
+    return out
+
+
+def hall_room(DX, DY, h, zf=1.0, inset=0.3):
+    """Contexte Room (portes et baies, faces intérieures) pour habiller un hall."""
+    from . import school_rooms as R
+    f = HALL_T / 2
+    doors, wins = [], []
+    for sd, ops in hall_openings(DX, DY, h, zf).items():
+        L = DY if sd in ('S', 'N') else DX
+        for o in ops:
+            if o['z0'] > zf + 3.5:
+                continue
+            um, hw = (o['u0'] + o['u1']) / 2, (o['u1'] - o['u0']) / 2
+            row = {'S': ('x', -DX / 2 + f, -DY / 2 + um), 'E': ('y', DY / 2 - f, -DX / 2 + um),
+                   'N': ('x', DX / 2 - f, DY / 2 - um), 'W': ('y', -DY / 2 + f, DX / 2 - um)}[sd]
+            (doors if o['kind'] == 'door' else wins).append(row + (hw,))
+    e = f + inset
+    return R.Room(-DX / 2 + e, DX / 2 - e, -DY / 2 + e, DY / 2 - e, zf, doors=doors, windows=wins)
+
+
 def hall(name, DX, DY, h=6.0, interior=None, roof_mat='Roof_Slate'):
     m = Mesh(name)
     zf = 1.0
@@ -99,29 +146,10 @@ def hall(name, DX, DY, h=6.0, interior=None, roof_mat='Roof_Slate'):
         for x in (-DX / 2 - ev, DX / 2 + ev):
             m.box((x - 0.1, y - 0.1, 0.45), (x + 0.1, y + 0.1, zf - 0.1), W, grain=2)
     m.box((-DX / 2 - ev - 0.15, -DY / 2 - ev - 0.15, zf - 0.1), (DX / 2 + ev + 0.15, DY / 2 + ev + 0.15, zf), 'Wood_Floor', col=True)
-    # murs
+    # murs : baies shoji en bas, impostes (ranma) à croisillons en haut
     walls = A.footprint_walls(DX, DY)
-    ops = {}
     for sd, (a, b) in walls.items():
-        L = float(np.hypot(b[0] - a[0], b[1] - a[1]))
-        o = []
-        u = 1.5
-        k = 0
-        while u + 3.0 < L - 1.0:
-            if (sd == 'S' and abs((u + 1.5) - L / 2) < 2.5) or (sd in ('E', 'W', 'N') and abs((u + 1.5) - L / 2) < 2.0 and k % 1 == 0 and sd != 'N'):
-                o.append(dict(u0=L / 2 - 1.8, u1=L / 2 + 1.8, z0=zf, z1=zf + 3.4, kind='door', leaf_side=1))
-                u = L / 2 + 1.8 + 1.0
-                continue
-            o.append(dict(u0=u, u1=u + 3.0, z0=zf + 0.9, z1=zf + 3.4, kind='shoji'))
-            u += 4.2
-            k += 1
-        # fusionne : supprime chevauchements
-        o.sort(key=lambda x: x['u0'])
-        clean = []
-        for x in o:
-            if not clean or x['u0'] > clean[-1]['u1'] + 0.4:
-                clean.append(x)
-        A.wall(m, a, b, zf, zf + h, t=0.24, openings=clean, post=0.28, step=2.6, wainscot=1.0)
+        A.wall(m, a, b, zf, zf + h, t=0.24, openings=hall_openings(DX, DY, h, zf)[sd], post=0.28, step=2.6, wainscot=1.0)
     A.ceiling(m, -DX / 2 + 0.12, DX / 2 - 0.12, -DY / 2 + 0.12, DY / 2 - 0.12, zf + h - 0.3, beams=2.4)
     # poteaux de véranda + sablière extérieure
     e = ev - 0.05
@@ -180,13 +208,10 @@ def refectory_f():
     for x in (-8.0, -3.0, 2.0):
         for y in (-13.0, 0.0, 13.0):
             A.hanging_lantern_box(m, x, y, z + 6.0 - 0.3 - 0.22, s=0.4, h=0.6)
-    # décor : bannières et peintures au-dessus des fenêtres, théières et fleurs sur les tables, autel de cuisine
-    for s in (-1, 1):
-        for x, mat in ((-7.0, 'Painting_Waves'), (-3.0, 'Painting_Gold')):
-            D.framed(m, x, s * 17.88, z, -90.0 * s, w=2.4, h=1.3, mat=mat, zc=4.5)
-    for y in (-13.0, -6.5, 6.5, 13.0):
-        D.banner(m, -9.88, y, z, 0.0, w=0.9, h=1.9, mat='Calligraphy' if abs(y) > 10 else 'Scroll_Ink', top=5.6)
-    D.kamidana(m, 9.88, 0.0, z, 180.0, zc=4.0)
+    # décor : rouleaux, bannières et horloge sur les trumeaux entre les baies (tirés au hasard)
+    r = hall_room(20.0, 36.0, 6.0)
+    for sd in ('x0', 'y0', 'y1'):
+        r.hang(m, sd, ['scroll', 'scroll', 'banner', 'clock'], gap=0.3, skip=0.2, a1=5.5 if sd != 'x0' else None)
     for i, x in enumerate((-6.0, -1.0)):
         for j, y in enumerate((-10.5, 0.0, 10.5)):
             if (i + j) % 2:

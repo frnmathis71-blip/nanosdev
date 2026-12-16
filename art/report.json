@@ -1482,9 +1482,9 @@
  "SM_School_Refectory": {
   "group": "school",
   "desc": "Réfectoire 20 × 36 m (h 6 m) : salle, cuisine, véranda",
-  "tris": 47684,
-  "shells": 1638,
-  "ucx": 41,
+  "tris": 53024,
+  "shells": 1971,
+  "ucx": 72,
   "materials": [
    "Paper",
    "Plaster",
@@ -1513,19 +1513,21 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Refectory.fbx",
-  "fbx_bytes": 2133020,
+  "fbx_bytes": 2286108,
   "preview": "previews/SM_School_Refectory_3q.jpg"
  },
  "SM_School_Refectory_Furniture": {
   "group": "school",
   "desc": "Mobilier du réfectoire (même pivot)",
-  "tris": 28336,
-  "shells": 1123,
+  "tris": 27448,
+  "shells": 1114,
   "ucx": 0,
   "materials": [
    "Bamboo",
    "Bark",
    "Calligraphy",
+   "Calligraphy_2",
+   "Calligraphy_3",
    "Ceramic",
    "Cloth_Indigo",
    "Cloth_White",
@@ -1533,43 +1535,42 @@
    "Lacquer_Red",
    "Leaves",
    "Metal_Dark",
-   "Painting_Gold",
-   "Painting_Waves",
    "Paper",
    "Rope",
+   "Scroll_Bamboo",
    "Scroll_Ink",
+   "Scroll_Plum",
    "Stone",
    "Wood_Dark",
-   "Wood_Raw",
-   "Wood_Shingle"
+   "Wood_Raw"
   ],
   "size_m": [
-   19.77,
-   35.68,
-   5.64
+   19.49,
+   35.73,
+   5.48
   ],
   "min_m": [
    -9.89,
-   -17.84,
+   -17.85,
    1.0
   ],
   "max_m": [
-   9.88,
-   17.84,
-   6.64
+   9.6,
+   17.88,
+   6.48
   ],
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Refectory_Furniture.fbx",
-  "fbx_bytes": 977724,
+  "fbx_bytes": 946988,
   "preview": "previews/SM_School_Refectory_Furniture_3q.jpg"
  },
  "SM_School_Library": {
   "group": "school",
   "desc": "Bibliothèque 22 × 30 m sur 2 niveaux de 4,5 m : galerie en mezzanine autour d'un vide central",
-  "tris": 48180,
-  "shells": 1600,
-  "ucx": 58,
+  "tris": 53188,
+  "shells": 1940,
+  "ucx": 82,
   "materials": [
    "Paper",
    "Plaster",
@@ -1598,7 +1599,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Library.fbx",
-  "fbx_bytes": 2118956,
+  "fbx_bytes": 2258348,
   "preview": "previews/SM_School_Library_3q.jpg"
  },
  "SM_School_Library_Furniture": {
@@ -1639,7 +1640,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Library_Furniture.fbx",
-  "fbx_bytes": 3887276,
+  "fbx_bytes": 3887836,
   "preview": "previews/SM_School_Library_Furniture_3q.jpg"
  },
  "SM_School_MainGate": {
@@ -2039,15 +2040,15 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Main_Furniture.fbx",
-  "fbx_bytes": 17692556,
+  "fbx_bytes": 17702636,
   "preview": "previews/SM_School_Main_Furniture_3q.jpg"
  },
  "SM_School_Gym": {
   "group": "school",
   "desc": "Gymnase / dojo couvert 26 × 36 m (h 8,2 m) : parquet, râteliers, makiwara, kamiza",
-  "tris": 55484,
-  "shells": 1944,
-  "ucx": 47,
+  "tris": 63220,
+  "shells": 2450,
+  "ucx": 80,
   "materials": [
    "Chalk",
    "Paper",
@@ -2079,7 +2080,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Gym.fbx",
-  "fbx_bytes": 2410764,
+  "fbx_bytes": 2606748,
   "preview": "previews/SM_School_Gym_3q.jpg"
  },
  "SM_School_Dorm": {
@@ -2319,9 +2320,9 @@
  "SM_School_Council": {
   "group": "school",
   "desc": "Salle du conseil 20 × 28 m (h 6,5 m) : estrade des anciens, tables en U, paravents",
-  "tris": 70612,
-  "shells": 3496,
-  "ucx": 36,
+  "tris": 75144,
+  "shells": 3783,
+  "ucx": 64,
   "materials": [
    "Ceramic",
    "Cloth_Indigo",
@@ -2353,15 +2354,15 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Council.fbx",
-  "fbx_bytes": 2459596,
+  "fbx_bytes": 2595980,
   "preview": "previews/SM_School_Council_3q.jpg"
  },
  "SM_School_BarrierShrine": {
   "group": "school",
   "desc": "Sanctuaire des barrières 14 × 18 m (h 6 m) : pilier de barrière ceint de shimenawa, autel, offrandes",
-  "tris": 173396,
-  "shells": 817,
-  "ucx": 34,
+  "tris": 177508,
+  "shells": 1077,
+  "ucx": 56,
   "materials": [
    "Chalk",
    "Lacquer_Red",
@@ -2393,7 +2394,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_BarrierShrine.fbx",
-  "fbx_bytes": 9105420,
+  "fbx_bytes": 9224220,
   "preview": "previews/SM_School_BarrierShrine_3q.jpg"
  },
  "SM_Prop_Cart": {

@@ -38,9 +38,9 @@ Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensio
 | Modèle | Description | Taille (m) | Triangles | Collisions UCX | Fermé / posé | Aperçu |
 |---|---|---|---:|---:|---|---|
 | `SM_School_Pagoda` | Pagode à 5 étages (~38 m)  socle de pierre  rez-de-chaussée visitable | 17.44 × 15.03 × 35.31 | 104 892 | 102 | ✅ | [voir](previews/SM_School_Pagoda_3q.jpg) |
-| `SM_School_Refectory` | Réfectoire 20 × 36 m (h 6 m) : salle  cuisine  véranda | 26.74 × 42.74 × 14.36 | 47 684 | 41 | ✅ | [voir](previews/SM_School_Refectory_3q.jpg) |
-| `SM_School_Refectory_Furniture` | Mobilier du réfectoire (même pivot) | 19.77 × 35.68 × 5.64 | 28 336 | 0 | ✅ | [voir](previews/SM_School_Refectory_Furniture_3q.jpg) |
-| `SM_School_Library` | Bibliothèque 22 × 30 m sur 2 niveaux de 4 5 m : galerie en mezzanine autour d'un vide central | 28.74 × 36.74 × 17.91 | 48 180 | 58 | ✅ | [voir](previews/SM_School_Library_3q.jpg) |
+| `SM_School_Refectory` | Réfectoire 20 × 36 m (h 6 m) : salle  cuisine  véranda | 26.74 × 42.74 × 14.36 | 53 024 | 72 | ✅ | [voir](previews/SM_School_Refectory_3q.jpg) |
+| `SM_School_Refectory_Furniture` | Mobilier du réfectoire (même pivot) | 19.49 × 35.73 × 5.48 | 27 448 | 0 | ✅ | [voir](previews/SM_School_Refectory_Furniture_3q.jpg) |
+| `SM_School_Library` | Bibliothèque 22 × 30 m sur 2 niveaux de 4 5 m : galerie en mezzanine autour d'un vide central | 28.74 × 36.74 × 17.91 | 53 188 | 82 | ✅ | [voir](previews/SM_School_Library_3q.jpg) |
 | `SM_School_Library_Furniture` | Mobilier de la bibliothèque (même pivot) | 17.86 × 26.81 × 7.1 | 203 776 | 0 | ✅ | [voir](previews/SM_School_Library_Furniture_3q.jpg) |
 | `SM_School_MainGate` | Portail principal couvert (passage 6 m)  battants ouverts  toit irimoya  murets crépis | 6.74 × 18.66 × 7.78 | 37 472 | 14 | ✅ | [voir](previews/SM_School_MainGate_3q.jpg) |
 | `SM_School_CoveredBridge` | Pont de bois couvert  portée 20 m × 4 m  toit tuilé | 5.72 × 21.46 × 9.9 | 39 272 | 24 | ✅ | [voir](previews/SM_School_CoveredBridge_3q.jpg) |
@@ -50,15 +50,15 @@ Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensio
 | `SM_School_ArenaMarkings` | Marquage à la chaux de l'arène : carré 13 × 13 m double bordure + cercle Ø 4 5 m (à poser sur le sol) | 13 × 13 × 0.01 | 864 | 0 | ✅ | [voir](previews/SM_School_ArenaMarkings_3q.jpg) |
 | `SM_School_Main` | Bâtiment principal : grand temple sur pilotis 54 × 78 m  6 niveaux de 4 2 m  galeries derrière une forêt de piliers  balcon de couronnement  toit irimoya  2 sous-sols | 61.44 × 85.44 × 48.95 | 295 888 | 1026 | ✅ | [voir](previews/SM_School_Main_3q.jpg) |
 | `SM_School_Main_Furniture` | Mobilier  décor et éclairage du bâtiment principal (même pivot que SM_School_Main) | 53.95 × 77.2 × 34.29 | 640 256 | 14 | ✅ | [voir](previews/SM_School_Main_Furniture_3q.jpg) |
-| `SM_School_Gym` | Gymnase / dojo couvert 26 × 36 m (h 8 2 m) : parquet  râteliers  makiwara  kamiza | 32.74 × 42.74 × 18.22 | 55 484 | 47 | ✅ | [voir](previews/SM_School_Gym_3q.jpg) |
+| `SM_School_Gym` | Gymnase / dojo couvert 26 × 36 m (h 8 2 m) : parquet  râteliers  makiwara  kamiza | 32.74 × 42.74 × 18.22 | 63 220 | 80 | ✅ | [voir](previews/SM_School_Gym_3q.jpg) |
 | `SM_School_Dorm` | Dortoir 16 × 44 m  2 niveaux de 4 2 m : 36 chambres  couloir central  2 escaliers (garçons et filles) | 19.03 × 47.03 × 13.37 | 78 660 | 163 | ✅ | [voir](previews/SM_School_Dorm_3q.jpg) |
 | `SM_School_TeacherHouse` | Logements des professeurs 14 × 26 m  2 niveaux de 4 2 m : 12 appartements de 6 m | 17.03 × 29.03 × 12.86 | 49 472 | 91 | ✅ | [voir](previews/SM_School_TeacherHouse_3q.jpg) |
 | `SM_School_Dorm_Furniture` | Mobilier des 36 chambres du dortoir (même pivot) | 15.76 × 35.81 × 7.5 | 84 480 | 0 | ✅ | [voir](previews/SM_School_Dorm_Furniture_3q.jpg) |
 | `SM_School_TeacherHouse_Furniture` | Mobilier des appartements des professeurs (même pivot) | 13.76 × 17.81 × 7.5 | 32 304 | 0 | ✅ | [voir](previews/SM_School_TeacherHouse_Furniture_3q.jpg) |
 | `SM_School_Storehouse` | Entrepôt kura 10 × 12 m (réserve d'armes maudites  archives scellées) : murs épais  porte blindée  talismans | 11.93 × 13.66 × 11.15 | 40 472 | 29 | ✅ | [voir](previews/SM_School_Storehouse_3q.jpg) |
 | `SM_School_Butai` | Plateforme sur piliers 32 × 140 m (plancher à +9 m)  7 × 15 piliers  nuki  garde-corps | 32.6 × 140.6 × 10.24 | 23 480 | 109 | ✅ | [voir](previews/SM_School_Butai_3q.jpg) |
-| `SM_School_Council` | Salle du conseil 20 × 28 m (h 6 5 m) : estrade des anciens  tables en U  paravents | 26.74 × 34.74 × 14.86 | 70 612 | 36 | ✅ | [voir](previews/SM_School_Council_3q.jpg) |
-| `SM_School_BarrierShrine` | Sanctuaire des barrières 14 × 18 m (h 6 m) : pilier de barrière ceint de shimenawa  autel  offrandes | 20.65 × 24.65 × 12.69 | 173 396 | 34 | ✅ | [voir](previews/SM_School_BarrierShrine_3q.jpg) |
+| `SM_School_Council` | Salle du conseil 20 × 28 m (h 6 5 m) : estrade des anciens  tables en U  paravents | 26.74 × 34.74 × 14.86 | 75 144 | 64 | ✅ | [voir](previews/SM_School_Council_3q.jpg) |
+| `SM_School_BarrierShrine` | Sanctuaire des barrières 14 × 18 m (h 6 m) : pilier de barrière ceint de shimenawa  autel  offrandes | 20.65 × 24.65 × 12.69 | 177 508 | 56 | ✅ | [voir](previews/SM_School_BarrierShrine_3q.jpg) |
 
 ## Kit modulaire (murs, escaliers, clôtures)
 
