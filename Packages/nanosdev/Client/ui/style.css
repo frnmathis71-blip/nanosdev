@@ -74,6 +74,16 @@ html, body {
 .bar--energy { height: 22px; border-radius: 11px; border-color: rgba(185, 173, 255, .25); }
 .bar--energy .bar__fill { background: var(--violet); box-shadow: 0 0 14px rgba(139, 123, 255, .9); }
 
+/* Endurance : fine barre sous l'énergie */
+.bar--stamina { height: 6px; border-radius: 3px; margin-top: -2px; border: 0; }
+.bar--stamina .bar__fill { background: #5ee0a0; transition: width .1s linear; }
+.bar--stamina.is-full { opacity: .35; }
+
+/* Canalisation de l'énergie occulte : la barre s'illumine */
+.bar--energy.is-channeling { border-color: #b9adff; box-shadow: 0 0 18px rgba(139, 123, 255, .9); }
+.bar--energy.is-channeling .bar__fill { animation: channel 0.8s ease-in-out infinite; }
+@keyframes channel { 50% { filter: brightness(1.45); } }
+
 /* Vie basse : la barre pulse */
 .bar--health.is-low .bar__fill { animation: low-pulse 1s ease-in-out infinite; }
 @keyframes low-pulse { 50% { filter: brightness(1.5); } }
