@@ -1,0 +1,65 @@
+"""Construit tous les modèles : contrôle qualité, export FBX, aperçus, rapport.
+
+Usage (depuis art/blender) :
+    python3 build_all.py                 # tout
+    python3 build_all.py SM_Village_Inn  # un ou plusieurs modèles
+    python3 build_all.py --no-render     # sans aperçus
+Fonctionne avec le module Python `bpy` (pip install bpy) ou dans Blender :
+    blender -b -P build_all.py -- [noms]
+"""
+import json
+import os
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+from kit import core, textures  # noqa: E402
+from kit.registry import ASSETS  # noqa: E402
+import assets.props, assets.village, assets.path, assets.furniture, assets.school_main, assets.school_misc, assets.school_under  # noqa: E402,F401
+
+ART = os.path.normpath(os.path.join(HERE, '..'))
+
+
+def main(argv):
+    if '--' in argv:
+        argv = argv[argv.index('--') + 1:]
+    render = '--no-render' not in argv
+    names = [a for a in argv if not a.startswith('--')] or list(ASSETS)
+    textures.generate(os.path.join(ART, 'textures'))
+    from kit import bio
+    rep_path = os.path.join(ART, 'report.json')
+    report = json.load(open(rep_path)) if os.path.exists(rep_path) else {}
+    for n in names:
+        a = ASSETS[n]
+        t0 = time.time()
+        m = a['fn']()
+        chk = core.check(m)
+        st = m.stats()
+        mn, mx = m.bounds()
+        fbx = os.path.join(ART, 'fbx', a['group'], n + '.fbx')
+        bio.export_fbx(m, fbx)
+        prev = None
+        if render:
+            p = os.path.join(ART, 'previews', n + '.png')
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            outs = bio.render(m, p, views=[('3q', 35, 24)], samples=16, res=(800, 450))
+            from PIL import Image
+            jpg = outs[0][:-4] + '.jpg'
+            Image.open(outs[0]).convert('RGB').save(jpg, quality=85)
+            os.remove(outs[0])
+            prev = os.path.relpath(jpg, ART).replace('\\', '/')
+        report[n] = dict(group=a['group'], desc=a['desc'], tris=st['tris'], shells=st['shells'], ucx=st['ucx'],
+                         materials=st['mats'], size_m=[round(float(x), 2) for x in (mx - mn)],
+                         min_m=[round(float(x), 2) for x in mn], max_m=[round(float(x), 2) for x in mx],
+                         open_shells=len(chk['open_shells']), floating=len(chk['floating']),
+                         fbx=os.path.relpath(fbx, ART).replace('\\', '/'), fbx_bytes=os.path.getsize(fbx),
+                         preview=prev or report.get(n, {}).get('preview'))
+        print(f"{n:36s} {st['tris']:8d} tris  ucx {st['ucx']:4d}  ouvert {len(chk['open_shells'])}  flottant {len(chk['floating'])}"
+              f"  {os.path.getsize(fbx) / 1e6:6.1f} Mo  {time.time() - t0:5.1f}s", flush=True)
+        json.dump(report, open(rep_path, 'w'), indent=1, ensure_ascii=False)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

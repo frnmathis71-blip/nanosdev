@@ -1,0 +1,367 @@
+"""Génération procédurale des textures PBR (tuilables) utilisées par tous les modèles.
+
+Aucune image externe : tout est calculé ici avec numpy + Pillow.
+Pour chaque matériau on écrit 3 fichiers 1024x1024 dans art/textures/ :
+  T_<Nom>_BC.png  couleur de base (sRGB)
+  T_<Nom>_N.png   normal map (convention DirectX/Unreal, Y-)
+  T_<Nom>_R.png   rugosité (linéaire, niveaux de gris)
+
+Usage :  python3 art/blender/kit/textures.py   (ou importé par build_all.py)
+"""
+import os
+import numpy as np
+from PIL import Image
+
+S = 1024
+RNG = np.random.default_rng(1234)
+
+
+# ---------------------------------------------------------------- bruit tuilable
+def blur(a, sigma):
+    """Flou gaussien périodique (FFT) : garde la texture tuilable."""
+    fy = np.fft.fftfreq(a.shape[0])[:, None]
+    fx = np.fft.fftfreq(a.shape[1])[None, :]
+    g = np.exp(-2 * (np.pi * sigma) ** 2 * (fx ** 2 + fy ** 2))
+    return np.real(np.fft.ifft2(np.fft.fft2(a) * g))
+
+
+def norm01(a):
+    a = a - a.min()
+    m = a.max()
+    return a / m if m > 0 else a
+
+
+def fbm(octaves=6, base=64.0, persist=0.55, shape=(S, S), aniso=(1.0, 1.0)):
+    out = np.zeros(shape)
+    amp, sig, tot = 1.0, base, 0.0
+    for _ in range(octaves):
+        n = RNG.standard_normal(shape)
+        if aniso != (1.0, 1.0):
+            # bruit étiré (fibres de bois) : flou différent par axe
+            fy = np.fft.fftfreq(shape[0])[:, None]
+            fx = np.fft.fftfreq(shape[1])[None, :]
+            g = np.exp(-2 * np.pi ** 2 * ((sig * aniso[0] * fx) ** 2 + (sig * aniso[1] * fy) ** 2))
+            n = np.real(np.fft.ifft2(np.fft.fft2(n) * g))
+        else:
+            n = blur(n, sig)
+        n = n / (n.std() + 1e-9)
+        out += amp * n
+        tot += amp
+        amp *= persist
+        sig /= 2.0
+        if sig < 0.6:
+            break
+    return norm01(out / tot)
+
+
+def grid_uv():
+    y, x = np.mgrid[0:S, 0:S] / S
+    return x, y
+
+
+def voronoi_cells(n, seed=0, aspect=(1.0, 1.0)):
+    """Cellules de Voronoï tuilables : renvoie (id, d1, d2) par pixel."""
+    r = np.random.default_rng(seed)
+    pts = r.random((n, 2))
+    x, y = grid_uv()
+    d1 = np.full((S, S), 9.0)
+    d2 = np.full((S, S), 9.0)
+    cid = np.zeros((S, S), int)
+    for i, (px, py) in enumerate(pts):
+        for ox in (-1, 0, 1):
+            for oy in (-1, 0, 1):
+                dx = (x - px - ox) * aspect[0]
+                dy = (y - py - oy) * aspect[1]
+                d = np.sqrt(dx * dx + dy * dy)
+                closer = d < d1
+                d2 = np.where(closer, d1, np.minimum(d2, d))
+                cid = np.where(closer, i, cid)
+                d1 = np.where(closer, d, d1)
+    return cid, d1, d2
+
+
+def lerp(a, b, t):
+    t = t[..., None] if np.ndim(t) == 2 and np.ndim(a) == 1 else t
+    return a + (b - a) * t
+
+
+def colorize(t, c0, c1):
+    c0 = np.array(c0, float) / 255
+    c1 = np.array(c1, float) / 255
+    return c0[None, None, :] + (c1 - c0)[None, None, :] * t[..., None]
+
+
+def height_to_normal(h, strength):
+    dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 0.5 * strength
+    dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * 0.5 * strength
+    n = np.dstack([-dx, dy, np.ones_like(h)])  # Y- (DirectX / Unreal)
+    n /= np.linalg.norm(n, axis=2, keepdims=True)
+    return n * 0.5 + 0.5
+
+
+def hex2(c):
+    return [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+
+
+def moss_mask(amount=0.35, seed_scale=90):
+    m = fbm(5, seed_scale)
+    return np.clip((m - (1 - amount)) / 0.12, 0, 1)
+
+
+# ---------------------------------------------------------------- matériaux
+def wood(base, dark, planks=0, grain=1.0, weather=0.3):
+    """Bois : fibres étirées en U (le fil du bois suit l'axe U), planches optionnelles."""
+    f = fbm(7, 48, 0.6, aniso=(8.0, 0.25))  # fibres longues selon x
+    yy = grid_uv()[1]
+    warp = fbm(4, 200, aniso=(4.0, 1.0))
+    rings = np.sin((yy * 22 + warp * 3.0) * np.pi * 2)  # cernes = bandes le long du fil
+    t = norm01(0.65 * f + 0.2 * rings * grain + 0.15 * fbm(5, 20, aniso=(3.0, 0.5)))
+    h = 0.6 * f + 0.15 * rings
+    rough = 0.62 + 0.25 * fbm(4, 40)
+    if planks:
+        y = grid_uv()[1]
+        idx = np.floor(y * planks)
+        frac = y * planks - idx
+        seam = np.clip(np.minimum(frac, 1 - frac) * S / planks / 3.0, 0, 1)
+        # chaque planche : teinte et décalage propres
+        r = np.random.default_rng(7).random(planks)
+        tone = r[idx.astype(int) % planks]
+        t = np.clip(t * 0.8 + 0.25 * (tone[..., None][..., 0] - 0.5) + 0.1, 0, 1)
+        h = h * seam + (seam - 1) * 0.8
+        x = grid_uv()[0]
+        # joints de bout de planche décalés
+        off = r[idx.astype(int) % planks]
+        bx = np.abs(((x + off) % 0.5) - 0.25) > 0.2485
+        h = np.where(bx, h - 0.6, h)
+        t = np.where(bx, t * 0.5, t)
+        seam = seam * ~bx
+        t = t * (0.55 + 0.45 * seam)
+    col = colorize(t, dark, base)
+    if weather:
+        w = fbm(5, 70)
+        grey = col.mean(axis=2, keepdims=True) * np.array([1.0, 0.98, 0.95])
+        col = col + (grey - col) * (w[..., None] * weather)
+    return col, h, rough
+
+
+def plaster():
+    n = fbm(7, 30, 0.6)
+    blot = fbm(4, 160)
+    t = 0.5 * n + 0.5 * blot
+    col = colorize(t, hex2('#b9a888'), hex2('#ddd0b4'))
+    # coulures sombres verticales (salissures)
+    streak = fbm(5, 60, aniso=(0.15, 5.0))
+    col *= (1 - 0.06 * np.clip((streak - 0.6) * 3, 0, 1))[..., None]
+    h = n * 0.8 + fbm(3, 3) * 0.3
+    rough = 0.88 + 0.08 * n
+    return col, h, rough
+
+
+def roof_slate():
+    n = fbm(6, 25)
+    col = colorize(n, hex2('#2c3238'), hex2('#4a535c'))
+    m = moss_mask(0.25)
+    col = col * (1 - m[..., None] * 0.6) + colorize(fbm(4, 8), hex2('#3e4f2c'), hex2('#5f7340')) * (m[..., None] * 0.6)
+    h = n * 0.6 + m * 0.4
+    rough = 0.55 + 0.3 * m + 0.1 * n
+    return col, h, rough
+
+
+def roof_terracotta():
+    n = fbm(6, 25)
+    col = colorize(n, hex2('#6e3a26'), hex2('#9c5b3e'))
+    m = moss_mask(0.2)
+    col = col * (1 - m[..., None] * 0.5) + colorize(fbm(4, 8), hex2('#4a5a2e'), hex2('#6b7a40')) * (m[..., None] * 0.5)
+    h = n * 0.6 + m * 0.3
+    rough = 0.7 + 0.2 * n
+    return col, h, rough
+
+
+def stone(moss=0.35, light=False):
+    n = fbm(7, 40, 0.6)
+    cracks = fbm(6, 12)
+    cr = np.clip(1 - np.abs(cracks - 0.5) * 30, 0, 1)
+    c0, c1 = (hex2('#55585a'), hex2('#8d8f8a')) if not light else (hex2('#7d7a72'), hex2('#b2aea3'))
+    col = colorize(n, c0, c1) * (1 - 0.35 * cr[..., None])
+    m = moss_mask(moss)
+    mc = colorize(fbm(4, 6), hex2('#3d5226'), hex2('#6f8a3c'))
+    col = col * (1 - m[..., None] * 0.8) + mc * (m[..., None] * 0.8)
+    h = n - cr * 0.4 + m * 0.2
+    rough = 0.8 + 0.15 * n
+    return col, h, rough
+
+
+def paving():
+    """Dalles irrégulières à joints herbus (place, parvis)."""
+    cid, d1, d2 = voronoi_cells(22, seed=3)
+    edge = np.clip((d2 - d1) * 40, 0, 1)
+    r = np.random.default_rng(5).random(64)
+    tone = r[cid % 64]
+    n = fbm(6, 20)
+    col = colorize(np.clip(0.55 * n + 0.45 * tone, 0, 1), hex2('#6a6b67'), hex2('#a3a39b'))
+    joint = colorize(fbm(4, 6), hex2('#3e4a28'), hex2('#5c6e34'))
+    col = col * edge[..., None] + joint * (1 - edge[..., None])
+    h = edge * (0.8 + 0.2 * n)
+    rough = 0.75 + 0.2 * (1 - edge)
+    return col, h, rough
+
+
+def lacquer_red():
+    n = fbm(6, 30)
+    wear = np.clip((fbm(5, 50) - 0.68) * 6, 0, 1)
+    col = colorize(n, hex2('#8f2a20'), hex2('#c44332'))
+    wood_c = colorize(fbm(6, 30, aniso=(6, 0.3)), hex2('#3a2a1e'), hex2('#5b402d'))
+    col = col * (1 - wear[..., None]) + wood_c * wear[..., None]
+    h = n * 0.2 - wear * 0.4
+    rough = 0.35 + 0.4 * wear + 0.1 * n
+    return col, h, rough
+
+
+def tatami():
+    x, y = grid_uv()
+    weave = 0.5 + 0.5 * np.sin(y * S * np.pi / 3.0)
+    fib = fbm(6, 30, aniso=(5, 0.3))
+    t = np.clip(0.55 * weave + 0.45 * fib, 0, 1)
+    col = colorize(t, hex2('#8f8a4a'), hex2('#c9bf7a'))
+    h = weave * 0.7 + fib * 0.3
+    return col, h, 0.75 + 0.1 * fib
+
+
+def paper():
+    fib = fbm(7, 10, 0.7)
+    col = colorize(fib, hex2('#e3dccb'), hex2('#f6f1e4'))
+    return col, fib * 0.2, 0.9 + 0 * fib
+
+
+def earth():
+    n = fbm(7, 30, 0.62)
+    peb = np.clip((fbm(3, 2.5) - 0.7) * 8, 0, 1)
+    col = colorize(n, hex2('#8a7356'), hex2('#b49c78'))
+    col = col * (1 - peb[..., None] * 0.3) + 0.3 * peb[..., None] * np.array([0.55, 0.53, 0.5])
+    h = n * 0.5 + peb * 0.5
+    return col, h, 0.9 + 0.05 * n
+
+
+def metal_dark():
+    n = fbm(6, 30)
+    patina = np.clip((fbm(4, 50) - 0.6) * 4, 0, 1)
+    col = colorize(n, hex2('#2a2622'), hex2('#4b433a'))
+    col = col * (1 - patina[..., None] * 0.5) + np.array([0.25, 0.38, 0.33]) * patina[..., None] * 0.5
+    return col, n * 0.3, 0.45 + 0.3 * patina
+
+
+def cloth_indigo():
+    x, y = grid_uv()
+    w = 0.5 + 0.25 * np.sin(x * S * np.pi / 2) + 0.25 * np.sin(y * S * np.pi / 2)
+    n = fbm(5, 40)
+    col = colorize(np.clip(0.4 * w + 0.6 * n, 0, 1), hex2('#18264a'), hex2('#2d4478'))
+    return col, w * 0.4, 0.9 + 0 * n
+
+
+def rope():
+    x, y = grid_uv()
+    tw = 0.5 + 0.5 * np.sin((x * 24 + y * 24) * np.pi * 2)
+    n = fbm(5, 10)
+    col = colorize(np.clip(0.6 * tw + 0.4 * n, 0, 1), hex2('#8a7448'), hex2('#c4ab78'))
+    return col, tw, 0.9 + 0 * n
+
+
+def blackboard():
+    n = fbm(6, 60)
+    smudge = fbm(5, 120)
+    col = colorize(np.clip(0.4 * n + 0.6 * smudge, 0, 1), hex2('#1f3a30'), hex2('#33564a'))
+    return col, n * 0.1, 0.85 + 0 * n
+
+
+def ceramic():
+    n = fbm(5, 50)
+    col = colorize(n, hex2('#4a2e1e'), hex2('#7a4e32'))
+    return col, n * 0.2, 0.3 + 0.2 * n
+
+
+def chalk():
+    n = fbm(5, 8)
+    col = colorize(n, hex2('#d8d4c8'), hex2('#f2efe6'))
+    return col, n * 0.3, 0.95 + 0 * n
+
+
+def canvas():
+    x, y = grid_uv()
+    w = 0.5 + 0.25 * np.sin(x * S * np.pi / 2.5) + 0.25 * np.sin(y * S * np.pi / 2.5)
+    n = fbm(6, 40)
+    stain = fbm(4, 120)
+    col = colorize(np.clip(0.3 * w + 0.4 * n + 0.3 * stain, 0, 1), hex2('#a89878'), hex2('#d8cba8'))
+    return col, w * 0.5, 0.92 + 0 * n
+
+
+def roof_pan(base_fn, rows=12):
+    """Tuiles plates vues par rangées (pour les grands toits à couvre-joints en relief)."""
+    col, h, r = base_fn()
+    y = grid_uv()[1]
+    frac = (y * rows) % 1.0
+    step = (1 - frac)
+    col = col * (0.78 + 0.22 * frac)[..., None]
+    return col, h * 0.4 + step * 1.2, r
+
+
+def bark():
+    f = fbm(7, 30, 0.6, aniso=(0.3, 5.0))
+    col = colorize(f, hex2('#3a2c22'), hex2('#6e5845'))
+    return col, f, 0.9 + 0 * f
+
+
+MATERIALS = {
+    # nom : (fonction, taille de répétition en mètres)
+    'Wood_Dark':       (lambda: wood(hex2('#73523a'), hex2('#3a281b'), weather=0.25), 2.0),
+    'Wood_Floor':      (lambda: wood(hex2('#8a6040'), hex2('#4a3020'), planks=8, weather=0.1), 2.0),
+    'Wood_Raw':        (lambda: wood(hex2('#9b8466'), hex2('#5d4c3a'), weather=0.55), 2.0),
+    'Wood_Shingle':    (lambda: wood(hex2('#7a6450'), hex2('#3f3126'), planks=10, weather=0.6), 2.0),
+    'Plaster':         (plaster, 3.0),
+    'Roof_Slate':      (roof_slate, 4.0),
+    'Roof_Terracotta': (roof_terracotta, 4.0),
+    'Stone':           (lambda: stone(0.35), 2.5),
+    'Stone_Clean':     (lambda: stone(0.08, light=True), 2.5),
+    'Paving':          (paving, 4.0),
+    'Lacquer_Red':     (lacquer_red, 2.0),
+    'Tatami':          (tatami, 1.8),
+    'Paper':           (paper, 1.0),
+    'Earth':           (earth, 6.0),
+    'Metal_Dark':      (metal_dark, 1.0),
+    'Cloth_Indigo':    (cloth_indigo, 1.0),
+    'Rope':            (rope, 0.5),
+    'Blackboard':      (blackboard, 2.0),
+    'Ceramic':         (ceramic, 1.0),
+    'Chalk':           (chalk, 1.0),
+    'Bark':            (bark, 2.0),
+    'Canvas':          (canvas, 2.0),
+    'Roof_Slate_Pan':  (lambda: roof_pan(roof_slate), 4.0),
+}
+
+NORMAL_STRENGTH = {'Plaster': 4, 'Paper': 2, 'Blackboard': 1, 'Chalk': 2}
+
+
+def save(name, col, h, rough, outdir):
+    col = np.clip(col, 0, 1)
+    Image.fromarray((col * 255).astype(np.uint8)).save(os.path.join(outdir, f'T_{name}_BC.png'))
+    n = height_to_normal(norm01(h), NORMAL_STRENGTH.get(name, 8))
+    Image.fromarray((n * 255).astype(np.uint8)).save(os.path.join(outdir, f'T_{name}_N.png'))
+    r = np.clip(rough, 0, 1)
+    Image.fromarray((r * 255).astype(np.uint8), 'L').save(os.path.join(outdir, f'T_{name}_R.png'))
+
+
+def generate(outdir, only=None):
+    os.makedirs(outdir, exist_ok=True)
+    for name, (fn, _) in MATERIALS.items():
+        if only and name not in only:
+            continue
+        if os.path.exists(os.path.join(outdir, f'T_{name}_BC.png')) and not only:
+            continue
+        col, h, r = fn()
+        save(name, col, h, r, outdir)
+        print('texture', name)
+
+
+if __name__ == '__main__':
+    import sys
+    here = os.path.dirname(os.path.abspath(__file__))
+    generate(os.path.normpath(os.path.join(here, '..', '..', 'textures')), only=sys.argv[1:] or None)

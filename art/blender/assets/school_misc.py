@@ -1,0 +1,587 @@
+"""École : pagode, halls, dortoirs, réserve, portail, enceinte, galeries, pont couvert, bassin,
+estrade, pavillon dojo, arène."""
+import math
+import numpy as np
+from kit.core import Mesh, T, Rz, Rx, chain
+from kit import archi as A
+from kit.archi import win, door
+from kit.registry import asset
+from . import furniture as F
+from . import props as P
+from .village import arch_bridge_wood
+
+W = 'Wood_Dark'
+
+
+def _rot_merge(m, fn, M):
+    sub = Mesh('sub')
+    r = fn(sub)
+    m.merge(sub, M=M)
+    return r
+
+
+# ====================================================================== pagode
+@asset('SM_School_Pagoda', 'school', 'Pagode à 5 étages (~38 m), socle de pierre, rez-de-chaussée visitable')
+def pagoda():
+    m = Mesh('SM_School_Pagoda')
+    m.box((-7.5, -7.5, 0), (7.5, 7.5, 1.2), 'Stone_Clean', bevel=0.05, col=True)
+    for s in (-1, 1):
+        pass
+    A.stone_steps(m, -7.5 - 2.4, 0, 0, 1.2, 3.0, 2.4, axis='x', sign=1, cheek=False)
+    z = 1.2
+    size = 10.0
+    hts = [4.6, 3.8, 3.6, 3.4, 3.2]
+    for i, h in enumerate(hts):
+        s = size * (1 - 0.09 * i)
+        hs = s / 2
+        ops = {}
+        if i == 0:
+            ops = {'S': [door(hs - 1.6, 3.2, 3.0)], 'E': [win(hs - 1.2, 2.4, 1.0, 1.8, 'bars')],
+                   'W': [win(hs - 1.2, 2.4, 1.0, 1.8, 'bars')], 'N': [win(hs - 1.2, 2.4, 1.0, 1.8, 'bars')]}
+        else:
+            ops = {sd: [win(hs - 1.0, 2.0, 0.8, 1.6, 'bars')] for sd in A.SIDES}
+        walls = A.footprint_walls(s, s)
+        if i == 0:
+            m.box((-hs + 0.1, -hs + 0.1, z), (hs - 0.1, hs - 0.1, z + 0.1), 'Wood_Floor', col=True)
+        else:
+            # balcon (plancher débordant) posé sur le toit du dessous via la tour
+            m.box((-hs - 0.8, -hs - 0.8, z), (hs + 0.8, hs + 0.8, z + 0.18), 'Wood_Floor')
+            A.railing(m, [(-hs - 0.7, -hs - 0.7), (-hs - 0.7, hs + 0.7), (hs + 0.7, hs + 0.7), (hs + 0.7, -hs - 0.7), (-hs - 0.7, -hs - 0.7)],
+                      z + 0.18, h=0.7, step=1.6, post=0.08)
+        zw = z + (0.1 if i == 0 else 0.18)
+        for sd in A.SIDES:
+            a, b = walls[sd]
+            o = []
+            for x in ops[sd]:
+                x = dict(x); x['z0'] += zw; x['z1'] += zw; o.append(x)
+            A.wall(m, a, b, zw, zw + h, t=0.2, openings=o, mat='Plaster' if i == 0 else W, post=0.26, step=2.0)
+        A.ceiling(m, -hs + 0.1, hs - 0.1, -hs + 0.1, hs - 0.1, zw + h - 0.25, beams=2.0)
+        # consoles (tokyō) sous l'avant-toit
+        for k in range(-2, 3):
+            for sd in range(4):
+                M = Rz(90 * sd)
+                p = np.array([hs, k * hs / 2.5, zw + h - 0.55])
+                q = np.array([hs + 0.8, k * hs / 2.5, zw + h - 0.3])
+                pp = M[:3, :3] @ p
+                qq = M[:3, :3] @ q
+                m.beam(pp, qq, 0.2, 0.22, W, bevel=0.02)
+        top = A.hip_roof(m, 0, 0, zw + h, s, s, pitch_deg=24, over=2.4 - 0.15 * i, irimoya=0, upturn=0.55,
+                         tiles='ribs', rafters=0.5)
+        # tour centrale qui relie au niveau supérieur (traverse le toit)
+        z = zw + h + 0.9
+        if i < len(hts) - 1:
+            s2 = size * (1 - 0.09 * (i + 1)) / 2 - 0.3
+            m.box((-s2, -s2, zw + h - 0.2), (s2, s2, z), W)
+    # flèche (sōrin) : mât métallique à 9 anneaux
+    zt = top
+    m.box((-0.6, -0.6, zt - 0.6), (0.6, 0.6, zt + 0.5), 'Roof_Slate', bevel=0.08)
+    m.cyl((0, 0, zt + 0.5), (0, 0, zt + 9.0), 0.18, 'Metal_Dark', seg=12)
+    for k in range(9):
+        zz = zt + 1.4 + k * 0.75
+        m.cyl((0, 0, zz), (0, 0, zz + 0.12), 0.55 - 0.02 * k, 'Metal_Dark', seg=16)
+    m.sphere((0, 0, zt + 9.2), 0.35, 'Metal_Dark')
+    return m
+
+
+# ====================================================================== hall générique
+def hall(name, DX, DY, h=6.0, interior=None, roof_mat='Roof_Slate'):
+    m = Mesh(name)
+    zf = 1.0
+    ev = 2.2
+    # socle de pierre + véranda (engawa) tout autour
+    m.box((-DX / 2 - ev - 0.6, -DY / 2 - ev - 0.6, 0), (DX / 2 + ev + 0.6, DY / 2 + ev + 0.6, 0.45), 'Stone_Clean', bevel=0.05, col=True)
+    for x in np.linspace(-DX / 2 - ev, DX / 2 + ev, max(3, int((DX + 2 * ev) / 3)) + 1):
+        for y in (-DY / 2 - ev, DY / 2 + ev):
+            m.box((x - 0.1, y - 0.1, 0.45), (x + 0.1, y + 0.1, zf - 0.1), W, grain=2)
+    for y in np.linspace(-DY / 2 - ev, DY / 2 + ev, max(3, int((DY + 2 * ev) / 3)) + 1):
+        for x in (-DX / 2 - ev, DX / 2 + ev):
+            m.box((x - 0.1, y - 0.1, 0.45), (x + 0.1, y + 0.1, zf - 0.1), W, grain=2)
+    m.box((-DX / 2 - ev - 0.15, -DY / 2 - ev - 0.15, zf - 0.1), (DX / 2 + ev + 0.15, DY / 2 + ev + 0.15, zf), 'Wood_Floor', col=True)
+    # murs
+    walls = A.footprint_walls(DX, DY)
+    ops = {}
+    for sd, (a, b) in walls.items():
+        L = float(np.hypot(b[0] - a[0], b[1] - a[1]))
+        o = []
+        u = 1.5
+        k = 0
+        while u + 3.0 < L - 1.0:
+            if (sd == 'S' and abs((u + 1.5) - L / 2) < 2.5) or (sd in ('E', 'W', 'N') and abs((u + 1.5) - L / 2) < 2.0 and k % 1 == 0 and sd != 'N'):
+                o.append(dict(u0=L / 2 - 1.8, u1=L / 2 + 1.8, z0=zf, z1=zf + 3.4, kind='door', leaf_side=1))
+                u = L / 2 + 1.8 + 1.0
+                continue
+            o.append(dict(u0=u, u1=u + 3.0, z0=zf + 0.9, z1=zf + 3.4, kind='shoji'))
+            u += 4.2
+            k += 1
+        # fusionne : supprime chevauchements
+        o.sort(key=lambda x: x['u0'])
+        clean = []
+        for x in o:
+            if not clean or x['u0'] > clean[-1]['u1'] + 0.4:
+                clean.append(x)
+        A.wall(m, a, b, zf, zf + h, t=0.24, openings=clean, post=0.28, step=2.6, wainscot=1.0)
+    A.ceiling(m, -DX / 2 + 0.12, DX / 2 - 0.12, -DY / 2 + 0.12, DY / 2 - 0.12, zf + h - 0.3, beams=2.4)
+    # poteaux de véranda + sablière extérieure
+    e = ev - 0.05
+    for x in np.linspace(-DX / 2 - e, DX / 2 + e, max(3, int((DX + 2 * e) / 3.5)) + 1):
+        for y in (-DY / 2 - e, DY / 2 + e):
+            m.cyl((x, y, zf), (x, y, zf + h + 0.2), 0.14, W, seg=12)
+    for y in np.linspace(-DY / 2 - e, DY / 2 + e, max(3, int((DY + 2 * e) / 3.5)) + 1):
+        for x in (-DX / 2 - e, DX / 2 + e):
+            m.cyl((x, y, zf), (x, y, zf + h + 0.2), 0.14, W, seg=12)
+    m.box((-DX / 2 - e - 0.15, -DY / 2 - e - 0.15, zf + h + 0.2), (DX / 2 + e + 0.15, DY / 2 + e + 0.15, zf + h + 0.42), W) if False else None
+    for x in (-DX / 2 - e, DX / 2 + e):
+        m.box((x - 0.16, -DY / 2 - e - 0.16, zf + h + 0.2), (x + 0.16, DY / 2 + e + 0.16, zf + h + 0.42), W, bevel=0.015)
+    for y in (-DY / 2 - e, DY / 2 + e):
+        m.box((-DX / 2 - e + 0.16, y - 0.16, zf + h + 0.2), (DX / 2 + e - 0.16, y + 0.16, zf + h + 0.42), W, bevel=0.015)
+    # poutres reliant la sablière extérieure au mur
+    for y in np.linspace(-DY / 2, DY / 2, max(2, int(DY / 3.5)) + 1):
+        for s in (-1, 1):
+            m.box((min(s * DX / 2, s * (DX / 2 + e)), y - 0.1, zf + h + 0.0), (max(s * DX / 2, s * (DX / 2 + e)), y + 0.1, zf + h + 0.22), W)
+    # toit irimoya sur l'ensemble véranda comprise
+    big = DX > 20 or DY > 20
+    if DY >= DX:
+        _rot_merge(m, lambda s: A.hip_roof(s, 0, 0, zf + h + 0.42, DY + 2 * e, DX + 2 * e, pitch_deg=29, over=1.8,
+                                            mat=roof_mat, irimoya=0.55, upturn=0.5, tiles='ribs' if big else True), Rz(90))
+    else:
+        A.hip_roof(m, 0, 0, zf + h + 0.42, DX + 2 * e, DY + 2 * e, pitch_deg=29, over=1.8, mat=roof_mat, irimoya=0.55,
+                   upturn=0.5, tiles='ribs' if big else True)
+    # escaliers d'accès (sud et nord) + garde-corps de véranda
+    A.stairs(m, -DX / 2 - ev - 0.15 - 1.6, 0, 0.45, zf, 4.0, 1.6, axis='x', sign=1, mat='Wood_Raw')
+    A.stone_steps(m, -DX / 2 - ev - 0.6 - 1.4 - 1.6 + 0.0, 0, 0, 0.45, 4.4, 1.4, cheek=False) if False else None
+    m.box((-DX / 2 - ev - 0.6 - 2.4, -2.6, 0), (-DX / 2 - ev - 0.6, 2.6, 0.45), 'Stone_Clean', bevel=0.04, col=True) if False else None
+    return m, zf
+
+
+@asset('SM_School_Refectory', 'school', 'Réfectoire 34 × 18 m : grandes tables, cuisine, véranda')
+def refectory():
+    m, zf = hall('SM_School_Refectory', 18.0, 34.0)
+    return m
+
+
+@asset('SM_School_Refectory_Furniture', 'school', 'Mobilier du réfectoire (même pivot)')
+def refectory_f():
+    m = Mesh('SM_School_Refectory_Furniture')
+    z = 1.0
+    for x in (-5.0, 0.0):
+        for y in (-9.0, 0.0, 9.0):
+            F.long_table(m, x, y, z, L=7.0, wd=1.2, rot=0)
+    # cuisine au nord : plans de travail, fourneaux en pierre, jarres, tonneaux
+    m.box((6.5, -15.0, z), (8.6, 15.0, z + 0.9), 'Wood_Raw', bevel=0.01)
+    for y in (-12.0, -6.0, 6.0, 12.0):
+        m.box((5.0, y - 1.2, z), (6.2, y + 1.2, z + 0.85), 'Stone', bevel=0.04)
+        m.cyl((5.6, y, z + 0.85), (5.6, y, z + 1.1), 0.45, 'Metal_Dark', seg=16)
+    for y in np.linspace(-14, 14, 8):
+        P.jar(m, 8.2, y, z + 0.9, 0.5, 0.2)
+    for y in (-3.0, -1.8, 1.8, 3.0):
+        P.barrel(m, 7.8, y, z)
+    for x in (-8.0, -3.0, 2.0):
+        for y in (-12.0, 12.0):
+            A.hanging_lantern_box(m, x, y, z + 6.0 - 0.3 - 0.22, s=0.4, h=0.6)
+    m.tags = ['free'] * len(m.V)
+    return m
+
+
+@asset('SM_School_Dojo_Indoor', 'school', 'Dojo couvert 30 × 20 m : parquet, râteliers, makiwara')
+def dojo_indoor():
+    m, zf = hall('SM_School_Dojo_Indoor', 20.0, 30.0, h=7.0)
+    z = zf
+    F.weapon_rack(m, 9.5, -8.0, z, rot=180, L=3.0)
+    F.weapon_rack(m, 9.5, 8.0, z, rot=180, L=3.0)
+    for y in (-12.0, -9.0, 9.0, 12.0):
+        F.makiwara(m, 7.5, y, z)
+    # kamiza : estrade d'honneur au nord
+    m.box((8.0, -4.0, z), (9.85, 4.0, z + 0.3), W, bevel=0.02)
+    m.box((9.8, -1.0, z + 1.2), (9.85, 1.0, z + 3.4), 'Paper')
+    return m
+
+
+@asset('SM_School_Library', 'school', 'Bibliothèque 28 × 16 m : rayonnages hauts, tables de lecture')
+def library():
+    m, zf = hall('SM_School_Library', 16.0, 28.0, h=6.5)
+    return m
+
+
+@asset('SM_School_Library_Furniture', 'school', 'Mobilier de la bibliothèque (même pivot)')
+def library_f():
+    m = Mesh('SM_School_Library_Furniture')
+    z = 1.0
+    for i in range(5):
+        for s in (-1, 1):
+            F.shelf(m, -3.0 + i * 2.6, s * 8.5, z, rot=90, w=8.0, h=3.4, d=0.5, seed=i * 2 + (s > 0),
+                    kind='books' if i % 2 == 0 else 'scrolls')
+    for y in (-4.0, 4.0):
+        F.long_table(m, -6.0, y, z, L=4.0, wd=1.2, rot=90)
+    m.tags = ['free'] * len(m.V)
+    return m
+
+
+# ====================================================================== dortoirs
+DORM_DX, DORM_DY = 14.0, 48.0
+ROOM_W = 4.0
+
+
+@asset('SM_School_Dormitory', 'school', 'Dortoir 2 niveaux 48 × 14 m : 44 chambres individuelles, couloir central, 2 escaliers')
+def dormitory():
+    m = Mesh('SM_School_Dormitory')
+    DX, DY = DORM_DX, DORM_DY
+    zf = 0.6
+    fh = 3.6
+    m.box((-DX / 2 - 0.3, -DY / 2 - 0.3, 0), (DX / 2 + 0.3, DY / 2 + 0.3, zf - 0.05), 'Stone', bevel=0.04, col=True)
+    walls = A.footprint_walls(DX, DY)
+    nrooms = int((DY - 8.0) / ROOM_W)   # 2 cages d'escalier de 4 m aux extrémités
+    corr = 2.4
+    for lvl in range(2):
+        z0 = zf + lvl * fh
+        z1 = z0 + fh - (0.3 if lvl == 0 else 0.0)
+        for sd in A.SIDES:
+            a, b = walls[sd]
+            L = float(np.hypot(b[0] - a[0], b[1] - a[1]))
+            o = []
+            if sd in ('S', 'N'):
+                # une fenêtre par chambre
+                for i in range(nrooms):
+                    u = 4.0 + i * ROOM_W + 1.0
+                    o.append(dict(u0=u, u1=u + 2.0, z0=z0 + 0.9, z1=z0 + 2.3, kind='window'))
+                if sd == 'S' and lvl == 0:
+                    pass
+            else:
+                if lvl == 0:
+                    o.append(dict(u0=L / 2 - 1.0, u1=L / 2 + 1.0, z0=z0, z1=z0 + 2.3, kind='door', leaf_side=1))
+                else:
+                    o.append(dict(u0=L / 2 - 1.0, u1=L / 2 + 1.0, z0=z0 + 1.0, z1=z0 + 2.3, kind='window'))
+            A.wall(m, a, b, z0, z1, t=0.2, openings=o, step=2.0)
+        # plancher
+        if lvl == 0:
+            m.box((-DX / 2 + 0.1, -DY / 2 + 0.1, z0 - 0.05), (DX / 2 - 0.1, DY / 2 - 0.1, z0), 'Wood_Floor', col=True)
+        else:
+            holes = [(-corr / 2 - 0.05, corr / 2 + 0.05 + 0.0, -DY / 2 + 0.1, -DY / 2 + 4.0 - 0.1) if False else
+                     (-DX / 2 + 0.1, -corr / 2, -DY / 2 + 0.6, -DY / 2 + 3.6),
+                     (corr / 2, DX / 2 - 0.1, DY / 2 - 3.6, DY / 2 - 0.6)]
+            A.slab(m, -DX / 2 + 0.1, DX / 2 - 0.1, -DY / 2 + 0.1, DY / 2 - 0.1, z0 - 0.3, z0, 'Wood_Floor', holes=holes, under='Wood_Raw')
+        # cloisons de couloir (x = ±corr/2) avec une porte par chambre
+        for s in (-1, 1):
+            x = s * corr / 2
+            o = []
+            for i in range(nrooms):
+                yy = -DY / 2 + 4.0 + i * ROOM_W
+                u = (yy - (-DY / 2 + 4.0)) + 1.2
+                o.append(dict(u0=u, u1=u + 1.5, z0=z0, z1=z0 + 2.25, kind='door', leaf_side=1 if s > 0 else -1))
+            a, b = (x, -DY / 2 + 4.0), (x, DY / 2 - 4.0)
+            if s < 0:
+                A.wall(m, b, a, z0, z1, t=0.14, openings=[dict(oo, u0=(DY - 8.0) - oo['u1'], u1=(DY - 8.0) - oo['u0']) for oo in o],
+                       post=0.14, step=2.0, rails=False)
+            else:
+                A.wall(m, a, b, z0, z1, t=0.14, openings=o, post=0.14, step=2.0, rails=False)
+            # cloisons entre chambres
+            for i in range(nrooms + 1):
+                yy = -DY / 2 + 4.0 + i * ROOM_W
+                xa, xb = (corr / 2 + 0.07, DX / 2 - 0.1) if s > 0 else (-DX / 2 + 0.1, -corr / 2 - 0.07)
+                m.box((xa, yy - 0.06, z0), (xb, yy + 0.06, z1), 'Plaster')
+                m.collision_box(((xa + xb) / 2, yy, (z0 + z1) / 2), (xb - xa, 0.12, z1 - z0))
+        # escaliers dans les cages (extrémités)
+        if lvl == 0:
+            A.stairs(m, -DX / 2 + 0.6 + 0.0, -DY / 2 + 2.1, z0, z0 + fh, 2.6, 5.6, axis='x', sign=1, mat=W) if False else None
+            A.stairs(m, -corr / 2 - 5.2, -DY / 2 + 2.1, z0, z0 + fh, 2.8, 5.0, axis='x', sign=1, mat=W)
+            A.stairs(m, corr / 2 + 5.2, DY / 2 - 2.1, z0, z0 + fh, 2.8, 5.0, axis='x', sign=-1, mat=W)
+    A.ceiling(m, -DX / 2 + 0.1, DX / 2 - 0.1, -DY / 2 + 0.1, DY / 2 - 0.1, zf + 2 * fh - 0.55, beams=2.0)
+    ztop = zf + 2 * fh - 0.3
+    _rot_merge(m, lambda s: A.hip_roof(s, 0, 0, ztop, DY, DX, pitch_deg=27, over=1.4, mat='Roof_Slate', irimoya=0.6,
+                                        upturn=0.3, tiles='ribs'), Rz(90))
+    # auvent du rez-de-chaussée (côtés longs)
+    tan = math.tan(math.radians(22))
+    for s in (-1, 1):
+        A.roof_plane(m, (s * (DX / 2 + 1.2), 0, zf + fh - 0.5 - 1.2 * tan), (0, 1), (-s, 0), 1.2, 1.2 * tan,
+                     lambda v: -DY / 2 - 0.3, lambda v: DY / 2 + 0.3, mat='Roof_Slate', tiles='ribs', rafters=0.6, wall_d=1.2)
+    for s in (-1, 1):
+        m.box((s * DX / 2 - 0.4 * (s < 0) + 0.0, -0.9, 0), (s * DX / 2 + 0.4 * (s > 0), 0.9, zf - 0.2), 'Stone', bevel=0.03) if False else None
+        m.box((min(s * DX / 2, s * (DX / 2 + 0.7)), -1.2, 0) if False else (-0.0, 0, 0), (0, 0, 0), 'Stone') if False else None
+    for y in (-1.3, 1.3):
+        pass
+    # marches devant les portes des pignons
+    for s in (-1, 1):
+        y0, y1 = sorted((s * DY / 2, s * (DY / 2 + 0.8)))
+        m.box((-1.2, y0, 0), (1.2, y1, zf - 0.2), 'Stone', bevel=0.03, col=True)
+    return m
+
+
+@asset('SM_School_Dormitory_Furniture', 'school', 'Mobilier des 44 chambres du dortoir (même pivot)')
+def dormitory_f():
+    m = Mesh('SM_School_Dormitory_Furniture')
+    DX, DY = DORM_DX, DORM_DY
+    nrooms = int((DY - 8.0) / ROOM_W)
+    for lvl in range(2):
+        z = 0.6 + lvl * 3.6
+        for s in (-1, 1):
+            for i in range(nrooms):
+                yy = -DY / 2 + 4.0 + i * ROOM_W + ROOM_W / 2
+                xo = s * (DX / 2 - 0.4)
+                F.tatami_floor(m, min(s * 1.4, s * (DX / 2 - 0.15)), max(s * 1.4, s * (DX / 2 - 0.15)), yy - ROOM_W / 2 + 0.1, yy + ROOM_W / 2 - 0.1, z)
+                F.futon(m, s * (DX / 2 - 1.8), yy - 0.9, z + 0.05, rot=0)
+                F.desk(m, s * (DX / 2 - 0.55), yy + 1.0, z + 0.05, rot=180 if s > 0 else 0, w=1.0, d=0.6)
+                F.chair(m, s * (DX / 2 - 1.2), yy + 1.0, z + 0.05, rot=0 if s > 0 else 180)
+                F.shelf(m, s * 1.9, yy + 1.45, z + 0.05, rot=-90 if s > 0 else 90, w=0.9, h=1.8, d=0.35, seed=i + lvl * 50)
+                A.hanging_lantern_box(m, s * (DX / 2 - 2.6), yy, z + 3.3 - (0.3 if lvl == 0 else 0.55) - 0.05, s=0.3, h=0.4)
+    m.tags = ['free'] * len(m.V)
+    return m
+
+
+# ====================================================================== réserve d'armes maudites (kura)
+@asset('SM_School_CursedArmory', 'school', 'Réserve d\'armes maudites : entrepôt kura 12 × 8 m, murs épais, porte blindée, talismans')
+def armory():
+    m = Mesh('SM_School_CursedArmory')
+    DX, DY = 8.0, 12.0
+    m.box((-DX / 2 - 0.4, -DY / 2 - 0.4, 0), (DX / 2 + 0.4, DY / 2 + 0.4, 0.9), 'Stone', bevel=0.05, col=True)
+    walls = A.footprint_walls(DX, DY)
+    z0, h = 0.9, 7.0
+    for sd, (a, b) in walls.items():
+        L = float(np.hypot(b[0] - a[0], b[1] - a[1]))
+        o = []
+        if sd == 'S':
+            o.append(dict(u0=L / 2 - 1.0, u1=L / 2 + 1.0, z0=z0, z1=z0 + 2.4, kind='open'))
+        for u in (L / 4 - 0.4, 3 * L / 4 - 0.4):
+            o.append(dict(u0=u, u1=u + 0.8, z0=z0 + 4.4, z1=z0 + 5.2, kind='bars'))
+        A.wall(m, a, b, z0, z0 + h, t=0.5, openings=o, frame=False, mat='Plaster', wainscot=1.8, wmat='Wood_Dark')
+    # bandeau en pierre (namako) en pied de mur et cordon
+    for sd, (a, b) in walls.items():
+        M, L = A._frame(a, b)
+        m.box((-0.1, 0.25, z0 + 3.4), (L + 0.1, 0.36, z0 + 3.55), 'Plaster', M=M)
+    # porte blindée (deux battants épais ouverts) + encadrement
+    m.box((-DX / 2 - 0.45, -1.3, z0), (-DX / 2 - 0.25, 1.3, z0 + 0.1), 'Stone_Clean')
+    for s in (-1, 1):
+        m.box((-DX / 2 - 0.55, s * 1.0 - 0.2 * (s > 0) + (0.0 if s > 0 else -0.0), z0), (-DX / 2 - 0.25, s * 1.0 + 0.2 * (s < 0) * 0 + (0.2 if s > 0 else 0.0) - (0.0), z0 + 2.6), W) if False else None
+        m.box((-DX / 2 - 0.6, min(s * 1.0, s * 1.25), z0), (-DX / 2 - 0.25, max(s * 1.0, s * 1.25), z0 + 2.6), W, bevel=0.02)
+        # battant ouvert à 90°, plaqué contre la façade
+        m.box((-DX / 2 - 0.62 - 0.16, min(s * 1.25, s * 2.25), z0 + 0.02), (-DX / 2 - 0.62, max(s * 1.25, s * 2.25), z0 + 2.4), 'Plaster', bevel=0.03)
+        for zz in (z0 + 0.5, z0 + 1.2, z0 + 1.9):
+            m.box((-DX / 2 - 0.8, min(s * 1.3, s * 2.2), zz), (-DX / 2 - 0.77, max(s * 1.3, s * 2.2), zz + 0.06), 'Metal_Dark')
+    m.box((-DX / 2 - 0.6, -1.25, z0 + 2.6), (-DX / 2 - 0.25, 1.25, z0 + 2.9), W, bevel=0.02)
+    # talismans (ofuda) collés autour de la porte
+    rng = np.random.default_rng(13)
+    for i in range(14):
+        y = rng.uniform(-2.5, 2.5)
+        zz = rng.uniform(z0 + 0.4, z0 + 3.2)
+        if abs(y) < 1.3 and zz < z0 + 2.9:
+            continue
+        m.box((-DX / 2 - 0.27, y - 0.05, zz - 0.18), (-DX / 2 - 0.255, y + 0.05, zz + 0.18), 'Paper')
+    # plancher intérieur + étage
+    m.box((-DX / 2 + 0.25, -DY / 2 + 0.25, z0), (DX / 2 - 0.25, DY / 2 - 0.25, z0 + 0.06), 'Wood_Floor', col=True)
+    A.slab(m, -DX / 2 + 0.25, DX / 2 - 0.25, -DY / 2 + 0.25, DY / 2 - 0.25, z0 + 3.3, z0 + 3.55, 'Wood_Floor',
+           holes=[(0.5, DX / 2 - 0.25, DY / 2 - 1.6, DY / 2 - 0.25)], under='Wood_Raw')
+    A.stairs(m, 0.5, DY / 2 - 0.95, z0 + 0.06, z0 + 3.55, 1.2, 3.2, axis='x', sign=1, mat=W)
+    for zz in (z0 + 0.06, z0 + 3.55):
+        F.weapon_rack(m, DX / 2 - 0.6, -3.0, zz, rot=180, L=3.0)
+        F.weapon_rack(m, -DX / 2 + 0.6, 2.5, zz, rot=0, L=3.0)
+        for y in (-4.5, -1.5, 1.0):
+            m.box((-0.6, y - 0.45, zz), (0.6, y + 0.45, zz + 0.7), 'Lacquer_Red', bevel=0.03)  # coffres laqués scellés
+            m.box((-0.62, y - 0.05, zz), (0.62, y + 0.05, zz + 0.72), 'Paper')
+    A.ceiling(m, -DX / 2 + 0.25, DX / 2 - 0.25, -DY / 2 + 0.25, DY / 2 - 0.25, z0 + h - 0.3, beams=1.5)
+    A.gable_roof(m, 0, 0, z0 + h, DY, DX, pitch_deg=28, over=0.9, over_end=0.7, mat='Roof_Slate', axis='y', wall_t=0.5,
+                 upturn=0.0)
+    return m
+
+
+# ====================================================================== portail, enceinte, galeries
+@asset('SM_School_MainGate', 'school', 'Portail principal couvert (passage 6 m), battants ouverts, toit irimoya, murets crépis')
+def main_gate():
+    m = Mesh('SM_School_MainGate')
+    span, H = 6.4, 5.6
+    for s in (-1, 1):
+        for x in (-1.6, 1.6):
+            m.box((x - 0.5, s * span / 2 - 0.5, 0), (x + 0.5, s * span / 2 + 0.5, 0.4), 'Stone', bevel=0.05)
+            m.cyl((x, s * span / 2, 0.4), (x, s * span / 2, H), 0.3, W, seg=16)
+        # battants ouverts (plaqués vers l'intérieur)
+        y0 = s * (span / 2 - 0.35)
+        m.box((0.4, min(y0, y0 - s * 2.9), 0.05), (0.55, max(y0, y0 - s * 2.9), 4.2), W, bevel=0.02) if False else None
+        m.box((-1.25, min(s * span / 2 - s * 0.32, s * span / 2 - s * 0.47), 0.05), (1.8, max(s * span / 2 - s * 0.32, s * span / 2 - s * 0.47), 4.3), W, bevel=0.02)
+        for zz in (0.6, 2.2, 3.8):
+            m.box((-1.25, min(s * span / 2 - s * 0.47, s * span / 2 - s * 0.52), zz), (1.8, max(s * span / 2 - s * 0.47, s * span / 2 - s * 0.52), zz + 0.12), 'Metal_Dark')
+        # murets crépis de part et d'autre, chaperon tuilé
+        yw0, yw1 = sorted((s * (span / 2 + 0.3), s * (span / 2 + 6.0)))
+        m.box((-0.6, yw0, 0), (0.6, yw1, 0.9), 'Stone', bevel=0.04)
+        m.box((-0.45, yw0, 0.9), (0.45, yw1, 2.8), 'Plaster', col=True)
+        A.gable_roof(m, 0, (yw0 + yw1) / 2, 2.8, yw1 - yw0, 0.9, pitch_deg=30, over=0.35, over_end=0.0, mat='Roof_Slate',
+                     axis='y', gable=False, rafters=0)
+    for x in (-1.6, 1.6):
+        m.box((x - 0.25, -span / 2 - 0.6, H - 1.6), (x + 0.25, span / 2 + 0.6, H - 1.1), W, bevel=0.02)
+        m.box((x - 0.3, -span / 2 - 0.9, H), (x + 0.3, span / 2 + 0.9, H + 0.4), W, bevel=0.02)
+    for s in (-1, 1):
+        m.box((-2.2, s * span / 2 - 0.3, H - 0.3), (2.2, s * span / 2 + 0.3, H), W, bevel=0.02)
+    # plaque (nom de l'école) au-dessus du passage
+    m.box((1.85, -1.0, H - 1.05), (1.95, 1.0, H - 0.25), W)
+    _rot_merge(m, lambda s: A.hip_roof(s, 0, 0, H + 0.4, span + 1.8, 3.8, pitch_deg=32, over=1.4, mat='Roof_Slate',
+                                        irimoya=0.55, upturn=0.45), Rz(90))
+    for s in (-1, 1):
+        for x in (-1.6, 1.6):
+            m.collision_box((x, s * span / 2, H / 2), (0.6, 0.6, H))
+    return m
+
+
+@asset('SM_School_EnclosureWall_8m', 'kit', 'Mur d\'enceinte 8 m : soubassement pierre, crépi, chaperon de tuiles (h 3,6 m)')
+def enclosure_wall():
+    m = Mesh('SM_School_EnclosureWall_8m')
+    A.stone_wall(m, (0, -4.0), (0, 4.0), 0, 1.4, t=1.0, seed=5)
+    m.box((-0.35, -4.0, 1.4), (0.35, 4.0, 3.1), 'Plaster', col=True)
+    for y in np.arange(-3.6, 4.0, 1.8):
+        m.box((-0.38, y - 0.08, 1.4), (0.38, y + 0.08, 3.1), W)
+    m.box((-0.38, -4.0, 1.4), (0.38, 4.0, 1.5), W)
+    A.gable_roof(m, 0, 0, 3.1, 8.0, 0.7, pitch_deg=30, over=0.4, over_end=0.0, mat='Roof_Slate', axis='y', gable=False,
+                 rafters=0.0)
+    m.box((-0.35, -4.0, 3.05), (0.35, 4.0, 3.25), 'Plaster')
+    return m
+
+
+@asset('SM_School_RetainingWall_8m', 'kit', 'Mur de soutènement en blocs (ishigaki) 8 m × 4 m, léger fruit')
+def retaining_wall():
+    m = Mesh('SM_School_RetainingWall_8m')
+    A.stone_wall(m, (0, -4.0), (0, 4.0), 0, 4.0, t=1.2, block=(1.0, 0.5), batter=0.3, seed=8)
+    return m
+
+
+@asset('SM_School_CoveredWalkway_8m', 'kit', 'Galerie couverte (kairō) 8 m : plancher surélevé, poteaux, toit tuilé')
+def walkway():
+    m = Mesh('SM_School_CoveredWalkway_8m')
+    L, Wd = 8.0, 3.2
+    for y in (-L / 2, 0.0, L / 2):
+        for x in (-Wd / 2, Wd / 2):
+            m.box((x - 0.3, y - 0.3, 0), (x + 0.3, y + 0.3, 0.3), 'Stone', bevel=0.03)
+            m.cyl((x, y, 0.3), (x, y, 3.3), 0.13, W, seg=12)
+    m.box((-Wd / 2 - 0.1, -L / 2, 0.3), (Wd / 2 + 0.1, L / 2, 0.45), 'Wood_Floor', col=True)
+    for x in (-Wd / 2, Wd / 2):
+        m.box((x - 0.15, -L / 2, 3.3), (x + 0.15, L / 2, 3.55), W)
+        m.box((x - 0.06, -L / 2, 0.45), (x + 0.06, L / 2, 0.55), W)
+    for y in (-L / 2 + 0.15, 0.0, L / 2 - 0.15):
+        m.box((-Wd / 2, y - 0.1, 3.3), (Wd / 2, y + 0.1, 3.55), W)
+    A.gable_roof(m, 0, 0, 3.55, L, Wd, pitch_deg=26, over=0.9, over_end=0.0, mat='Roof_Slate', axis='y', gable=False,
+                 rafters=0.5)
+    return m
+
+
+@asset('SM_School_CoveredBridge', 'school', 'Pont de bois couvert, portée 20 m × 4 m, toit tuilé')
+def covered_bridge():
+    m = Mesh('SM_School_CoveredBridge')
+    L, Wd, rise = 20.0, 4.0, 1.0
+    arch_bridge_wood(m, L, Wd, rise, 'Wood_Floor', W, W, pier_depth=4.0, n_posts=9)
+
+    def z(y):
+        return rise * (1 - (2 * y / L) ** 2)
+    # poteaux de toiture le long des garde-corps
+    for gx in (-Wd / 2 + 0.06, Wd / 2 - 0.06):
+        for y in np.linspace(-L / 2 + 0.1, L / 2 - 0.1, 9):
+            m.box((gx - 0.08, y - 0.08, z(y) + 1.0), (gx + 0.08, y + 0.08, rise + 3.0), W, grain=2)
+        m.box((gx - 0.14, -L / 2, rise + 3.0), (gx + 0.14, L / 2, rise + 3.25), W)
+    for y in np.linspace(-L / 2 + 0.1, L / 2 - 0.1, 9):
+        m.box((-Wd / 2, y - 0.1, rise + 3.0), (Wd / 2, y + 0.1, rise + 3.25), W)
+    A.gable_roof(m, 0, 0, rise + 3.25, L, Wd, pitch_deg=28, over=0.8, over_end=0.6, mat='Roof_Slate', axis='y',
+                 gable=False, rafters=0.5, upturn=0.0)
+    return m
+
+
+@asset('SM_School_Pond', 'school', 'Bassin 22 × 12 m : bordure de rochers, fond (l\'eau se pose dans Unreal à z = -0,3 m)')
+def pond():
+    m = Mesh('SM_School_Pond')
+    a, b = 11.0, 6.0
+    n = 48
+    rng = np.random.default_rng(21)
+    # fond
+    poly = [(a * math.cos(2 * math.pi * i / n), b * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    m.prism(poly, -1.1, -0.9, 'Earth')
+    # berge : anneau de blocs + rochers
+    for i in range(n):
+        t0 = 2 * math.pi * i / n
+        t1 = 2 * math.pi * (i + 1) / n
+        pin = [(a * math.cos(t), b * math.sin(t)) for t in (t0, t1)]
+        pout = [((a + 1.2) * math.cos(t), (b + 1.2) * math.sin(t)) for t in (t1, t0)]
+        m.prism(pin + pout, -1.1, 0.05, 'Stone')
+        if i % 2 == 0:
+            r = 0.4 + rng.random() * 0.5
+            tm = (t0 + t1) / 2
+            c = ((a + 0.5) * math.cos(tm), (b + 0.5) * math.sin(tm), 0.0)
+            m.sphere(c, r, 'Stone', seg=9, rings=6, sz=0.55)
+    m.collision_box((0, 0, -1.0), (2 * a, 2 * b, 0.2))
+    return m
+
+
+# ====================================================================== terrain d'entraînement & place
+@asset('SM_School_Estrade', 'school', 'Estrade cérémonielle 9,5 × 6,5 m (+1,15 m), 3 escaliers, pupitre, auvent tuilé sur 4 piliers')
+def estrade():
+    m = Mesh('SM_School_Estrade')
+    DX, DY, H = 6.5, 9.5, 1.15
+    # plateforme : soubassement bois massif
+    m.box((-DX / 2, -DY / 2, 0), (DX / 2, DY / 2, H - 0.1), W, col=True)
+    for x in np.linspace(-DX / 2, DX / 2, 5):
+        for y in (-DY / 2, DY / 2):
+            m.box((x - 0.1, y - 0.1, 0), (x + 0.1, y + 0.1, H - 0.1), 'Wood_Raw', grain=2)
+    m.box((-DX / 2 - 0.05, -DY / 2 - 0.05, H - 0.1), (DX / 2 + 0.05, DY / 2 + 0.05, H), 'Wood_Floor')
+    # escaliers : frontal (sud) + latéraux
+    A.stairs(m, -DX / 2 - 1.6, 0, 0, H, 3.0, 1.6, axis='x', sign=1, mat='Wood_Raw')
+    for s in (-1, 1):
+        A.stairs(m, -1.5, s * (DY / 2 + 1.6), 0, H, 1.4, 1.6, axis='y', sign=-s, mat='Wood_Raw')
+    # garde-corps moulurés (ouverts aux escaliers)
+    zz = H
+    e = 0.12
+    A.railing(m, [(-DX / 2 + e, -1.6), (-DX / 2 + e, -DY / 2 + e), (-2.3, -DY / 2 + e)], zz, h=0.9, step=1.2)
+    A.railing(m, [(-DX / 2 + e, 1.6), (-DX / 2 + e, DY / 2 - e), (-2.3, DY / 2 - e)], zz, h=0.9, step=1.2)
+    A.railing(m, [(-0.7, -DY / 2 + e), (DX / 2 - e, -DY / 2 + e), (DX / 2 - e, DY / 2 - e), (-0.7, DY / 2 - e)], zz, h=0.9, step=1.2)
+    # pupitre
+    m.box((-DX / 2 + 0.8, -0.45, H), (-DX / 2 + 1.4, 0.45, H + 1.05), W, bevel=0.02)
+    m.beam((-DX / 2 + 0.7, -0.55, H + 1.05), (-DX / 2 + 1.5, -0.55, H + 1.2), 0.0001 + 1.1, 0.05, W) if False else None
+    m.box((-DX / 2 + 0.7, -0.55, H + 1.05), (-DX / 2 + 1.5, 0.55, H + 1.12), W, bevel=0.01)
+    # auvent : 4 piliers + fond en boiserie + toit à pignon sur la moitié arrière
+    xb0 = 0.0
+    for x in (xb0, DX / 2 - 0.2):
+        for y in (-DY / 2 + 0.3, DY / 2 - 0.3):
+            m.cyl((x, y, H), (x, y, H + 3.6), 0.17, W, seg=14)
+    m.box((DX / 2 - 0.35, -DY / 2 + 0.3, H), (DX / 2 - 0.2, DY / 2 - 0.3, H + 3.4), 'Wood_Raw')
+    for x in (xb0, DX / 2 - 0.2):
+        m.box((x - 0.15, -DY / 2 - 0.2, H + 3.6), (x + 0.15, DY / 2 + 0.2, H + 3.85), W, bevel=0.015)
+    for y in (-DY / 2 + 0.3, DY / 2 - 0.3):
+        m.box((xb0 - 0.2, y - 0.14, H + 3.6), (DX / 2, y + 0.14, H + 3.85), W, bevel=0.015)
+    A.gable_roof(m, (xb0 + DX / 2 - 0.2) / 2, 0, H + 3.85, DY - 0.6, DX / 2 - 0.2, pitch_deg=30, over=1.0, over_end=0.9,
+                 mat='Roof_Slate', axis='y', gable_mat='Wood_Raw', upturn=0.15)
+    return m
+
+
+@asset('SM_School_DojoPavilion', 'school', 'Pavillon dojo ouvert 11 × 5,5 m sur plateforme +0,6 m, toit ardoise')
+def dojo_pavilion():
+    m = Mesh('SM_School_DojoPavilion')
+    DX, DY = 5.5, 11.0
+    m.box((-DX / 2, -DY / 2, 0), (DX / 2, DY / 2, 0.5), 'Stone', bevel=0.04, col=True)
+    m.box((-DX / 2 + 0.05, -DY / 2 + 0.05, 0.5), (DX / 2 - 0.05, DY / 2 - 0.05, 0.6), 'Wood_Floor', col=True)
+    for x in (-DX / 2 + 0.2, DX / 2 - 0.2):
+        for y in np.linspace(-DY / 2 + 0.2, DY / 2 - 0.2, 5):
+            m.box((x - 0.12, y - 0.12, 0.6), (x + 0.12, y + 0.12, 3.6), W, bevel=0.015, grain=2)
+    for x in (-DX / 2 + 0.2, DX / 2 - 0.2):
+        m.box((x - 0.14, -DY / 2, 3.6), (x + 0.14, DY / 2, 3.85), W)
+    for y in np.linspace(-DY / 2 + 0.2, DY / 2 - 0.2, 5):
+        m.box((-DX / 2, y - 0.12, 3.6), (DX / 2, y + 0.12, 3.85), W)
+    # mur de fond (nord) en planches + râtelier
+    A.wall(m, (DX / 2 - 0.2, DY / 2 - 0.2), (DX / 2 - 0.2, -DY / 2 + 0.2), 0.6, 3.6, t=0.08, mat='Wood_Raw', rails=False)
+    A.railing(m, [(-DX / 2 + 0.2, -DY / 2 + 0.2), (DX / 2 - 0.4, -DY / 2 + 0.2)], 0.6, h=0.7)
+    A.railing(m, [(-DX / 2 + 0.2, DY / 2 - 0.2), (DX / 2 - 0.4, DY / 2 - 0.2)], 0.6, h=0.7)
+    A.ceiling(m, -DX / 2 + 0.3, DX / 2 - 0.3, -DY / 2 + 0.3, DY / 2 - 0.3, 3.6, beams=1.8) if False else None
+    A.gable_roof(m, 0, 0, 3.85, DY, DX, pitch_deg=26, over=0.9, over_end=0.7, mat='Roof_Slate', axis='y',
+                 gable_mat='Wood_Raw', upturn=0.1)
+    A.stairs(m, -DX / 2 - 0.8, 0, 0, 0.6, 2.4, 0.8, mat='Wood_Raw')
+    F.weapon_rack(m, DX / 2 - 0.6, -2.5, 0.6, rot=180, L=2.4)
+    F.weapon_rack(m, DX / 2 - 0.6, 2.5, 0.6, rot=180, L=2.4)
+    return m
+
+
+@asset('SM_School_ArenaMarkings', 'school', 'Marquage à la chaux de l\'arène : carré 13 × 13 m double bordure + cercle Ø 4,5 m (à poser sur le sol)')
+def arena():
+    m = Mesh('SM_School_ArenaMarkings')
+    t = 0.012
+    for half, w in ((6.5, 0.1), (6.1, 0.06)):
+        m.box((-half, -half, 0), (half, -half + w, t), 'Chalk')
+        m.box((-half, half - w, 0), (half, half, t), 'Chalk')
+        m.box((-half, -half + w, 0), (-half + w, half - w, t), 'Chalk')
+        m.box((half - w, -half + w, 0), (half, half - w, t), 'Chalk')
+    n = 64
+    r0, r1 = 2.25 - 0.05, 2.25 + 0.05
+    for i in range(n):
+        a0 = 2 * math.pi * i / n
+        a1 = 2 * math.pi * (i + 1) / n
+        m.prism([(r0 * math.cos(a0), r0 * math.sin(a0)), (r1 * math.cos(a0), r1 * math.sin(a0)),
+                 (r1 * math.cos(a1), r1 * math.sin(a1)), (r0 * math.cos(a1), r0 * math.sin(a1))], 0, t, 'Chalk')
+    return m

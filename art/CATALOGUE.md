@@ -1,0 +1,96 @@
+# Catalogue des modèles 3D
+
+Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensions en mètres (X nord-sud × Y est-ouest × Z hauteur), pivot au centre de l'emprise au niveau du sol. « Fermé » et « posé » : résultat du contrôle automatique (chaque pièce est un solide fermé ; chaque pièce touche le sol ou une autre pièce qui le touche).
+
+**65 modèles.**
+
+## Village
+
+| Modèle | Description | Taille (m) | Triangles | Collisions UCX | Fermé / posé | Aperçu |
+|---|---|---|---:|---:|---|---|
+| `SM_Village_House_A` | Maison 8 × 6 5 m  toit ardoise  2 fenêtres rondes  tuyau métallique  jarres | 8.65 × 9.48 × 5.7 | 23 696 | 27 | ✅ | [voir](previews/SM_Village_House_A_3q.jpg) |
+| `SM_Village_House_B` | Maison 9 × 7 m  toit terre cuite  tuyau et boîtier mural | 9.51 × 10.46 × 5.77 | 25 088 | 30 | ✅ | [voir](previews/SM_Village_House_B_3q.jpg) |
+| `SM_Village_House_C` | Maison 8 × 6 m à pignon sur rue  toit ardoise  fenêtre ronde haute | 9.48 × 7.84 × 6.07 | 22 496 | 27 | ✅ | [voir](previews/SM_Village_House_C_3q.jpg) |
+| `SM_Village_Shed` | Cabanon en planches 2 6 × 2 2 m | 3.01 × 3.36 × 3.13 | 2 428 | 8 | ✅ | [voir](previews/SM_Village_Shed_3q.jpg) |
+| `SM_Village_Inn` | Auberge 2 étages 12 × 9 m  h ≈ 8 5 m  intérieur tatami  noren  balcon  lanternes | 11.72 × 14.35 × 9.47 | 83 788 | 67 | ✅ | [voir](previews/SM_Village_Inn_3q.jpg) |
+| `SM_Village_RamenStand` | Stand de ramen 6 × 3 5 m : comptoir  4 tabourets  noren  2 lanternes  tonneaux | 4.63 × 7.23 × 3.64 | 4 876 | 6 | ✅ | [voir](previews/SM_Village_RamenStand_3q.jpg) |
+| `SM_Village_Stall_Produce` | Étal de produits 3 5 × 2 5 m  auvent toile  paniers  caisses | 3.55 × 4 × 2.37 | 2 832 | 1 | ✅ | [voir](previews/SM_Village_Stall_Produce_3q.jpg) |
+| `SM_Village_Stall_Tarp` | Étal marchand à bâche 3 × 2 5 m | 3.07 × 3.41 × 2.62 | 664 | 2 | ✅ | [voir](previews/SM_Village_Stall_Tarp_3q.jpg) |
+| `SM_Village_Bridge_Red` | Pont rouge central 11 × 4 m  arche +1 2 m  tablier en planches  giboshi | 4.5 × 11.6 × 5.1 | 7 948 | 22 | ✅ | [voir](previews/SM_Village_Bridge_Red_3q.jpg) |
+| `SM_Village_Bridge_Canal` | Passerelle en bois naturel 4 5 × 1 8 m | 2.3 × 5.1 × 3.25 | 5 056 | 22 | ✅ | [voir](previews/SM_Village_Bridge_Canal_3q.jpg) |
+| `SM_Village_Torii_Red` | Torii rouge laqué patiné  h 5 5 m | 0.76 × 6.65 × 5.82 | 868 | 2 | ✅ | [voir](previews/SM_Village_Torii_Red_3q.jpg) |
+| `SM_Village_Gate_South` | Portique d'entrée sud en bois brut  passage 4 5 m | 1.27 × 7.06 × 4.66 | 820 | 4 | ✅ | [voir](previews/SM_Village_Gate_South_3q.jpg) |
+| `SM_Village_Shrine_Main` | Pavillon principal du sanctuaire 11 × 8 m sur terrasse  véranda  toit irimoya | 13.92 × 16.25 × 8.9 | 83 912 | 23 | ✅ | [voir](previews/SM_Village_Shrine_Main_3q.jpg) |
+| `SM_Village_Shrine_Annex` | Petit pavillon annexe / autel 4 × 3 5 m | 5.57 × 5.46 × 4.82 | 10 768 | 12 | ✅ | [voir](previews/SM_Village_Shrine_Annex_3q.jpg) |
+
+## Chemin de montagne
+
+| Modèle | Description | Taille (m) | Triangles | Collisions UCX | Fermé / posé | Aperçu |
+|---|---|---|---:|---:|---|---|
+| `SM_Path_StoneBridge` | Pont arqué en pierre moussue  portée 9 m  largeur 4 m  parapets  4 tōrō | 6.1 × 15.1 × 5.09 | 11 036 | 30 | ✅ | [voir](previews/SM_Path_StoneBridge_3q.jpg) |
+| `SM_Path_Torii_Dark` | Torii en bois sombre vieilli  h 5 2 m (frontière du domaine de l'école) | 0.72 × 6.26 × 5.53 | 868 | 2 | ✅ | [voir](previews/SM_Path_Torii_Dark_3q.jpg) |
+| `SM_Path_Guardrail_4m` | Garde-corps rustique en bois brut  4 m (falaise / lacets) | 0.15 × 4.15 × 1.45 | 236 | 1 | ✅ | [voir](previews/SM_Path_Guardrail_4m_3q.jpg) |
+| `SM_Path_StoneStairs_4m` | Volée droite de marches en pierre usée  4 m de large  +2 m sur 4 4 m | 4.43 × 3.99 × 2 | 1 408 | 1 | ✅ | [voir](previews/SM_Path_StoneStairs_4m_3q.jpg) |
+| `SM_Path_StoneStairs_Curve` | Volée courbe (45°  rayon 8 m) de marches en pierre  4 m de large  +2 2 m | 7.1 × 5.76 × 2.2 | 676 | 5 | ✅ | [voir](previews/SM_Path_StoneStairs_Curve_3q.jpg) |
+
+## École d'exorcisme
+
+| Modèle | Description | Taille (m) | Triangles | Collisions UCX | Fermé / posé | Aperçu |
+|---|---|---|---:|---:|---|---|
+| `SM_School_GrandHall` | Grand Hall : socle de pierre  forêt de piliers  3 niveaux de 5 5 m  butai  escalier monumental  toit irimoya (~42 m) | 89.45 × 79.41 × 42.31 | 395 660 | 478 | ✅ | [voir](previews/SM_School_GrandHall_3q.jpg) |
+| `SM_School_GrandHall_Furniture` | Mobilier du Grand Hall (même pivot que SM_School_GrandHall) | 39.2 × 62.6 × 29.09 | 320 588 | 0 | ✅ | [voir](previews/SM_School_GrandHall_Furniture_3q.jpg) |
+| `SM_School_Pagoda` | Pagode à 5 étages (~38 m)  socle de pierre  rez-de-chaussée visitable | 17.44 × 15.03 × 35.31 | 104 952 | 102 | ✅ | [voir](previews/SM_School_Pagoda_3q.jpg) |
+| `SM_School_Refectory` | Réfectoire 34 × 18 m : grandes tables  cuisine  véranda | 26.14 × 42.14 × 14.19 | 46 288 | 42 | ✅ | [voir](previews/SM_School_Refectory_3q.jpg) |
+| `SM_School_Refectory_Furniture` | Mobilier du réfectoire (même pivot) | 16.83 × 30 × 5.48 | 15 452 | 0 | ✅ | [voir](previews/SM_School_Refectory_Furniture_3q.jpg) |
+| `SM_School_Dojo_Indoor` | Dojo couvert 30 × 20 m : parquet  râteliers  makiwara | 28.14 × 38.14 × 15.74 | 46 152 | 36 | ✅ | [voir](previews/SM_School_Dojo_Indoor_3q.jpg) |
+| `SM_School_Library` | Bibliothèque 28 × 16 m : rayonnages hauts  tables de lecture | 24.14 × 36.14 × 14.14 | 41 652 | 38 | ✅ | [voir](previews/SM_School_Library_3q.jpg) |
+| `SM_School_Library_Furniture` | Mobilier de la bibliothèque (même pivot) | 19.4 × 17.5 × 4.32 | 92 356 | 0 | ✅ | [voir](previews/SM_School_Library_Furniture_3q.jpg) |
+| `SM_School_Dormitory` | Dortoir 2 niveaux 48 × 14 m : 44 chambres individuelles  couloir central  2 escaliers | 17.03 × 51.03 × 11.66 | 85 696 | 175 | ✅ | [voir](previews/SM_School_Dormitory_3q.jpg) |
+| `SM_School_Dormitory_Furniture` | Mobilier des 44 chambres du dortoir (même pivot) | 13.7 × 39.8 × 6.3 | 77 536 | 0 | ✅ | [voir](previews/SM_School_Dormitory_Furniture_3q.jpg) |
+| `SM_School_CursedArmory` | Réserve d'armes maudites : entrepôt kura 12 × 8 m  murs épais  porte blindée  talismans | 9.93 × 13.66 × 10.62 | 34 572 | 29 | ✅ | [voir](previews/SM_School_CursedArmory_3q.jpg) |
+| `SM_School_MainGate` | Portail principal couvert (passage 6 m)  battants ouverts  toit irimoya  murets crépis | 6.74 × 18.66 × 7.78 | 37 472 | 14 | ✅ | [voir](previews/SM_School_MainGate_3q.jpg) |
+| `SM_School_CoveredBridge` | Pont de bois couvert  portée 20 m × 4 m  toit tuilé | 5.72 × 21.46 × 9.9 | 39 272 | 24 | ✅ | [voir](previews/SM_School_CoveredBridge_3q.jpg) |
+| `SM_School_Pond` | Bassin 22 × 12 m : bordure de rochers  fond (l'eau se pose dans Unreal à z = -0 3 m) | 24.58 × 14.6 × 1.59 | 2 924 | 1 | ✅ | [voir](previews/SM_School_Pond_3q.jpg) |
+| `SM_School_Estrade` | Estrade cérémonielle 9 5 × 6 5 m (+1 15 m)  3 escaliers  pupitre  auvent tuilé sur 4 piliers | 8.97 × 12.7 × 6.47 | 19 360 | 6 | ✅ | [voir](previews/SM_School_Estrade_3q.jpg) |
+| `SM_School_DojoPavilion` | Pavillon dojo ouvert 11 × 5 5 m sur plateforme +0 6 m  toit ardoise | 7.42 × 12.66 × 5.78 | 26 004 | 6 | ✅ | [voir](previews/SM_School_DojoPavilion_3q.jpg) |
+| `SM_School_ArenaMarkings` | Marquage à la chaux de l'arène : carré 13 × 13 m double bordure + cercle Ø 4 5 m (à poser sur le sol) | 13 × 13 × 0.01 | 864 | 0 | ✅ | [voir](previews/SM_School_ArenaMarkings_3q.jpg) |
+| `SM_School_Underground` | Sous-sols : pavillon d'accès  escalier -6 m  couloir 37 m  morgue  caves  salle de confinement  chambre scellée | 50.57 × 25.5 × 12.09 | 68 756 | 53 | ✅ | [voir](previews/SM_School_Underground_3q.jpg) |
+
+## Kit modulaire (murs, escaliers, clôtures)
+
+| Modèle | Description | Taille (m) | Triangles | Collisions UCX | Fermé / posé | Aperçu |
+|---|---|---|---:|---:|---|---|
+| `SM_Fence_Plank_4m` | Clôture en planches verticales  4 m | 0.21 × 4.12 × 1.35 | 520 | 1 | ✅ | [voir](previews/SM_Fence_Plank_4m_3q.jpg) |
+| `SM_Fence_Rope_4m` | Barrière poteaux et corde  4 m | 0.14 × 4.14 × 0.93 | 240 | 1 | ✅ | [voir](previews/SM_Fence_Rope_4m_3q.jpg) |
+| `SM_Kit_StoneStairs_3m` | Volée d'escalier en pierre 3 m de large  +1 8 m sur 3 6 m  joues latérales | 3.8 × 3.8 × 2.1 | 1 300 | 1 | ✅ | [voir](previews/SM_Kit_StoneStairs_3m_3q.jpg) |
+| `SM_Kit_StoneWall_6m` | Muret / quai en blocs de pierre moussus  6 m × 1 6 m | 0.81 × 6 × 1.6 | 4 940 | 1 | ✅ | [voir](previews/SM_Kit_StoneWall_6m_3q.jpg) |
+| `SM_School_EnclosureWall_8m` | Mur d'enceinte 8 m : soubassement pierre  crépi  chaperon de tuiles (h 3 6 m) | 1.63 × 8.26 × 3.89 | 9 676 | 4 | ✅ | [voir](previews/SM_School_EnclosureWall_8m_3q.jpg) |
+| `SM_School_RetainingWall_8m` | Mur de soutènement en blocs (ishigaki) 8 m × 4 m  léger fruit | 1.9 × 8 × 4 | 6 040 | 1 | ✅ | [voir](previews/SM_School_RetainingWall_8m_3q.jpg) |
+| `SM_School_CoveredWalkway_8m` | Galerie couverte (kairō) 8 m : plancher surélevé  poteaux  toit tuilé | 5.12 × 8.6 × 4.92 | 11 760 | 3 | ✅ | [voir](previews/SM_School_CoveredWalkway_8m_3q.jpg) |
+
+## Objets
+
+| Modèle | Description | Taille (m) | Triangles | Collisions UCX | Fermé / posé | Aperçu |
+|---|---|---|---:|---:|---|---|
+| `SM_Prop_Barrel` | Tonneau en bois cerclé | 0.67 × 0.66 × 0.8 | 324 | 1 | ✅ | [voir](previews/SM_Prop_Barrel_3q.jpg) |
+| `SM_Prop_Crate` | Caisse en bois | 0.62 × 0.47 × 0.4 | 68 | 1 | ✅ | [voir](previews/SM_Prop_Crate_3q.jpg) |
+| `SM_Prop_Jar` | Jarre en céramique | 0.56 × 0.55 × 0.7 | 216 | 1 | ✅ | [voir](previews/SM_Prop_Jar_3q.jpg) |
+| `SM_Prop_Stool` | Tabouret rond (stand de ramen) | 0.37 × 0.38 × 0.62 | 128 | 0 | ✅ | [voir](previews/SM_Prop_Stool_3q.jpg) |
+| `SM_Prop_Basket` | Panier de fruits | 0.5 × 0.49 × 0.31 | 456 | 0 | ✅ | [voir](previews/SM_Prop_Basket_3q.jpg) |
+| `SM_Prop_Bucket` | Baquet en bois | 0.54 × 0.54 × 0.32 | 192 | 0 | ✅ | [voir](previews/SM_Prop_Bucket_3q.jpg) |
+| `SM_Prop_Bench` | Banc en bois 1 8 m | 1.8 × 0.36 × 0.47 | 68 | 1 | ✅ | [voir](previews/SM_Prop_Bench_3q.jpg) |
+| `SM_Prop_StoneLantern` | Lanterne de pierre (tōrō) 1 9 m | 1 × 1 × 1.88 | 332 | 1 | ✅ | [voir](previews/SM_Prop_StoneLantern_3q.jpg) |
+| `SM_Prop_PaperLantern` | Lanterne en papier suspendue (pivot = point d'accroche) | 0.44 × 0.44 × 0.6 | 280 | 0 | ✅ | [voir](previews/SM_Prop_PaperLantern_3q.jpg) |
+| `SM_Prop_SchoolDesk` | Bureau d'élève en bois | 0.6 × 1.2 × 0.77 | 172 | 1 | ✅ | [voir](previews/SM_Prop_SchoolDesk_3q.jpg) |
+| `SM_Prop_SchoolChair` | Chaise en bois | 0.42 × 0.42 × 0.9 | 128 | 0 | ✅ | [voir](previews/SM_Prop_SchoolChair_3q.jpg) |
+| `SM_Prop_Bookshelf` | Bibliothèque garnie 1 8 × 2 2 m | 0.4 × 1.8 × 2.2 | 1 416 | 1 | ✅ | [voir](previews/SM_Prop_Bookshelf_3q.jpg) |
+| `SM_Prop_Bed` | Lit d'infirmerie | 2 × 0.96 × 0.75 | 236 | 1 | ✅ | [voir](previews/SM_Prop_Bed_3q.jpg) |
+| `SM_Prop_Futon` | Futon (dortoirs) | 2 × 1.04 × 0.2 | 132 | 0 | ✅ | [voir](previews/SM_Prop_Futon_3q.jpg) |
+| `SM_Prop_LowTable` | Table basse + 4 zabuton | 2.24 × 1.4 × 0.48 | 328 | 0 | ✅ | [voir](previews/SM_Prop_LowTable_3q.jpg) |
+| `SM_Prop_Andon` | Lanterne de sol andon | 0.36 × 0.36 × 0.82 | 84 | 0 | ✅ | [voir](previews/SM_Prop_Andon_3q.jpg) |
+| `SM_Prop_WeaponRack` | Râtelier : bō  bokken  naginata d'entraînement | 0.5 × 2.52 × 2 | 276 | 1 | ✅ | [voir](previews/SM_Prop_WeaponRack_3q.jpg) |
+| `SM_Prop_Makiwara` | Poteau de frappe cerclé de corde | 0.7 × 0.7 × 1.7 | 168 | 1 | ✅ | [voir](previews/SM_Prop_Makiwara_3q.jpg) |
+| `SM_Prop_NoticeBoard` | Panneau d'affichage à auvent | 0.86 × 2.56 × 2.96 | 540 | 3 | ✅ | [voir](previews/SM_Prop_NoticeBoard_3q.jpg) |
+| `SM_Prop_FoldingScreen` | Paravent à 3 panneaux | 0.23 × 1.7 × 1.68 | 432 | 0 | ✅ | [voir](previews/SM_Prop_FoldingScreen_3q.jpg) |
+| `SM_Prop_LabTable` | Table de laboratoire avec bocaux | 1.3 × 4.1 × 1.22 | 580 | 1 | ✅ | [voir](previews/SM_Prop_LabTable_3q.jpg) |
+
