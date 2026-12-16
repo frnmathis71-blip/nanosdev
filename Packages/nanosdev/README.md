@@ -6,7 +6,8 @@ Package principal du serveur : HUD, chat, commandes, puis déplacement, combat e
 Packages/nanosdev/
 ├── Package.toml        configuration du package (type game-mode)
 ├── Shared/Index.lua    constantes communes (table NANOSDEV), chargé côté serveur et côté client
-├── Server/Index.lua    logique serveur, seule source de vérité (jamais envoyé aux joueurs)
+├── Server/Index.lua    logique serveur, seule source de vérité (jamais envoyé aux joueurs) : spawn, mort et respawn
+├── Server/energy.lua   énergie occulte (0-100, recharge +3/s)
 └── Client/
     ├── Index.lua       crée la WebUI du HUD et lui transmet les valeurs
     └── ui/             page du HUD (HTML/CSS/JS sans framework)
@@ -40,3 +41,22 @@ Envoyés depuis Lua avec `HUD:CallEvent(nom, ...)` :
 | `HUD:SetVisible` | booléen | cache ou montre tout le HUD |
 
 Le HUD est dessiné pour 1280×720 et s'agrandit tout seul en 1920×1080 et au-delà.
+
+## Vie et énergie occulte
+
+- **Vie** : celle du personnage nanos world. Le client la lit 10 fois par seconde et met la barre à jour. À la mort, respawn au bout de 5 secondes, énergie pleine.
+- **Énergie occulte** : calculée par le serveur (`Server/energy.lua`), recharge de 3 points par seconde, envoyée au joueur à chaque changement. Les autres modules utilisent :
+  - `Energy_Get(player)`
+  - `Energy_Set(player, valeur)`
+  - `Energy_Spend(player, montant)` qui renvoie `true` si le joueur avait assez d'énergie
+  - `Energy_Refill(player)`
+
+## Commandes de test (console du serveur)
+
+En attendant la chatbox, à taper dans la console de `NanosWorldServer.exe` :
+
+| Commande | Effet |
+|---|---|
+| `energie 20` | fixe l'énergie occulte de tous les joueurs |
+| `degats 30` | retire 30 points de vie à tous les joueurs |
+| `soin` | remet vie et énergie au maximum |
