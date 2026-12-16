@@ -1,25 +1,27 @@
-# Prompt prêt à l'emploi pour Claude (Construction de la map dans Unreal Engine 5)
+# Prompt prêt à l'emploi pour Claude (Construction de la map complète dans Unreal Engine 5)
 
-Vous pouvez copier-coller le message ci-dessous à Claude en lui donnant accès à ce dépôt (ou en lui joignant les 6 images de `map/references/` et le fichier `map/MAP_SPEC.md`).
+Vous pouvez copier-coller le message ci-dessous à Claude en lui donnant accès à ce dépôt (ou en lui fournissant les fichiers de `map/`). Il couvre désormais **l'ensemble du monde connecté** : **Village Naruto** + **Chemin de montagne** + **École d'Exorcisme Jujutsu Kaisen (extérieurs + intérieurs)**.
 
 ---
 
 ```text
-Je souhaite créer une map jouable dans Unreal Engine 5 représentant un petit village rural de l'univers Naruto (Pays du Feu), sillonné par une rivière principale et un canal secondaire.
+Je souhaite créer une map jouable continue dans Unreal Engine 5 réunissant deux zones emblématiques reliées par un chemin forestier de montagne, dans une direction artistique unifiée 3D stylisée semi-réaliste (AAA Manga / JRPG type Granblue Fantasy: Relink / Tales of Arise / Demon Slayer sous UE5, matériaux PBR patinés, Lumen doré de fin d'après-midi, sans personnages) :
 
-Tu trouveras dans ce dépôt :
-- `map/MAP_SPEC.md` : la spécification complète de la map (coordonnées UE5, dimensions en cm/m, zones, liste des bâtiments et props, matériaux PBR stylisés, shader d'eau, éclairage Lumen et végétation).
-- `map/references/` : 6 images de référence 3D cohérentes du même village sous 6 angles complémentaires :
-  1. `01_aerial_overview.jpg` — vue aérienne 3/4 globale
-  2. `02_topdown_layout.jpg` — vue de dessus (plan X/Y maître, Nord en haut)
-  3. `03_central_bridge.jpg` — vue au sol du pont central rouge
-  4. `04_canal_residential.jpg` — vue hauteur joueur du canal et des maisons rive ouest
-  5. `05_market_plaza.jpg` — vue hauteur joueur de la place commerçante (auberge, stand de ramen, étals)
-  6. `06_shrine_reverse_south.jpg` — contre-champ depuis le sanctuaire vers le sud
+1. **Zone 1 — Village rural du Pays du Feu (univers Naruto)** :
+   - Spécification : `map/MAP_SPEC.md`
+   - 6 images de référence : `map/references/01_aerial_overview.jpg` à `06_shrine_reverse_south.jpg` (vue aérienne, Top-Down, pont rouge, canal & maisons, place commerçante, contre-champ depuis le sanctuaire).
 
-Direction artistique impérative :
-- Rendu 3D stylisé semi-réaliste de jeu vidéo AAA manga/JRPG sous Unreal Engine 5 (style Granblue Fantasy: Relink / Tales of Arise / Demon Slayer: Hinokami Chronicles), avec de vrais matériaux PBR patinés, une eau 3D transparente avec reflets/galets, une végétation dense et un éclairage volumétrique Lumen de fin d'après-midi.
-- Village vide (aucun personnage / PNJ).
+2. **Zone 2 — Chemin de liaison de montagne & École d'Exorcisme (univers Jujutsu Kaisen)** :
+   - Spécification : `map/school/SCHOOL_AND_PATH_SPEC.md`
+   - 9 images de référence dans `map/school/references/` :
+     - Chemin de liaison : `01_connecting_path_overview.jpg` (vue aérienne macro Village ↔ École), `02_connecting_path_ground.jpg` (pont de pierre, cascade, marches et torii bois).
+     - Campus extérieur : `03_school_campus_aerial.jpg`, `04_school_campus_topdown.jpg` (Top-Down), `05_school_training_ground.jpg` (terrain d'entraînement), `06_school_assembly_stage.jpg` (place de réunion avec estrade).
+     - Intérieurs jouables : `07_interior_corridor.jpg` (couloir principal donnant sur la véranda et l'estrade), `08_interior_classroom.jpg` (salle de classe), `09_interior_principal_office.jpg` (bureau du directeur en tatamis).
 
-Commence par analyser `map/MAP_SPEC.md` et les 6 images de `map/references/`, puis propose-moi un plan d'exécution étape par étape adapté à mon setup Unreal Engine 5 (Landscape + Water Splines, Blockout + 6 caméras de contrôle, Architecture modulaire, Props/Foliage, Lighting Lumen) avant de lancer la génération de la map.
+Contraintes clés :
+- Respecte le repère de coordonnées unifié défini dans `map/MAP_SPEC.md` et `map/school/SCHOOL_AND_PATH_SPEC.md` (origine `(0, 0, 0)` au Pont Rouge Central du village ; le sentier démarre au sud-est de l'Auberge, traverse le pont de pierre devant la cascade, passe sous le torii en bois sombre et monte en lacet jusqu'au portail de l'école à `Z ≈ +1900 cm`).
+- Les intérieurs de l'école (couloir, salle de classe, bureau du directeur) doivent s'emboîter directement dans le bâtiment principal sans rupture visuelle avec la véranda extérieure (*engawa*), l'estrade et les cèdres.
+- Map vide sans personnages ni UI.
+
+Commence par analyser `map/MAP_SPEC.md`, `map/school/SCHOOL_AND_PATH_SPEC.md` et les 15 images de référence, puis propose-moi un plan d'exécution étape par étape adapté à mon projet Unreal Engine 5 (World Partition / Landscape unifié + splines eau/cascade → Blockout + 15 caméras de contrôle → Kits modulaires extérieurs & intérieurs → Props & Foliage → Lighting Lumen & Water Shader) avant de lancer la construction.
 ```
