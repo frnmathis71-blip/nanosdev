@@ -11,8 +11,8 @@ Ce que fait le script :
     sens du courant (FlowDir), écume autour des rochers et des berges (Distance Fields) ; MI_Water.
  3. M_JJK_Waterfall : rideau de cascade translucide animé (stries d'écume qui descendent) ; MI_Waterfall.
  4. M_JJK_Foliage : feuillage masqué deux faces (translucidité des feuilles en contre-jour) + vent léger ; MI_Foliage_*.
- 5. Application au niveau ouvert : le matériau de terrain sur tous les Landscape ; l'eau sur les Water Bodies et sur les
-    acteurs dont le nom contient eau / water / river / riviere / bassin / pond / canal ; la cascade sur ceux qui
+ 5. Application au niveau ouvert : le matériau de terrain sur tous les Landscape ; l'eau sur les plans d'eau statiques
+    (les Water Bodies d'Epic gardent leur matériau, voir OVERRIDE_WATERBODY) dont le nom contient eau / water / river / riviere / bassin / pond / canal ; la cascade sur ceux qui
     contiennent cascade / waterfall. Le récapitulatif s'affiche dans le journal (Output Log, catégorie [JJK]).
 
 Après l'application : mode Landscape > Paint > pour chaque couche (Grass, Dirt, Forest, Gravel, Moss, Rock) cliquer « + »
@@ -25,6 +25,9 @@ at = unreal.AssetToolsHelpers.get_asset_tools()
 eal = unreal.EditorAssetLibrary
 mel = unreal.MaterialEditingLibrary
 LOG = []
+# Les Water Bodies du plugin Water d'Epic (rivière, canal, torrent posés par water_setup.py) gardent le matériau d'eau
+# d'Epic. Passer à True pour leur appliquer M_JJK_Water à la place.
+OVERRIDE_WATERBODY = False
 
 
 def log(msg):
@@ -351,7 +354,9 @@ def apply_level(land, water_mi, fall_mi):
             a.set_editor_property('landscape_material', land)
             nl += 1
             continue
-        if 'WaterBody' in cls and water_mi:
+        if 'WaterBody' in cls:
+            if not (OVERRIDE_WATERBODY and water_mi):
+                continue
             for c in a.get_components_by_class(unreal.ActorComponent):
                 try:
                     c.set_editor_property('water_material', water_mi)
