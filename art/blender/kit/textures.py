@@ -422,6 +422,205 @@ def calligraphy():
     return col, fib * 0.2, 0.85 + 0 * fib
 
 
+# ---- variantes (lot 2 bis) : assez d'images différentes pour ne jamais voir deux fois le même tableau de près
+def _ellipse(x, y, cx, cy, rx, ry, ang=0.0):
+    c, s_ = np.cos(ang), np.sin(ang)
+    u = (x - cx) * c + (y - cy) * s_
+    v = -(x - cx) * s_ + (y - cy) * c
+    return ((u / rx) ** 2 + (v / ry) ** 2) < 1
+
+
+def _seal(col, x, y, cx, cy, r=0.03):
+    return _paint(col, ((np.abs(x - cx) < r) & (np.abs(y - cy) < r)) * 1.0, _h('#a3271f'), 0.9)
+
+
+def _blossoms(col, rng, x, y, box, n, color, r0=0.008, r1=0.018):
+    from PIL import ImageDraw
+    img = Image.new('L', (S, S), 0)
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = box
+    for _ in range(n):
+        px, py = x0 + rng.random() * (x1 - x0), y0 + rng.random() * (y1 - y0)
+        r = rng.uniform(r0, r1) * S
+        d.ellipse([px * S - r, py * S - r, px * S + r, py * S + r], fill=255)
+    return _paint(col, blur(np.asarray(img, float) / 255, 0.8), _h(color), 0.95)
+
+
+def painting_crane():
+    """Soleil rouge et grues en vol sur papier crème."""
+    rng = np.random.default_rng(41)
+    col, fib = _paper_bg('#efe4c9')
+    x, y = grid_uv()
+    col = _paint(col, (((x - 0.72) ** 2 + (y - 0.3) ** 2) < 0.018) * 1.0, _h('#c8402e'), 0.9)
+    for (cx, cy, a) in ((0.3, 0.45, -0.3), (0.5, 0.62, -0.2), (0.22, 0.7, -0.4)):
+        col = _paint(col, _ellipse(x, y, cx, cy, 0.05, 0.014, a) * 1.0, _h('#f7f4ec'), 1.0)
+        for sgn in (-1, 1):
+            col = _paint(col, _ellipse(x, y, cx + 0.01, cy + sgn * 0.035, 0.035, 0.008, a + sgn * 0.9) * 1.0, _h('#1a1a1a'), 0.9)
+        col = _paint(col, (((x - cx + 0.06) ** 2 + (y - cy + 0.02) ** 2) < 0.00008) * 1.0, _h('#b8241c'), 1.0)
+    col = _paint(col, _stroke_mask(rng, 30, 0.003, 0.008, curv=0.2, box=(0.05, 0.85, 0.95, 0.95)), _h('#4a5a48'), 0.6)
+    col = _seal(col, x, y, 0.9, 0.9, 0.025)
+    return col, fib * 0.2, 0.8 + 0 * fib
+
+
+def painting_fuji():
+    """Montagne enneigée sur ciel rouge, bandes de nuages dorés."""
+    n = fbm(5, 10, 0.6)
+    x, y = grid_uv()
+    col = colorize(n, _h('#d9b48a'), _h('#efd6a8'))
+    col = _paint(col, np.clip((0.5 - y) * 2.0, 0, 1), _h('#c8553a'), 0.6)
+    mount = y > 0.32 + np.abs(x - 0.5) * 0.9
+    col = _paint(col, mount * 1.0, _h('#2e4a6b'), 1.0)
+    snow = mount & (y < 0.42 + 0.03 * np.sin(x * 60))
+    col = _paint(col, snow * 1.0, _h('#f3f0e8'), 1.0)
+    for cy in (0.6, 0.72):
+        band = (np.abs(y - cy - 0.02 * np.sin(x * 12)) < 0.025)
+        col = _paint(col, band * 1.0, _h('#e3c26a'), 0.9)
+    col = _paint(col, (y > 0.82) * 1.0, _h('#3d5a3a'), 0.9)
+    frame = (x < 0.02) | (x > 0.98) | (y < 0.03) | (y > 0.97)
+    col = np.where(frame[..., None], _h('#2a1e16') / 255, col)
+    return col, n * 0.2, 0.75 + 0 * n
+
+
+def painting_koi():
+    """Bassin vu de dessus : carpes koï, feuilles de lotus, rides."""
+    rng = np.random.default_rng(43)
+    n = fbm(5, 6, 0.6)
+    x, y = grid_uv()
+    col = colorize(n, _h('#2c5560'), _h('#4a7d82'))
+    for k in range(8):
+        cx, cy, r = rng.random(), rng.random(), rng.uniform(0.04, 0.08)
+        pad = ((x - cx) ** 2 + (y - cy) ** 2 < r * r) & ~((np.abs(np.arctan2(y - cy, x - cx) - 0.5) < 0.25))
+        col = _paint(col, pad * 1.0, _h('#3f6b33'), 0.95)
+    for (cx, cy, a, c1) in ((0.35, 0.4, 0.6, '#e2662a'), (0.6, 0.55, -0.8, '#f2efe6'), (0.5, 0.25, 2.4, '#e88a2a'), (0.72, 0.78, 1.2, '#d94a24')):
+        col = _paint(col, _ellipse(x, y, cx, cy, 0.075, 0.025, a) * 1.0, _h(c1), 1.0)
+        col = _paint(col, _ellipse(x, y, cx + 0.02 * np.cos(a), cy + 0.02 * np.sin(a), 0.02, 0.012, a) * 1.0, _h('#c8301e'), 0.8)
+    rip = (np.abs(np.sin(np.sqrt((x - 0.2) ** 2 + (y - 0.8) ** 2) * 90)) < 0.08) * (np.sqrt((x - 0.2) ** 2 + (y - 0.8) ** 2) < 0.2)
+    col = _paint(col, rip * 1.0, _h('#8fb6b4'), 0.5)
+    frame = (x < 0.02) | (x > 0.98) | (y < 0.03) | (y > 0.97)
+    col = np.where(frame[..., None], _h('#2a1e16') / 255, col)
+    return col, n * 0.3, 0.6 + 0 * n
+
+
+def painting_sakura():
+    """Branche de cerisier en fleurs, pétales qui tombent."""
+    rng = np.random.default_rng(44)
+    col, fib = _paper_bg('#f1e8d6')
+    x, y = grid_uv()
+    col = _paint(col, _stroke_mask(rng, 45, 0.008, 0.022, curv=0.12, box=(0.0, 0.1, 0.7, 0.45)), _h('#3a2a20'), 1.0)
+    col = _blossoms(col, rng, x, y, (0.05, 0.05, 0.75, 0.55), 160, '#e8a3b4')
+    col = _blossoms(col, rng, x, y, (0.1, 0.1, 0.7, 0.5), 60, '#f6d9df', 0.005, 0.01)
+    col = _blossoms(col, rng, x, y, (0.2, 0.55, 0.95, 0.95), 25, '#e8a3b4', 0.004, 0.008)
+    col = _paint(col, _stroke_mask(rng, 5, 0.01, 0.016, curv=0.1, box=(0.82, 0.5, 0.88, 0.8)), _h('#141414'), 0.9)
+    col = _seal(col, x, y, 0.85, 0.86, 0.022)
+    return col, fib * 0.2, 0.85 + 0 * fib
+
+
+def scroll_bamboo():
+    """Rouleau vertical : bambous à l'encre."""
+    rng = np.random.default_rng(45)
+    col, fib = _paper_bg('#ebe2cb')
+    x, y = grid_uv()
+    for (cx, w, tone) in ((0.35, 0.03, 0.95), (0.55, 0.022, 0.6), (0.68, 0.018, 0.4)):
+        stalk = (np.abs(x - cx - 0.03 * (y - 0.5)) < w / 2) & (y > 0.12) & (y < 0.93)
+        node = np.abs((y * 7) % 1 - 0.5) < 0.02
+        col = _paint(col, (stalk & ~node) * 1.0, _h('#1c1f1a'), tone)
+        col = _paint(col, _stroke_mask(rng, 18, 0.008, 0.02, curv=0.05, box=(cx - 0.18, 0.15, cx + 0.18, 0.6)), _h('#1c2a1a'), tone)
+    silk = fbm(4, 6, 0.5)
+    for (a, b) in ((0.0, 0.07), (0.93, 1.0)):
+        band = (y >= a) & (y <= b)
+        col = np.where(band[..., None], colorize(silk, _h('#5a3b2a'), _h('#74503a')), col)
+    col = _seal(col, x, y, 0.82, 0.84, 0.025)
+    return col, fib * 0.2, 0.85 + 0 * fib
+
+
+def scroll_plum():
+    """Rouleau vertical : prunier aux fleurs rouges, poème."""
+    rng = np.random.default_rng(46)
+    col, fib = _paper_bg('#ece0c4')
+    x, y = grid_uv()
+    col = _paint(col, _stroke_mask(rng, 40, 0.008, 0.025, curv=0.25, box=(0.15, 0.35, 0.75, 0.9)), _h('#2a211b'), 1.0)
+    col = _blossoms(col, rng, x, y, (0.15, 0.3, 0.8, 0.85), 70, '#b8241c', 0.008, 0.016)
+    for cy in (0.12, 0.2):
+        col = _paint(col, _stroke_mask(rng, 4, 0.006, 0.01, curv=0.2, box=(0.75, cy, 0.85, cy + 0.07)), _h('#111111'), 0.9)
+    silk = fbm(4, 6, 0.5)
+    edge = (x < 0.03) | (x > 0.97) | (y < 0.05) | (y > 0.95)
+    col = np.where(edge[..., None], colorize(silk, _h('#5b2b2b'), _h('#7a3a36')), col)
+    return col, fib * 0.2, 0.85 + 0 * fib
+
+
+def painting_moon():
+    """Nuit : pleine lune, pins en silhouette, brume."""
+    rng = np.random.default_rng(47)
+    n = fbm(5, 8, 0.6)
+    x, y = grid_uv()
+    col = colorize(n, _h('#16213a'), _h('#2a3a5c'))
+    col = _paint(col, np.clip(1 - np.sqrt((x - 0.65) ** 2 + (y - 0.3) ** 2) * 4, 0, 1), _h('#6f7d99'), 0.6)
+    col = _paint(col, (((x - 0.65) ** 2 + (y - 0.3) ** 2) < 0.012) * 1.0, _h('#f2ead0'), 1.0)
+    col = _paint(col, np.clip((y - 0.55) * 4, 0, 1) * (0.5 + 0.5 * n), _h('#8a94a8'), 0.4)
+    col = _paint(col, _stroke_mask(rng, 50, 0.01, 0.03, curv=0.15, box=(0.05, 0.45, 0.35, 0.95)), _h('#0b0f14'), 1.0)
+    col = _paint(col, _stroke_mask(rng, 200, 0.004, 0.012, curv=0.6, box=(0.0, 0.35, 0.45, 0.6)), _h('#0b0f14'), 0.95)
+    frame = (x < 0.02) | (x > 0.98) | (y < 0.03) | (y > 0.97)
+    col = np.where(frame[..., None], _h('#1c140f') / 255, col)
+    return col, n * 0.2, 0.7 + 0 * n
+
+
+def painting_enso():
+    """Ensō : cercle zen d'un seul coup de pinceau."""
+    col, fib = _paper_bg('#eee6d2')
+    x, y = grid_uv()
+    r = np.sqrt((x - 0.48) ** 2 + (y - 0.48) ** 2)
+    a = (np.arctan2(y - 0.48, x - 0.48) + np.pi) / (2 * np.pi)
+    w = 0.012 + 0.04 * a
+    ring = (np.abs(r - 0.3) < w) & (a > 0.06)
+    dry = fbm(5, 60, 0.6, aniso=(1.0, 1.0)) > 0.35 + 0.3 * (1 - a)
+    col = _paint(col, (ring & dry) * 1.0, _h('#121212'), 0.95)
+    col = _seal(col, x, y, 0.86, 0.88, 0.028)
+    return col, fib * 0.2, 0.85 + 0 * fib
+
+
+def painting_autumn():
+    """Érables d'automne sur fond d'or."""
+    rng = np.random.default_rng(49)
+    n = fbm(6, 30, 0.55)
+    x, y = grid_uv()
+    col = colorize(n, _h('#b38a3a'), _h('#dcc070'))
+    col = _paint(col, _stroke_mask(rng, 40, 0.01, 0.03, curv=0.2, box=(0.5, 0.2, 0.95, 0.9)), _h('#3a2618'), 1.0)
+    col = _blossoms(col, rng, x, y, (0.3, 0.05, 1.0, 0.6), 140, '#c23a1e', 0.01, 0.022)
+    col = _blossoms(col, rng, x, y, (0.3, 0.05, 1.0, 0.6), 70, '#e07a22', 0.008, 0.018)
+    col = _paint(col, ((np.abs(y - 0.8 - 0.02 * np.sin(x * 15)) < 0.03)) * 1.0, _h('#2f5f7a'), 0.85)
+    for k in range(1, 4):
+        col = np.where((np.abs(x - k / 4) < 0.003)[..., None], col * 0.6, col)
+    return col, n * 0.3, 0.45 + 0.2 * n
+
+
+def ofuda():
+    """Talisman de scellement : papier, liseré rouge, glyphes à l'encre (exorcistes)."""
+    rng = np.random.default_rng(50)
+    col, fib = _paper_bg('#efe8d6')
+    x, y = grid_uv()
+    border = ((x < 0.08) | (x > 0.92) | (y < 0.05) | (y > 0.95)) & ~((x < 0.05) | (x > 0.95) | (y < 0.03) | (y > 0.97))
+    col = _paint(col, border * 1.0, _h('#b02a20'), 0.95)
+    for cy in (0.15, 0.32, 0.5, 0.68):
+        col = _paint(col, _stroke_mask(rng, 5, 0.025, 0.05, curv=0.3, box=(0.3, cy, 0.7, cy + 0.12)), _h('#111111'), 0.95)
+    col = _paint(col, (((x - 0.5) ** 2 + (y - 0.86) ** 2 < 0.006) & ((x - 0.5) ** 2 + (y - 0.86) ** 2 > 0.003)) * 1.0, _h('#b02a20'), 0.95)
+    return col, fib * 0.2, 0.85 + 0 * fib
+
+
+def _calligraphy_v(seed, tone, lines):
+    def fn():
+        rng = np.random.default_rng(seed)
+        col, fib = _paper_bg(tone)
+        x, y = grid_uv()
+        for i, cx in enumerate(np.linspace(0.7, 0.3, lines)):
+            for cy in np.arange(0.12, 0.8, 0.17):
+                if rng.random() < 0.15:
+                    continue
+                col = _paint(col, _stroke_mask(rng, 3, 0.02, 0.04, curv=0.3, box=(cx - 0.08, cy, cx + 0.08, cy + 0.1)),
+                             _h('#111111'), 0.95)
+        return _seal(col, x, y, 0.22, 0.88, 0.03), fib * 0.2, 0.85 + 0 * fib
+    return fn
+
+
 def noren():
     """Rideau d'entrée (noren) indigo à blason blanc."""
     x, y = grid_uv()
@@ -502,6 +701,18 @@ MATERIALS = {
     'Cloth_White':     (cloth_white, 1.0),
     'Leaves':          (leaves, 1.0),
     'Bamboo':          (bamboo, 1.0),
+    'Painting_Crane':  (painting_crane, 1.0),
+    'Painting_Fuji':   (painting_fuji, 1.0),
+    'Painting_Koi':    (painting_koi, 1.0),
+    'Painting_Sakura': (painting_sakura, 1.0),
+    'Painting_Moon':   (painting_moon, 1.0),
+    'Painting_Enso':   (painting_enso, 1.0),
+    'Painting_Autumn': (painting_autumn, 1.0),
+    'Scroll_Bamboo':   (scroll_bamboo, 1.0),
+    'Scroll_Plum':     (scroll_plum, 1.0),
+    'Ofuda':           (ofuda, 1.0),
+    'Calligraphy_2':   (_calligraphy_v(61, '#efe6cf', 3), 1.0),
+    'Calligraphy_3':   (_calligraphy_v(62, '#e6dcc0', 2), 1.0),
 }
 
 NORMAL_STRENGTH = {'Plaster': 4, 'Paper': 2, 'Blackboard': 1, 'Chalk': 2}

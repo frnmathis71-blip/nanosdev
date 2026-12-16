@@ -75,7 +75,9 @@ def wall(m, a, b, z0, z1, t=0.16, openings=(), frame=True, mat=PLASTER, fmat=WOO
                 continue
             m.box((u - ps / 2, -ft / 2, z0), (u + ps / 2, ft / 2, z1), fmat, M=M, bevel=0.012, grain=2)
         # lisses basse et haute, nuki intermédiaire
-        m.box((0, -ft / 2, z0), (L, ft / 2, z0 + 0.14), fmat, M=M, bevel=0.012)
+        doors_h = [(o['u0'], o['u1'], z0 - 1, z0 + 1) for o in openings if o.get('kind') in ('door', 'open') and o['z0'] <= z0 + 0.05]
+        for (u0, u1, v0, v1) in rect_minus(0, L, z0, z0 + 0.14, doors_h):
+            m.box((u0, -ft / 2, v0), (u1, ft / 2, v1), fmat, M=M, bevel=0.012)
         m.box((0, -ft / 2, z1 - 0.16), (L, ft / 2, z1), fmat, M=M, bevel=0.012)
         if rails and z1 - z0 > 2.6:
             zr = z0 + 2.25
@@ -83,7 +85,23 @@ def wall(m, a, b, z0, z1, t=0.16, openings=(), frame=True, mat=PLASTER, fmat=WOO
                 m.box((u0, -ft / 2 + 0.01, v0), (u1, ft / 2 - 0.01, v1), fmat, M=M, bevel=0.01)
     for o in openings:
         _fill_opening(m, M, o, t, ft, fmat)
+        if o.get('kind') == 'door':
+            _record_door(m, M, o, t)
     return M, L
+
+
+def _record_door(m, M, o, t):
+    """Mémorise l'ouverture pour la pose des vantaux coulissants (art/doors/doors.json)."""
+    w = o['u1'] - o['u0']
+    h = o['z1'] - o['z0']
+    style = o.get('door_style') or ('Wood' if t >= 0.2 else 'Shoji')
+    c = apply(M, np.array([[(o['u0'] + o['u1']) / 2, 0.0, o['z0']]]))[0]
+    d = M[:3, 0]
+    yaw = math.degrees(math.atan2(d[1], d[0]))
+    if not hasattr(m, 'doors'):
+        m.doors = []
+    m.doors.append(dict(x=float(c[0]), y=float(c[1]), z=float(c[2]), yaw=float(yaw), w=round(float(w), 3), h=round(float(h), 3),
+                        style=style))
 
 
 def _fill_opening(m, M, o, t, ft, fmat):
@@ -104,17 +122,8 @@ def _fill_opening(m, M, o, t, ft, fmat):
     elif k == 'round':
         _round_window(m, M, u0, u1, v0, v1, t, fmat)
     elif k == 'door':
-        # vantail coulissant rangé contre la face intérieure, à côté de l'ouverture
-        leaf = min(w, 0.95)
-        side = o.get('leaf_side', 1)
-        if side:
-            ua = u1 if side > 0 else u0 - leaf
-            yb = -t / 2 - 0.05
-            m.box((ua, yb, v0 + 0.02), (ua + leaf, yb + 0.05, v1 - 0.02), fmat, M=M, bevel=0.006)
-            _lattice(m, chain(M, T(0, yb - 0.004, 0)), ua + 0.04, ua + leaf - 0.04, v0 + 0.9, v1 - 0.06, 0.0, fmat,
-                     pane=True, cell=0.3, depth=0.008)
-            # rail haut qui tient le vantail (le relie au linteau)
-            m.box((ua - 0.02, yb - 0.01, v1 - 0.02), (ua + leaf + 0.02, -t / 2 + 0.01, v1 + 0.06), fmat, M=M)
+        # rails du haut (kamoi) : les vantaux coulissants sont des modèles séparés (SM_Door_*)
+        m.box((u0 - 0.02, -ft / 2 + 0.01, v1 - 0.05), (u1 + 0.02, ft / 2 - 0.01, v1), fmat, M=M)
         # seuil
         m.box((u0, -ft / 2, v0), (u1, ft / 2, v0 + 0.025), fmat, M=M)
 

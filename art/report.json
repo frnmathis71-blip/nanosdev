@@ -344,8 +344,8 @@
  "SM_Village_House_A": {
   "group": "village",
   "desc": "Maison 8 × 6,5 m, toit ardoise, 2 fenêtres rondes, tuyau métallique, jarres",
-  "tris": 23696,
-  "shells": 305,
+  "tris": 23576,
+  "shells": 295,
   "ucx": 27,
   "materials": [
    "Ceramic",
@@ -376,14 +376,14 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_House_A.fbx",
-  "fbx_bytes": 1096556,
+  "fbx_bytes": 1093372,
   "preview": "previews/SM_Village_House_A_3q.jpg"
  },
  "SM_Village_House_B": {
   "group": "village",
   "desc": "Maison 9 × 7 m, toit terre cuite, tuyau et boîtier mural",
-  "tris": 25088,
-  "shells": 242,
+  "tris": 24968,
+  "shells": 232,
   "ucx": 30,
   "materials": [
    "Earth",
@@ -414,14 +414,14 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_House_B.fbx",
-  "fbx_bytes": 961244,
+  "fbx_bytes": 958588,
   "preview": "previews/SM_Village_House_B_3q.jpg"
  },
  "SM_Village_House_C": {
   "group": "village",
   "desc": "Maison 8 × 6 m à pignon sur rue, toit ardoise, fenêtre ronde haute",
-  "tris": 22496,
-  "shells": 260,
+  "tris": 22376,
+  "shells": 250,
   "ucx": 27,
   "materials": [
    "Metal_Dark",
@@ -451,14 +451,14 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_House_C.fbx",
-  "fbx_bytes": 1056892,
+  "fbx_bytes": 1053532,
   "preview": "previews/SM_Village_House_C_3q.jpg"
  },
  "SM_Village_Shed": {
   "group": "village",
   "desc": "Cabanon en planches 2,6 × 2,2 m",
-  "tris": 2428,
-  "shells": 62,
+  "tris": 2472,
+  "shells": 63,
   "ucx": 8,
   "materials": [
    "Stone",
@@ -484,14 +484,14 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_Shed.fbx",
-  "fbx_bytes": 112604,
+  "fbx_bytes": 113916,
   "preview": "previews/SM_Village_Shed_3q.jpg"
  },
  "SM_Village_Inn": {
   "group": "village",
   "desc": "Auberge 2 étages 12 × 9 m, h ≈ 8,5 m, intérieur tatami, noren, balcon, lanternes",
-  "tris": 83788,
-  "shells": 875,
+  "tris": 83712,
+  "shells": 866,
   "ucx": 67,
   "materials": [
    "Ceramic",
@@ -524,7 +524,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_Inn.fbx",
-  "fbx_bytes": 4304028,
+  "fbx_bytes": 4301708,
   "preview": "previews/SM_Village_Inn_3q.jpg"
  },
  "SM_Village_RamenStand": {
@@ -799,7 +799,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_Shrine_Main.fbx",
-  "fbx_bytes": 4317180,
+  "fbx_bytes": 4317068,
   "preview": "previews/SM_Village_Shrine_Main_3q.jpg"
  },
  "SM_Village_Shrine_Annex": {
@@ -1443,8 +1443,8 @@
  "SM_School_Pagoda": {
   "group": "school",
   "desc": "Pagode à 5 étages (~38 m), socle de pierre, rez-de-chaussée visitable",
-  "tris": 104952,
-  "shells": 2850,
+  "tris": 104892,
+  "shells": 2845,
   "ucx": 102,
   "materials": [
    "Metal_Dark",
@@ -1476,14 +1476,14 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Pagoda.fbx",
-  "fbx_bytes": 4792780,
+  "fbx_bytes": 4791228,
   "preview": "previews/SM_School_Pagoda_3q.jpg"
  },
  "SM_School_Refectory": {
   "group": "school",
   "desc": "Réfectoire 20 × 36 m (h 6 m) : salle, cuisine, véranda",
-  "tris": 47744,
-  "shells": 1643,
+  "tris": 47684,
+  "shells": 1638,
   "ucx": 41,
   "materials": [
    "Paper",
@@ -1513,49 +1513,62 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Refectory.fbx",
-  "fbx_bytes": 2134940,
+  "fbx_bytes": 2133020,
   "preview": "previews/SM_School_Refectory_3q.jpg"
  },
  "SM_School_Refectory_Furniture": {
   "group": "school",
   "desc": "Mobilier du réfectoire (même pivot)",
-  "tris": 17600,
-  "shells": 906,
+  "tris": 28336,
+  "shells": 1123,
   "ucx": 0,
   "materials": [
+   "Bamboo",
+   "Bark",
+   "Calligraphy",
    "Ceramic",
+   "Cloth_Indigo",
+   "Cloth_White",
+   "Earth",
+   "Lacquer_Red",
+   "Leaves",
    "Metal_Dark",
+   "Painting_Gold",
+   "Painting_Waves",
    "Paper",
+   "Rope",
+   "Scroll_Ink",
    "Stone",
    "Wood_Dark",
-   "Wood_Raw"
+   "Wood_Raw",
+   "Wood_Shingle"
   ],
   "size_m": [
-   17.83,
-   32.0,
-   5.48
+   19.77,
+   35.68,
+   5.64
   ],
   "min_m": [
-   -8.23,
-   -16.0,
+   -9.89,
+   -17.84,
    1.0
   ],
   "max_m": [
-   9.6,
-   16.0,
-   6.48
+   9.88,
+   17.84,
+   6.64
   ],
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Refectory_Furniture.fbx",
-  "fbx_bytes": 439948,
+  "fbx_bytes": 977724,
   "preview": "previews/SM_School_Refectory_Furniture_3q.jpg"
  },
  "SM_School_Library": {
   "group": "school",
   "desc": "Bibliothèque 22 × 30 m sur 2 niveaux de 4,5 m : galerie en mezzanine autour d'un vide central",
-  "tris": 48300,
-  "shells": 1610,
+  "tris": 48180,
+  "shells": 1600,
   "ucx": 58,
   "materials": [
    "Paper",
@@ -1585,19 +1598,24 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Library.fbx",
-  "fbx_bytes": 2121788,
+  "fbx_bytes": 2118956,
   "preview": "previews/SM_School_Library_3q.jpg"
  },
  "SM_School_Library_Furniture": {
   "group": "school",
   "desc": "Mobilier de la bibliothèque (même pivot)",
-  "tris": 198456,
-  "shells": 10985,
+  "tris": 203776,
+  "shells": 11064,
   "ucx": 0,
   "materials": [
+   "Bark",
    "Canvas",
+   "Ceramic",
    "Cloth_Indigo",
+   "Cloth_White",
+   "Earth",
    "Lacquer_Red",
+   "Leaves",
    "Metal_Dark",
    "Paper",
    "Wood_Dark",
@@ -1621,7 +1639,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Library_Furniture.fbx",
-  "fbx_bytes": 3603260,
+  "fbx_bytes": 3887276,
   "preview": "previews/SM_School_Library_Furniture_3q.jpg"
  },
  "SM_School_MainGate": {
@@ -1656,7 +1674,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_MainGate.fbx",
-  "fbx_bytes": 1937420,
+  "fbx_bytes": 1937404,
   "preview": "previews/SM_School_MainGate_3q.jpg"
  },
  "SM_School_EnclosureWall_8m": {
@@ -1788,7 +1806,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_CoveredBridge.fbx",
-  "fbx_bytes": 1840060,
+  "fbx_bytes": 1840076,
   "preview": "previews/SM_School_CoveredBridge_3q.jpg"
  },
  "SM_School_Pond": {
@@ -1852,7 +1870,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Estrade.fbx",
-  "fbx_bytes": 916284,
+  "fbx_bytes": 916252,
   "preview": "previews/SM_School_Estrade_3q.jpg"
  },
  "SM_School_DojoPavilion": {
@@ -1886,7 +1904,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_DojoPavilion.fbx",
-  "fbx_bytes": 1244812,
+  "fbx_bytes": 1244796,
   "preview": "previews/SM_School_DojoPavilion_3q.jpg"
  },
  "SM_School_ArenaMarkings": {
@@ -1922,9 +1940,9 @@
  "SM_School_Main": {
   "group": "school",
   "desc": "Bâtiment principal : grand temple sur pilotis 54 × 78 m, 6 niveaux de 4,2 m, galeries derrière une forêt de piliers, balcon de couronnement, toit irimoya, 2 sous-sols",
-  "tris": 301148,
-  "shells": 11438,
-  "ucx": 1027,
+  "tris": 295888,
+  "shells": 11005,
+  "ucx": 1026,
   "materials": [
    "Paper",
    "Paving",
@@ -1955,26 +1973,46 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Main.fbx",
-  "fbx_bytes": 10252348,
+  "fbx_bytes": 10133276,
   "preview": "previews/SM_School_Main_3q.jpg"
  },
  "SM_School_Main_Furniture": {
   "group": "school",
-  "desc": "Mobilier et éclairage du bâtiment principal (même pivot que SM_School_Main)",
-  "tris": 601832,
-  "shells": 28929,
-  "ucx": 8,
+  "desc": "Mobilier, décor et éclairage du bâtiment principal (même pivot que SM_School_Main)",
+  "tris": 640256,
+  "shells": 30544,
+  "ucx": 14,
   "materials": [
+   "Bamboo",
    "Bark",
    "Blackboard",
+   "Calligraphy",
+   "Calligraphy_2",
+   "Calligraphy_3",
    "Canvas",
    "Ceramic",
    "Chalk",
    "Cloth_Indigo",
+   "Cloth_White",
+   "Earth",
    "Lacquer_Red",
+   "Leaves",
    "Metal_Dark",
+   "Ofuda",
+   "Painting_Autumn",
+   "Painting_Crane",
+   "Painting_Enso",
+   "Painting_Fuji",
+   "Painting_Gold",
+   "Painting_Koi",
+   "Painting_Moon",
+   "Painting_Sakura",
+   "Painting_Waves",
    "Paper",
    "Rope",
+   "Scroll_Bamboo",
+   "Scroll_Ink",
+   "Scroll_Plum",
    "Stone",
    "Stone_Clean",
    "Tatami",
@@ -1984,31 +2022,31 @@
    "Wood_Shingle"
   ],
   "size_m": [
-   52.18,
-   76.53,
-   33.2
+   53.95,
+   77.2,
+   34.29
   ],
   "min_m": [
-   -25.5,
-   -38.28,
+   -26.97,
+   -38.6,
    -8.4
   ],
   "max_m": [
-   26.68,
-   38.25,
-   24.8
+   26.97,
+   38.6,
+   25.89
   ],
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Main_Furniture.fbx",
-  "fbx_bytes": 15621484,
+  "fbx_bytes": 17692556,
   "preview": "previews/SM_School_Main_Furniture_3q.jpg"
  },
  "SM_School_Gym": {
   "group": "school",
   "desc": "Gymnase / dojo couvert 26 × 36 m (h 8,2 m) : parquet, râteliers, makiwara, kamiza",
-  "tris": 55664,
-  "shells": 1959,
+  "tris": 55484,
+  "shells": 1944,
   "ucx": 47,
   "materials": [
    "Chalk",
@@ -2041,14 +2079,14 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Gym.fbx",
-  "fbx_bytes": 2414588,
+  "fbx_bytes": 2410764,
   "preview": "previews/SM_School_Gym_3q.jpg"
  },
  "SM_School_Dorm": {
   "group": "school",
   "desc": "Dortoir 16 × 44 m, 2 niveaux de 4,2 m : 36 chambres, couloir central, 2 escaliers (garçons et filles)",
-  "tris": 80940,
-  "shells": 2826,
+  "tris": 78660,
+  "shells": 2636,
   "ucx": 163,
   "materials": [
    "Paper",
@@ -2078,14 +2116,14 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Dorm.fbx",
-  "fbx_bytes": 3204604,
+  "fbx_bytes": 3152076,
   "preview": "previews/SM_School_Dorm_3q.jpg"
  },
  "SM_School_TeacherHouse": {
   "group": "school",
   "desc": "Logements des professeurs 14 × 26 m, 2 niveaux de 4,2 m : 12 appartements de 6 m",
-  "tris": 50312,
-  "shells": 1599,
+  "tris": 49472,
+  "shells": 1529,
   "ucx": 91,
   "materials": [
    "Paper",
@@ -2115,81 +2153,95 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_TeacherHouse.fbx",
-  "fbx_bytes": 2118364,
+  "fbx_bytes": 2101724,
   "preview": "previews/SM_School_TeacherHouse_3q.jpg"
  },
  "SM_School_Dorm_Furniture": {
   "group": "school",
   "desc": "Mobilier des 36 chambres du dortoir (même pivot)",
-  "tris": 70224,
-  "shells": 5336,
+  "tris": 84480,
+  "shells": 5912,
   "ucx": 0,
   "materials": [
+   "Bark",
+   "Calligraphy",
    "Canvas",
+   "Ceramic",
    "Cloth_Indigo",
+   "Earth",
    "Lacquer_Red",
+   "Leaves",
    "Metal_Dark",
    "Paper",
+   "Rope",
+   "Scroll_Ink",
    "Tatami",
    "Wood_Dark",
    "Wood_Raw"
   ],
   "size_m": [
-   15.7,
-   35.8,
+   15.76,
+   35.81,
    7.5
   ],
   "min_m": [
-   -7.85,
-   -17.9,
+   -7.88,
+   -17.91,
    0.6
   ],
   "max_m": [
-   7.85,
+   7.88,
    17.9,
    8.1
   ],
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Dorm_Furniture.fbx",
-  "fbx_bytes": 1345356,
+  "fbx_bytes": 1792828,
   "preview": "previews/SM_School_Dorm_Furniture_3q.jpg"
  },
  "SM_School_TeacherHouse_Furniture": {
   "group": "school",
   "desc": "Mobilier des appartements des professeurs (même pivot)",
-  "tris": 27552,
-  "shells": 2124,
+  "tris": 32304,
+  "shells": 2316,
   "ucx": 0,
   "materials": [
+   "Bark",
+   "Calligraphy",
    "Canvas",
+   "Ceramic",
    "Cloth_Indigo",
+   "Earth",
    "Lacquer_Red",
+   "Leaves",
    "Metal_Dark",
    "Paper",
+   "Rope",
+   "Scroll_Ink",
    "Tatami",
    "Wood_Dark",
    "Wood_Raw"
   ],
   "size_m": [
-   13.7,
-   17.8,
+   13.76,
+   17.81,
    7.5
   ],
   "min_m": [
-   -6.85,
-   -8.9,
+   -6.88,
+   -8.91,
    0.6
   ],
   "max_m": [
-   6.85,
+   6.88,
    8.9,
    8.1
   ],
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_TeacherHouse_Furniture.fbx",
-  "fbx_bytes": 534764,
+  "fbx_bytes": 697852,
   "preview": "previews/SM_School_TeacherHouse_Furniture_3q.jpg"
  },
  "SM_School_Storehouse": {
@@ -2228,7 +2280,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Storehouse.fbx",
-  "fbx_bytes": 1900028,
+  "fbx_bytes": 1900076,
   "preview": "previews/SM_School_Storehouse_3q.jpg"
  },
  "SM_School_Butai": {
@@ -2301,14 +2353,14 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Council.fbx",
-  "fbx_bytes": 2459516,
+  "fbx_bytes": 2459596,
   "preview": "previews/SM_School_Council_3q.jpg"
  },
  "SM_School_BarrierShrine": {
   "group": "school",
   "desc": "Sanctuaire des barrières 14 × 18 m (h 6 m) : pilier de barrière ceint de shimenawa, autel, offrandes",
-  "tris": 173576,
-  "shells": 832,
+  "tris": 173396,
+  "shells": 817,
   "ucx": 34,
   "materials": [
    "Chalk",
@@ -2341,7 +2393,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_BarrierShrine.fbx",
-  "fbx_bytes": 9108204,
+  "fbx_bytes": 9105420,
   "preview": "previews/SM_School_BarrierShrine_3q.jpg"
  },
  "SM_Prop_Cart": {
@@ -3158,5 +3210,1296 @@
   "fbx": "fbx/props/SM_Prop_Hokora.fbx",
   "fbx_bytes": 86172,
   "preview": "previews/SM_Prop_Hokora_3q.jpg"
+ },
+ "SM_Decor_Kakejiku_Ink": {
+  "group": "decor",
+  "desc": "Rouleau suspendu, lavis de montagne (mural, sommet à 2,6 m)",
+  "tris": 168,
+  "shells": 9,
+  "ucx": 0,
+  "materials": [
+   "Ceramic",
+   "Cloth_Indigo",
+   "Metal_Dark",
+   "Rope",
+   "Scroll_Ink",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.06,
+   0.88,
+   1.98
+  ],
+  "min_m": [
+   -0.09,
+   -0.44,
+   0.87
+  ],
+  "max_m": [
+   -0.03,
+   0.44,
+   2.85
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Kakejiku_Ink.fbx",
+  "fbx_bytes": 39244,
+  "preview": "previews/SM_Decor_Kakejiku_Ink_3q.jpg"
+ },
+ "SM_Decor_Kakejiku_Calligraphy": {
+  "group": "decor",
+  "desc": "Rouleau suspendu, calligraphie (mural)",
+  "tris": 168,
+  "shells": 9,
+  "ucx": 0,
+  "materials": [
+   "Calligraphy",
+   "Ceramic",
+   "Cloth_Indigo",
+   "Metal_Dark",
+   "Rope",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.06,
+   0.88,
+   1.98
+  ],
+  "min_m": [
+   -0.09,
+   -0.44,
+   0.87
+  ],
+  "max_m": [
+   -0.03,
+   0.44,
+   2.85
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Kakejiku_Calligraphy.fbx",
+  "fbx_bytes": 39276,
+  "preview": "previews/SM_Decor_Kakejiku_Calligraphy_3q.jpg"
+ },
+ "SM_Decor_Painting_Waves": {
+  "group": "decor",
+  "desc": "Peinture encadrée 1,6 × 1 m, vagues (mural, centre à 1,75 m)",
+  "tris": 200,
+  "shells": 6,
+  "ucx": 0,
+  "materials": [
+   "Painting_Waves",
+   "Paper",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.05,
+   1.72,
+   1.12
+  ],
+  "min_m": [
+   -0.09,
+   -0.86,
+   1.19
+  ],
+  "max_m": [
+   -0.04,
+   0.86,
+   2.31
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Painting_Waves.fbx",
+  "fbx_bytes": 31068,
+  "preview": "previews/SM_Decor_Painting_Waves_3q.jpg"
+ },
+ "SM_Decor_Painting_Gold": {
+  "group": "decor",
+  "desc": "Peinture encadrée 1,6 × 1 m, fond or (mural)",
+  "tris": 200,
+  "shells": 6,
+  "ucx": 0,
+  "materials": [
+   "Painting_Gold",
+   "Paper",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.05,
+   1.72,
+   1.12
+  ],
+  "min_m": [
+   -0.09,
+   -0.86,
+   1.19
+  ],
+  "max_m": [
+   -0.04,
+   0.86,
+   2.31
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Painting_Gold.fbx",
+  "fbx_bytes": 31052,
+  "preview": "previews/SM_Decor_Painting_Gold_3q.jpg"
+ },
+ "SM_Decor_Banner": {
+  "group": "decor",
+  "desc": "Bannière calligraphiée 0,9 × 2,6 m sur hampe (murale, hampe à 3,6 m)",
+  "tris": 240,
+  "shells": 8,
+  "ucx": 0,
+  "materials": [
+   "Calligraphy",
+   "Lacquer_Red",
+   "Metal_Dark",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.1,
+   1.26,
+   2.7
+  ],
+  "min_m": [
+   -0.1,
+   -0.63,
+   0.94
+  ],
+  "max_m": [
+   0.0,
+   0.63,
+   3.64
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Banner.fbx",
+  "fbx_bytes": 39308,
+  "preview": "previews/SM_Decor_Banner_3q.jpg"
+ },
+ "SM_Decor_WallClock": {
+  "group": "decor",
+  "desc": "Horloge murale à balancier",
+  "tris": 300,
+  "shells": 8,
+  "ucx": 0,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.14,
+   0.44,
+   1.0
+  ],
+  "min_m": [
+   -0.18,
+   -0.22,
+   1.8
+  ],
+  "max_m": [
+   -0.04,
+   0.22,
+   2.8
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_WallClock.fbx",
+  "fbx_bytes": 34892,
+  "preview": "previews/SM_Decor_WallClock_3q.jpg"
+ },
+ "SM_Decor_Kamidana": {
+  "group": "decor",
+  "desc": "Autel shintō mural (étagère à 2,4 m)",
+  "tris": 808,
+  "shells": 22,
+  "ucx": 0,
+  "materials": [
+   "Ceramic",
+   "Leaves",
+   "Metal_Dark",
+   "Paper",
+   "Rope",
+   "Wood_Dark",
+   "Wood_Raw",
+   "Wood_Shingle"
+  ],
+  "size_m": [
+   0.51,
+   1.4,
+   0.85
+  ],
+  "min_m": [
+   -0.52,
+   -0.7,
+   2.08
+  ],
+  "max_m": [
+   -0.0,
+   0.7,
+   2.94
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Kamidana.fbx",
+  "fbx_bytes": 72380,
+  "preview": "previews/SM_Decor_Kamidana_3q.jpg"
+ },
+ "SM_Decor_Byobu": {
+  "group": "decor",
+  "desc": "Paravent peint à 6 panneaux, fond or",
+  "tris": 432,
+  "shells": 36,
+  "ucx": 1,
+  "materials": [
+   "Lacquer_Red",
+   "Painting_Gold",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.23,
+   3.07,
+   1.66
+  ],
+  "min_m": [
+   -0.22,
+   -1.53,
+   0.04
+  ],
+  "max_m": [
+   0.02,
+   1.53,
+   1.7
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Byobu.fbx",
+  "fbx_bytes": 39052,
+  "preview": "previews/SM_Decor_Byobu_3q.jpg"
+ },
+ "SM_Decor_Byobu_Waves": {
+  "group": "decor",
+  "desc": "Paravent peint à 6 panneaux, vagues",
+  "tris": 432,
+  "shells": 36,
+  "ucx": 1,
+  "materials": [
+   "Lacquer_Red",
+   "Painting_Waves",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.23,
+   3.07,
+   1.66
+  ],
+  "min_m": [
+   -0.22,
+   -1.53,
+   0.04
+  ],
+  "max_m": [
+   0.02,
+   1.53,
+   1.7
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Byobu_Waves.fbx",
+  "fbx_bytes": 39084,
+  "preview": "previews/SM_Decor_Byobu_Waves_3q.jpg"
+ },
+ "SM_Decor_Tansu": {
+  "group": "decor",
+  "desc": "Commode à tiroirs 1,2 × 1 m (dos au mur)",
+  "tris": 308,
+  "shells": 23,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.48,
+   1.21,
+   1.0
+  ],
+  "min_m": [
+   -0.48,
+   -0.6,
+   0.0
+  ],
+  "max_m": [
+   0.0,
+   0.6,
+   1.0
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Tansu.fbx",
+  "fbx_bytes": 34268,
+  "preview": "previews/SM_Decor_Tansu_3q.jpg"
+ },
+ "SM_Decor_TansuTall": {
+  "group": "decor",
+  "desc": "Grande commode 0,9 × 1,6 m",
+  "tris": 416,
+  "shells": 32,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.48,
+   0.91,
+   1.6
+  ],
+  "min_m": [
+   -0.48,
+   -0.45,
+   0.0
+  ],
+  "max_m": [
+   0.0,
+   0.45,
+   1.6
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_TansuTall.fbx",
+  "fbx_bytes": 36076,
+  "preview": "previews/SM_Decor_TansuTall_3q.jpg"
+ },
+ "SM_Decor_Ikebana": {
+  "group": "decor",
+  "desc": "Composition florale (camélias rouges)",
+  "tris": 876,
+  "shells": 14,
+  "ucx": 0,
+  "materials": [
+   "Bark",
+   "Ceramic",
+   "Cloth_White",
+   "Lacquer_Red",
+   "Leaves"
+  ],
+  "size_m": [
+   0.43,
+   0.52,
+   1.12
+  ],
+  "min_m": [
+   -0.19,
+   -0.26,
+   0.0
+  ],
+  "max_m": [
+   0.24,
+   0.26,
+   1.12
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Ikebana.fbx",
+  "fbx_bytes": 76124,
+  "preview": "previews/SM_Decor_Ikebana_3q.jpg"
+ },
+ "SM_Decor_TeaSet": {
+  "group": "decor",
+  "desc": "Plateau à thé : théière en fonte et tasses",
+  "tris": 428,
+  "shells": 7,
+  "ucx": 0,
+  "materials": [
+   "Ceramic",
+   "Lacquer_Red",
+   "Metal_Dark"
+  ],
+  "size_m": [
+   0.4,
+   0.6,
+   0.18
+  ],
+  "min_m": [
+   -0.2,
+   -0.3,
+   0.0
+  ],
+  "max_m": [
+   0.2,
+   0.3,
+   0.18
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_TeaSet.fbx",
+  "fbx_bytes": 44172,
+  "preview": "previews/SM_Decor_TeaSet_3q.jpg"
+ },
+ "SM_Decor_Hibachi": {
+  "group": "decor",
+  "desc": "Brasero en céramique avec bouilloire",
+  "tris": 440,
+  "shells": 8,
+  "ucx": 1,
+  "materials": [
+   "Ceramic",
+   "Earth",
+   "Metal_Dark"
+  ],
+  "size_m": [
+   0.66,
+   0.65,
+   0.71
+  ],
+  "min_m": [
+   -0.33,
+   -0.32,
+   0.0
+  ],
+  "max_m": [
+   0.33,
+   0.32,
+   0.71
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Hibachi.fbx",
+  "fbx_bytes": 47004,
+  "preview": "previews/SM_Decor_Hibachi_3q.jpg"
+ },
+ "SM_Decor_Zabuton": {
+  "group": "decor",
+  "desc": "Coussin de sol",
+  "tris": 56,
+  "shells": 2,
+  "ucx": 0,
+  "materials": [
+   "Cloth_Indigo",
+   "Rope"
+  ],
+  "size_m": [
+   0.56,
+   0.6,
+   0.1
+  ],
+  "min_m": [
+   -0.28,
+   -0.3,
+   0.0
+  ],
+  "max_m": [
+   0.28,
+   0.3,
+   0.1
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Zabuton.fbx",
+  "fbx_bytes": 24508,
+  "preview": "previews/SM_Decor_Zabuton_3q.jpg"
+ },
+ "SM_Decor_KatanaStand": {
+  "group": "decor",
+  "desc": "Présentoir à 3 sabres",
+  "tris": 444,
+  "shells": 12,
+  "ucx": 0,
+  "materials": [
+   "Cloth_Indigo",
+   "Lacquer_Red",
+   "Metal_Dark",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.3,
+   1.25,
+   0.55
+  ],
+  "min_m": [
+   -0.15,
+   -0.75,
+   0.0
+  ],
+  "max_m": [
+   0.15,
+   0.5,
+   0.55
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_KatanaStand.fbx",
+  "fbx_bytes": 45004,
+  "preview": "previews/SM_Decor_KatanaStand_3q.jpg"
+ },
+ "SM_Decor_FloorVase": {
+  "group": "decor",
+  "desc": "Grande jarre décorative avec branches sèches",
+  "tris": 296,
+  "shells": 5,
+  "ucx": 1,
+  "materials": [
+   "Bark",
+   "Ceramic"
+  ],
+  "size_m": [
+   0.58,
+   0.56,
+   1.85
+  ],
+  "min_m": [
+   -0.31,
+   -0.3,
+   0.0
+  ],
+  "max_m": [
+   0.27,
+   0.27,
+   1.85
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_FloorVase.fbx",
+  "fbx_bytes": 39100,
+  "preview": "previews/SM_Decor_FloorVase_3q.jpg"
+ },
+ "SM_Decor_UmbrellaStand": {
+  "group": "decor",
+  "desc": "Porte-parapluies et 3 wagasa roulés",
+  "tris": 240,
+  "shells": 7,
+  "ucx": 0,
+  "materials": [
+   "Ceramic",
+   "Cloth_Indigo",
+   "Lacquer_Red",
+   "Paper",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.36,
+   0.35,
+   1.07
+  ],
+  "min_m": [
+   -0.18,
+   -0.18,
+   0.0
+  ],
+  "max_m": [
+   0.18,
+   0.18,
+   1.07
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_UmbrellaStand.fbx",
+  "fbx_bytes": 43612,
+  "preview": "previews/SM_Decor_UmbrellaStand_3q.jpg"
+ },
+ "SM_Decor_WritingDesk": {
+  "group": "decor",
+  "desc": "Écritoire basse avec pinceaux et encrier",
+  "tris": 184,
+  "shells": 8,
+  "ucx": 0,
+  "materials": [
+   "Bamboo",
+   "Paper",
+   "Stone",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.5,
+   0.9,
+   0.33
+  ],
+  "min_m": [
+   -0.25,
+   -0.45,
+   0.0
+  ],
+  "max_m": [
+   0.25,
+   0.45,
+   0.33
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_WritingDesk.fbx",
+  "fbx_bytes": 33932,
+  "preview": "previews/SM_Decor_WritingDesk_3q.jpg"
+ },
+ "SM_Decor_Tokonoma": {
+  "group": "decor",
+  "desc": "Alcôve : estrade, rouleau, ikebana, brûle-parfum (dos au mur)",
+  "tris": 1176,
+  "shells": 27,
+  "ucx": 1,
+  "materials": [
+   "Bamboo",
+   "Bark",
+   "Ceramic",
+   "Cloth_Indigo",
+   "Cloth_White",
+   "Lacquer_Red",
+   "Leaves",
+   "Metal_Dark",
+   "Rope",
+   "Scroll_Ink",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.8,
+   2.2,
+   2.9
+  ],
+  "min_m": [
+   -0.8,
+   -1.1,
+   0.0
+  ],
+  "max_m": [
+   0.0,
+   1.1,
+   2.9
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_Tokonoma.fbx",
+  "fbx_bytes": 108636,
+  "preview": "previews/SM_Decor_Tokonoma_3q.jpg"
+ },
+ "SM_Decor_PlantPine_Small": {
+  "group": "decor",
+  "desc": "Bonsaï / petit pin en pot (intérieur)",
+  "tris": 648,
+  "shells": 9,
+  "ucx": 0,
+  "materials": [
+   "Bark",
+   "Ceramic",
+   "Earth",
+   "Leaves"
+  ],
+  "size_m": [
+   0.59,
+   0.46,
+   1.09
+  ],
+  "min_m": [
+   -0.4,
+   -0.18,
+   0.0
+  ],
+  "max_m": [
+   0.18,
+   0.28,
+   1.09
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/decor/SM_Decor_PlantPine_Small.fbx",
+  "fbx_bytes": 60012,
+  "preview": "previews/SM_Decor_PlantPine_Small_3q.jpg"
+ },
+ "SM_Door_Shoji_150x220": {
+  "group": "doors",
+  "desc": "Vantail coulissant Shoji pour ouverture 1.50 × 2.20 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 352,
+  "shells": 20,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.04,
+   0.79,
+   2.12
+  ],
+  "min_m": [
+   -0.02,
+   -0.4,
+   0.03
+  ],
+  "max_m": [
+   0.02,
+   0.4,
+   2.15
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Shoji_150x220.fbx",
+  "fbx_bytes": 39084,
+  "preview": "previews/SM_Door_Shoji_150x220_3q.jpg"
+ },
+ "SM_Door_Shoji_160x220": {
+  "group": "doors",
+  "desc": "Vantail coulissant Shoji pour ouverture 1.60 × 2.20 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 352,
+  "shells": 20,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.04,
+   0.84,
+   2.12
+  ],
+  "min_m": [
+   -0.02,
+   -0.42,
+   0.03
+  ],
+  "max_m": [
+   0.02,
+   0.42,
+   2.15
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Shoji_160x220.fbx",
+  "fbx_bytes": 38876,
+  "preview": "previews/SM_Door_Shoji_160x220_3q.jpg"
+ },
+ "SM_Door_Shoji_150x225": {
+  "group": "doors",
+  "desc": "Vantail coulissant Shoji pour ouverture 1.50 × 2.25 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 364,
+  "shells": 21,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.04,
+   0.79,
+   2.17
+  ],
+  "min_m": [
+   -0.02,
+   -0.4,
+   0.03
+  ],
+  "max_m": [
+   0.02,
+   0.4,
+   2.2
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Shoji_150x225.fbx",
+  "fbx_bytes": 39276,
+  "preview": "previews/SM_Door_Shoji_150x225_3q.jpg"
+ },
+ "SM_Door_Shoji_200x230": {
+  "group": "doors",
+  "desc": "Vantail coulissant Shoji pour ouverture 2.00 × 2.30 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 376,
+  "shells": 22,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.04,
+   1.04,
+   2.22
+  ],
+  "min_m": [
+   -0.02,
+   -0.52,
+   0.03
+  ],
+  "max_m": [
+   0.02,
+   0.52,
+   2.25
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Shoji_200x230.fbx",
+  "fbx_bytes": 39372,
+  "preview": "previews/SM_Door_Shoji_200x230_3q.jpg"
+ },
+ "SM_Door_Shoji_260x280": {
+  "group": "doors",
+  "desc": "Vantail coulissant Shoji pour ouverture 2.60 × 2.80 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 400,
+  "shells": 24,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.04,
+   1.34,
+   2.72
+  ],
+  "min_m": [
+   -0.02,
+   -0.67,
+   0.03
+  ],
+  "max_m": [
+   0.02,
+   0.67,
+   2.75
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Shoji_260x280.fbx",
+  "fbx_bytes": 39004,
+  "preview": "previews/SM_Door_Shoji_260x280_3q.jpg"
+ },
+ "SM_Door_Shoji_260x300": {
+  "group": "doors",
+  "desc": "Vantail coulissant Shoji pour ouverture 2.60 × 3.00 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 412,
+  "shells": 25,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.04,
+   1.34,
+   2.92
+  ],
+  "min_m": [
+   -0.02,
+   -0.67,
+   0.03
+  ],
+  "max_m": [
+   0.02,
+   0.67,
+   2.95
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Shoji_260x300.fbx",
+  "fbx_bytes": 39356,
+  "preview": "previews/SM_Door_Shoji_260x300_3q.jpg"
+ },
+ "SM_Door_Shoji_300x300": {
+  "group": "doors",
+  "desc": "Vantail coulissant Shoji pour ouverture 3.00 × 3.00 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 412,
+  "shells": 25,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.04,
+   1.54,
+   2.92
+  ],
+  "min_m": [
+   -0.02,
+   -0.77,
+   0.03
+  ],
+  "max_m": [
+   0.02,
+   0.77,
+   2.95
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Shoji_300x300.fbx",
+  "fbx_bytes": 40028,
+  "preview": "previews/SM_Door_Shoji_300x300_3q.jpg"
+ },
+ "SM_Door_Shoji_320x300": {
+  "group": "doors",
+  "desc": "Vantail coulissant Shoji pour ouverture 3.20 × 3.00 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 424,
+  "shells": 26,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.04,
+   1.64,
+   2.92
+  ],
+  "min_m": [
+   -0.02,
+   -0.82,
+   0.03
+  ],
+  "max_m": [
+   0.02,
+   0.82,
+   2.95
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Shoji_320x300.fbx",
+  "fbx_bytes": 40476,
+  "preview": "previews/SM_Door_Shoji_320x300_3q.jpg"
+ },
+ "SM_Door_Shoji_360x340": {
+  "group": "doors",
+  "desc": "Vantail coulissant Shoji pour ouverture 3.60 × 3.40 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 436,
+  "shells": 27,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.04,
+   1.84,
+   3.32
+  ],
+  "min_m": [
+   -0.02,
+   -0.92,
+   0.03
+  ],
+  "max_m": [
+   0.02,
+   0.92,
+   3.35
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Shoji_360x340.fbx",
+  "fbx_bytes": 40092,
+  "preview": "previews/SM_Door_Shoji_360x340_3q.jpg"
+ },
+ "SM_Door_Wood_150x220": {
+  "group": "doors",
+  "desc": "Vantail coulissant Wood pour ouverture 1.50 × 2.20 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 376,
+  "shells": 22,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.06,
+   0.79,
+   2.12
+  ],
+  "min_m": [
+   -0.03,
+   -0.4,
+   0.03
+  ],
+  "max_m": [
+   0.03,
+   0.4,
+   2.15
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Wood_150x220.fbx",
+  "fbx_bytes": 38812,
+  "preview": "previews/SM_Door_Wood_150x220_3q.jpg"
+ },
+ "SM_Door_Wood_160x220": {
+  "group": "doors",
+  "desc": "Vantail coulissant Wood pour ouverture 1.60 × 2.20 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 388,
+  "shells": 23,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.06,
+   0.84,
+   2.12
+  ],
+  "min_m": [
+   -0.03,
+   -0.42,
+   0.03
+  ],
+  "max_m": [
+   0.03,
+   0.42,
+   2.15
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Wood_160x220.fbx",
+  "fbx_bytes": 39788,
+  "preview": "previews/SM_Door_Wood_160x220_3q.jpg"
+ },
+ "SM_Door_Wood_150x225": {
+  "group": "doors",
+  "desc": "Vantail coulissant Wood pour ouverture 1.50 × 2.25 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 376,
+  "shells": 22,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.06,
+   0.79,
+   2.17
+  ],
+  "min_m": [
+   -0.03,
+   -0.4,
+   0.03
+  ],
+  "max_m": [
+   0.03,
+   0.4,
+   2.2
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Wood_150x225.fbx",
+  "fbx_bytes": 38780,
+  "preview": "previews/SM_Door_Wood_150x225_3q.jpg"
+ },
+ "SM_Door_Wood_200x230": {
+  "group": "doors",
+  "desc": "Vantail coulissant Wood pour ouverture 2.00 × 2.30 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 424,
+  "shells": 26,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.06,
+   1.04,
+   2.22
+  ],
+  "min_m": [
+   -0.03,
+   -0.52,
+   0.03
+  ],
+  "max_m": [
+   0.03,
+   0.52,
+   2.25
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Wood_200x230.fbx",
+  "fbx_bytes": 40300,
+  "preview": "previews/SM_Door_Wood_200x230_3q.jpg"
+ },
+ "SM_Door_Wood_260x280": {
+  "group": "doors",
+  "desc": "Vantail coulissant Wood pour ouverture 2.60 × 2.80 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 472,
+  "shells": 30,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.06,
+   1.34,
+   2.72
+  ],
+  "min_m": [
+   -0.03,
+   -0.67,
+   0.03
+  ],
+  "max_m": [
+   0.03,
+   0.67,
+   2.75
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Wood_260x280.fbx",
+  "fbx_bytes": 41324,
+  "preview": "previews/SM_Door_Wood_260x280_3q.jpg"
+ },
+ "SM_Door_Wood_260x300": {
+  "group": "doors",
+  "desc": "Vantail coulissant Wood pour ouverture 2.60 × 3.00 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 472,
+  "shells": 30,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.06,
+   1.34,
+   2.92
+  ],
+  "min_m": [
+   -0.03,
+   -0.67,
+   0.03
+  ],
+  "max_m": [
+   0.03,
+   0.67,
+   2.95
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Wood_260x300.fbx",
+  "fbx_bytes": 41308,
+  "preview": "previews/SM_Door_Wood_260x300_3q.jpg"
+ },
+ "SM_Door_Wood_300x300": {
+  "group": "doors",
+  "desc": "Vantail coulissant Wood pour ouverture 3.00 × 3.00 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 496,
+  "shells": 32,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.06,
+   1.54,
+   2.92
+  ],
+  "min_m": [
+   -0.03,
+   -0.77,
+   0.03
+  ],
+  "max_m": [
+   0.03,
+   0.77,
+   2.95
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Wood_300x300.fbx",
+  "fbx_bytes": 40956,
+  "preview": "previews/SM_Door_Wood_300x300_3q.jpg"
+ },
+ "SM_Door_Wood_320x300": {
+  "group": "doors",
+  "desc": "Vantail coulissant Wood pour ouverture 3.20 × 3.00 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 508,
+  "shells": 33,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.06,
+   1.64,
+   2.92
+  ],
+  "min_m": [
+   -0.03,
+   -0.82,
+   0.03
+  ],
+  "max_m": [
+   0.03,
+   0.82,
+   2.95
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Wood_320x300.fbx",
+  "fbx_bytes": 41228,
+  "preview": "previews/SM_Door_Wood_320x300_3q.jpg"
+ },
+ "SM_Door_Wood_360x340": {
+  "group": "doors",
+  "desc": "Vantail coulissant Wood pour ouverture 3.60 × 3.40 m (deux par porte, pose : art/doors/doors.json)",
+  "tris": 544,
+  "shells": 36,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.06,
+   1.84,
+   3.32
+  ],
+  "min_m": [
+   -0.03,
+   -0.92,
+   0.03
+  ],
+  "max_m": [
+   0.03,
+   0.92,
+   3.35
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/doors/SM_Door_Wood_360x340.fbx",
+  "fbx_bytes": 42028,
+  "preview": "previews/SM_Door_Wood_360x340_3q.jpg"
  }
 }

@@ -17,7 +17,7 @@ sys.path.insert(0, HERE)
 
 from kit import core, textures  # noqa: E402
 from kit.registry import ASSETS  # noqa: E402
-import assets.props, assets.props_ext, assets.village, assets.path, assets.furniture, assets.school_main, assets.school_misc  # noqa: E402,F401
+import assets.doors, assets.props, assets.props_ext, assets.decor, assets.village, assets.path, assets.furniture, assets.school_main, assets.school_misc  # noqa: E402,F401
 
 ART = os.path.normpath(os.path.join(HERE, '..'))
 
@@ -59,6 +59,28 @@ def main(argv):
         print(f"{n:36s} {st['tris']:8d} tris  ucx {st['ucx']:4d}  ouvert {len(chk['open_shells'])}  flottant {len(chk['floating'])}"
               f"  {os.path.getsize(fbx) / 1e6:6.1f} Mo  {time.time() - t0:5.1f}s", flush=True)
         json.dump(report, open(rep_path, 'w'), indent=1, ensure_ascii=False)
+        _write_doors(n, m)
+
+
+def _write_doors(n, m):
+    """art/doors/doors.json : vantaux à poser pour chaque bâtiment (repère local du bâtiment, cm et degrés)."""
+    from assets import doors as D
+    p = os.path.join(ART, 'doors', 'doors.json')
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    data = json.load(open(p)) if os.path.exists(p) else {}
+    if not m.doors:
+        data.pop(n, None)
+    else:
+        rows = []
+        for d in m.doors:
+            if (d['w'], d['h']) not in [(round(a, 3), round(b, 3)) for a, b in D.DOOR_SIZES]:
+                print(f'  ! porte {d["w"]} x {d["h"]} sans vantail dans DOOR_SIZES ({n})')
+                continue
+            for l in D.placements(d):
+                rows.append(dict(leaf=l['leaf'], loc_cm=[round(l['x'] * 100, 1), round(l['y'] * 100, 1), round(l['z'] * 100, 1)],
+                                 yaw=round(l['yaw'], 2), slide_cm=[round(v * 100, 1) for v in l['slide']]))
+        data[n] = rows
+    json.dump(data, open(p, 'w'), indent=1, ensure_ascii=False)
 
 
 if __name__ == '__main__':

@@ -5,7 +5,8 @@ import os
 ART = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 rep = json.load(open(os.path.join(ART, 'report.json')))
 GROUPS = [('village', 'Village'), ('path', 'Chemin de montagne'), ('school', 'École d\'exorcisme'),
-          ('kit', 'Kit modulaire (murs, escaliers, clôtures)'), ('props', 'Objets')]
+          ('kit', 'Kit modulaire (murs, escaliers, clôtures)'), ('props', 'Objets'), ('decor', 'Décor intérieur'),
+          ('doors', 'Portes coulissantes (un vantail ; pose : art/unreal/place_doors.py)')]
 out = ['# Catalogue des modèles 3D', '',
        'Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensions en mètres (X nord-sud × Y est-ouest × Z hauteur), '
        'pivot au centre de l\'emprise au niveau du sol. « Fermé » et « posé » : résultat du contrôle automatique '

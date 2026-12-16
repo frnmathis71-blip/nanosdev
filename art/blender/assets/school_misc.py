@@ -8,6 +8,8 @@ from kit.archi import win, door
 from kit.registry import asset
 from . import furniture as F
 from . import props as P
+from . import props_ext as PX
+from . import decor as D
 from .village import arch_bridge_wood
 
 W = 'Wood_Dark'
@@ -178,6 +180,23 @@ def refectory_f():
     for x in (-8.0, -3.0, 2.0):
         for y in (-13.0, 0.0, 13.0):
             A.hanging_lantern_box(m, x, y, z + 6.0 - 0.3 - 0.22, s=0.4, h=0.6)
+    # décor : bannières et peintures au-dessus des fenêtres, théières et fleurs sur les tables, autel de cuisine
+    for s in (-1, 1):
+        for x, mat in ((-7.0, 'Painting_Waves'), (-3.0, 'Painting_Gold')):
+            D.framed(m, x, s * 17.88, z, -90.0 * s, w=2.4, h=1.3, mat=mat, zc=4.5)
+    for y in (-13.0, -6.5, 6.5, 13.0):
+        D.banner(m, -9.88, y, z, 0.0, w=0.9, h=1.9, mat='Calligraphy' if abs(y) > 10 else 'Scroll_Ink', top=5.6)
+    D.kamidana(m, 9.88, 0.0, z, 180.0, zc=4.0)
+    for i, x in enumerate((-6.0, -1.0)):
+        for j, y in enumerate((-10.5, 0.0, 10.5)):
+            if (i + j) % 2:
+                D.tea_set(m, x, y - 1.5, z + 0.78, rot=0)
+            else:
+                D.ikebana(m, x, y + 1.5, z + 0.78, s=0.45)
+    for (x, y) in ((-9.3, -17.3), (-9.3, 17.3), (5.0, -17.3), (5.0, 17.3)):
+        PX.potted_plant(m, x, y, z, 'pine' if x < 0 else 'bamboo', s=0.9)
+    D.umbrella_stand(m, -9.4, 2.6, z)
+    D.umbrella_stand(m, -9.4, -2.6, z)
     m.tags = ['free'] * len(m.V)
     return m
 
@@ -243,9 +262,15 @@ def library_f():
                 F.shelf(m, x, s * (hy - 2.2), z, rot=90, w=2.4, h=hh, d=0.5, seed=40 + i * 2 + (s > 0) + int(z),
                         kind='books' if i % 3 else 'scrolls')
     # tables de lecture au rez-de-chaussée, sous le vide central
-    for x in (-1.5, 3.5):
-        for y in (-6.0, 1.0, 7.0):
+    for i, x in enumerate((-1.5, 3.5)):
+        for j, y in enumerate((-6.0, 1.0, 7.0)):
             F.long_table(m, x, y, 1.0, L=4.0, wd=1.2, rot=0)
+            if (i + j) % 2:
+                D.ikebana(m, x, y, 1.78, s=0.4)
+            else:
+                D.tea_set(m, x, y + 1.0, 1.78)
+    for (x, y) in ((-1.5, -11.0), (3.5, -11.0), (-1.5, 11.0), (3.5, 11.0)):
+        PX.potted_plant(m, x, y, 1.0, 'ball', s=0.9)
     for x in (-4.0, 0.0, 4.0):
         for y in (-7.0, 0.0, 7.0):
             A.hanging_lantern_box(m, x, y, 1.0 + 9.0 - 0.3 - 0.22 - 2.5, s=0.45, h=0.7)
@@ -375,6 +400,14 @@ def _dorm_f(name, DX, DY, fh, RW):
                 F.desk(m, s * (DX / 2 - 0.55), yy + 1.0, z + 0.05, rot=180 if s > 0 else 0, w=1.0, d=0.6)
                 F.chair(m, s * (DX / 2 - 1.2), yy + 1.0, z + 0.05, rot=0 if s > 0 else 180)
                 F.shelf(m, s * 1.9, yy + 1.45, z + 0.05, rot=-90 if s > 0 else 90, w=0.9, h=1.8, d=0.35, seed=i + lvl * 50)
+                # touche personnelle : rouleau au-dessus du futon, coussins, petite commode ou plante
+                D.kakejiku(m, s * (DX / 2 - 1.8), yy - ROOM_W / 2 + 0.06, z + 0.05, 90.0, w=0.45, h=1.1,
+                           mat=('Scroll_Ink', 'Calligraphy')[(i + lvl) % 2], top=2.3)
+                D.zabuton(m, s * (DX / 2 - 4.0), yy + 0.1, z + 0.05, mat=('Cloth_Indigo', 'Lacquer_Red')[i % 2])
+                if (i + lvl) % 3 == 0:
+                    PX.potted_plant(m, s * (DX / 2 - 0.45), yy - ROOM_W / 2 + 0.45, z + 0.05, 'ball', s=0.55)
+                elif (i + lvl) % 3 == 1:
+                    D.tansu(m, s * (DX / 2 - 0.12), yy + 0.05, z + 0.05, 180.0 if s > 0 else 0.0, w=0.6, h=0.6, d=0.35, seed=i)
                 A.hanging_lantern_box(m, s * (DX / 2 - 2.6), yy, z + fh - 0.3 - (0.3 if lvl == 0 else 0.55) - 0.05, s=0.3, h=0.4)
     m.tags = ['free'] * len(m.V)
     return m

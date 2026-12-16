@@ -2,17 +2,17 @@
 
 Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensions en mètres (X nord-sud × Y est-ouest × Z hauteur), pivot au centre de l'emprise au niveau du sol. « Fermé » et « posé » : résultat du contrôle automatique (chaque pièce est un solide fermé ; chaque pièce touche le sol ou une autre pièce qui le touche).
 
-**94 modèles.**
+**133 modèles.**
 
 ## Village
 
 | Modèle | Description | Taille (m) | Triangles | Collisions UCX | Fermé / posé | Aperçu |
 |---|---|---|---:|---:|---|---|
-| `SM_Village_House_A` | Maison 8 × 6 5 m  toit ardoise  2 fenêtres rondes  tuyau métallique  jarres | 8.65 × 9.48 × 5.7 | 23 696 | 27 | ✅ | [voir](previews/SM_Village_House_A_3q.jpg) |
-| `SM_Village_House_B` | Maison 9 × 7 m  toit terre cuite  tuyau et boîtier mural | 9.51 × 10.46 × 5.77 | 25 088 | 30 | ✅ | [voir](previews/SM_Village_House_B_3q.jpg) |
-| `SM_Village_House_C` | Maison 8 × 6 m à pignon sur rue  toit ardoise  fenêtre ronde haute | 9.48 × 7.84 × 6.07 | 22 496 | 27 | ✅ | [voir](previews/SM_Village_House_C_3q.jpg) |
-| `SM_Village_Shed` | Cabanon en planches 2 6 × 2 2 m | 3.01 × 3.36 × 3.13 | 2 428 | 8 | ✅ | [voir](previews/SM_Village_Shed_3q.jpg) |
-| `SM_Village_Inn` | Auberge 2 étages 12 × 9 m  h ≈ 8 5 m  intérieur tatami  noren  balcon  lanternes | 11.72 × 14.35 × 9.47 | 83 788 | 67 | ✅ | [voir](previews/SM_Village_Inn_3q.jpg) |
+| `SM_Village_House_A` | Maison 8 × 6 5 m  toit ardoise  2 fenêtres rondes  tuyau métallique  jarres | 8.65 × 9.48 × 5.7 | 23 576 | 27 | ✅ | [voir](previews/SM_Village_House_A_3q.jpg) |
+| `SM_Village_House_B` | Maison 9 × 7 m  toit terre cuite  tuyau et boîtier mural | 9.51 × 10.46 × 5.77 | 24 968 | 30 | ✅ | [voir](previews/SM_Village_House_B_3q.jpg) |
+| `SM_Village_House_C` | Maison 8 × 6 m à pignon sur rue  toit ardoise  fenêtre ronde haute | 9.48 × 7.84 × 6.07 | 22 376 | 27 | ✅ | [voir](previews/SM_Village_House_C_3q.jpg) |
+| `SM_Village_Shed` | Cabanon en planches 2 6 × 2 2 m | 3.01 × 3.36 × 3.13 | 2 472 | 8 | ✅ | [voir](previews/SM_Village_Shed_3q.jpg) |
+| `SM_Village_Inn` | Auberge 2 étages 12 × 9 m  h ≈ 8 5 m  intérieur tatami  noren  balcon  lanternes | 11.72 × 14.35 × 9.47 | 83 712 | 67 | ✅ | [voir](previews/SM_Village_Inn_3q.jpg) |
 | `SM_Village_RamenStand` | Stand de ramen 6 × 3 5 m : comptoir  4 tabourets  noren  2 lanternes  tonneaux | 4.63 × 7.23 × 3.64 | 4 876 | 6 | ✅ | [voir](previews/SM_Village_RamenStand_3q.jpg) |
 | `SM_Village_Stall_Produce` | Étal de produits 3 5 × 2 5 m  auvent toile  paniers  caisses | 3.55 × 4 × 2.37 | 2 832 | 1 | ✅ | [voir](previews/SM_Village_Stall_Produce_3q.jpg) |
 | `SM_Village_Stall_Tarp` | Étal marchand à bâche 3 × 2 5 m | 3.07 × 3.41 × 2.62 | 664 | 2 | ✅ | [voir](previews/SM_Village_Stall_Tarp_3q.jpg) |
@@ -37,28 +37,28 @@ Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensio
 
 | Modèle | Description | Taille (m) | Triangles | Collisions UCX | Fermé / posé | Aperçu |
 |---|---|---|---:|---:|---|---|
-| `SM_School_Pagoda` | Pagode à 5 étages (~38 m)  socle de pierre  rez-de-chaussée visitable | 17.44 × 15.03 × 35.31 | 104 952 | 102 | ✅ | [voir](previews/SM_School_Pagoda_3q.jpg) |
-| `SM_School_Refectory` | Réfectoire 20 × 36 m (h 6 m) : salle  cuisine  véranda | 26.74 × 42.74 × 14.36 | 47 744 | 41 | ✅ | [voir](previews/SM_School_Refectory_3q.jpg) |
-| `SM_School_Refectory_Furniture` | Mobilier du réfectoire (même pivot) | 17.83 × 32 × 5.48 | 17 600 | 0 | ✅ | [voir](previews/SM_School_Refectory_Furniture_3q.jpg) |
-| `SM_School_Library` | Bibliothèque 22 × 30 m sur 2 niveaux de 4 5 m : galerie en mezzanine autour d'un vide central | 28.74 × 36.74 × 17.91 | 48 300 | 58 | ✅ | [voir](previews/SM_School_Library_3q.jpg) |
-| `SM_School_Library_Furniture` | Mobilier de la bibliothèque (même pivot) | 17.86 × 26.81 × 7.1 | 198 456 | 0 | ✅ | [voir](previews/SM_School_Library_Furniture_3q.jpg) |
+| `SM_School_Pagoda` | Pagode à 5 étages (~38 m)  socle de pierre  rez-de-chaussée visitable | 17.44 × 15.03 × 35.31 | 104 892 | 102 | ✅ | [voir](previews/SM_School_Pagoda_3q.jpg) |
+| `SM_School_Refectory` | Réfectoire 20 × 36 m (h 6 m) : salle  cuisine  véranda | 26.74 × 42.74 × 14.36 | 47 684 | 41 | ✅ | [voir](previews/SM_School_Refectory_3q.jpg) |
+| `SM_School_Refectory_Furniture` | Mobilier du réfectoire (même pivot) | 19.77 × 35.68 × 5.64 | 28 336 | 0 | ✅ | [voir](previews/SM_School_Refectory_Furniture_3q.jpg) |
+| `SM_School_Library` | Bibliothèque 22 × 30 m sur 2 niveaux de 4 5 m : galerie en mezzanine autour d'un vide central | 28.74 × 36.74 × 17.91 | 48 180 | 58 | ✅ | [voir](previews/SM_School_Library_3q.jpg) |
+| `SM_School_Library_Furniture` | Mobilier de la bibliothèque (même pivot) | 17.86 × 26.81 × 7.1 | 203 776 | 0 | ✅ | [voir](previews/SM_School_Library_Furniture_3q.jpg) |
 | `SM_School_MainGate` | Portail principal couvert (passage 6 m)  battants ouverts  toit irimoya  murets crépis | 6.74 × 18.66 × 7.78 | 37 472 | 14 | ✅ | [voir](previews/SM_School_MainGate_3q.jpg) |
 | `SM_School_CoveredBridge` | Pont de bois couvert  portée 20 m × 4 m  toit tuilé | 5.72 × 21.46 × 9.9 | 39 272 | 24 | ✅ | [voir](previews/SM_School_CoveredBridge_3q.jpg) |
 | `SM_School_Pond` | Bassin 22 × 12 m : bordure de rochers  fond (l'eau se pose dans Unreal à z = -0 3 m) | 24.58 × 14.6 × 1.59 | 2 924 | 1 | ✅ | [voir](previews/SM_School_Pond_3q.jpg) |
 | `SM_School_Estrade` | Estrade cérémonielle 9 5 × 6 5 m (+1 15 m)  3 escaliers  pupitre  auvent tuilé sur 4 piliers | 8.97 × 12.7 × 6.47 | 19 360 | 6 | ✅ | [voir](previews/SM_School_Estrade_3q.jpg) |
 | `SM_School_DojoPavilion` | Pavillon dojo ouvert 11 × 5 5 m sur plateforme +0 6 m  toit ardoise | 7.42 × 12.66 × 5.78 | 26 004 | 6 | ✅ | [voir](previews/SM_School_DojoPavilion_3q.jpg) |
 | `SM_School_ArenaMarkings` | Marquage à la chaux de l'arène : carré 13 × 13 m double bordure + cercle Ø 4 5 m (à poser sur le sol) | 13 × 13 × 0.01 | 864 | 0 | ✅ | [voir](previews/SM_School_ArenaMarkings_3q.jpg) |
-| `SM_School_Main` | Bâtiment principal : grand temple sur pilotis 54 × 78 m  6 niveaux de 4 2 m  galeries derrière une forêt de piliers  balcon de couronnement  toit irimoya  2 sous-sols | 61.44 × 85.44 × 48.95 | 301 148 | 1027 | ✅ | [voir](previews/SM_School_Main_3q.jpg) |
-| `SM_School_Main_Furniture` | Mobilier et éclairage du bâtiment principal (même pivot que SM_School_Main) | 52.18 × 76.53 × 33.2 | 601 832 | 8 | ✅ | [voir](previews/SM_School_Main_Furniture_3q.jpg) |
-| `SM_School_Gym` | Gymnase / dojo couvert 26 × 36 m (h 8 2 m) : parquet  râteliers  makiwara  kamiza | 32.74 × 42.74 × 18.22 | 55 664 | 47 | ✅ | [voir](previews/SM_School_Gym_3q.jpg) |
-| `SM_School_Dorm` | Dortoir 16 × 44 m  2 niveaux de 4 2 m : 36 chambres  couloir central  2 escaliers (garçons et filles) | 19.03 × 47.03 × 13.37 | 80 940 | 163 | ✅ | [voir](previews/SM_School_Dorm_3q.jpg) |
-| `SM_School_TeacherHouse` | Logements des professeurs 14 × 26 m  2 niveaux de 4 2 m : 12 appartements de 6 m | 17.03 × 29.03 × 12.86 | 50 312 | 91 | ✅ | [voir](previews/SM_School_TeacherHouse_3q.jpg) |
-| `SM_School_Dorm_Furniture` | Mobilier des 36 chambres du dortoir (même pivot) | 15.7 × 35.8 × 7.5 | 70 224 | 0 | ✅ | [voir](previews/SM_School_Dorm_Furniture_3q.jpg) |
-| `SM_School_TeacherHouse_Furniture` | Mobilier des appartements des professeurs (même pivot) | 13.7 × 17.8 × 7.5 | 27 552 | 0 | ✅ | [voir](previews/SM_School_TeacherHouse_Furniture_3q.jpg) |
+| `SM_School_Main` | Bâtiment principal : grand temple sur pilotis 54 × 78 m  6 niveaux de 4 2 m  galeries derrière une forêt de piliers  balcon de couronnement  toit irimoya  2 sous-sols | 61.44 × 85.44 × 48.95 | 295 888 | 1026 | ✅ | [voir](previews/SM_School_Main_3q.jpg) |
+| `SM_School_Main_Furniture` | Mobilier  décor et éclairage du bâtiment principal (même pivot que SM_School_Main) | 53.95 × 77.2 × 34.29 | 640 256 | 14 | ✅ | [voir](previews/SM_School_Main_Furniture_3q.jpg) |
+| `SM_School_Gym` | Gymnase / dojo couvert 26 × 36 m (h 8 2 m) : parquet  râteliers  makiwara  kamiza | 32.74 × 42.74 × 18.22 | 55 484 | 47 | ✅ | [voir](previews/SM_School_Gym_3q.jpg) |
+| `SM_School_Dorm` | Dortoir 16 × 44 m  2 niveaux de 4 2 m : 36 chambres  couloir central  2 escaliers (garçons et filles) | 19.03 × 47.03 × 13.37 | 78 660 | 163 | ✅ | [voir](previews/SM_School_Dorm_3q.jpg) |
+| `SM_School_TeacherHouse` | Logements des professeurs 14 × 26 m  2 niveaux de 4 2 m : 12 appartements de 6 m | 17.03 × 29.03 × 12.86 | 49 472 | 91 | ✅ | [voir](previews/SM_School_TeacherHouse_3q.jpg) |
+| `SM_School_Dorm_Furniture` | Mobilier des 36 chambres du dortoir (même pivot) | 15.76 × 35.81 × 7.5 | 84 480 | 0 | ✅ | [voir](previews/SM_School_Dorm_Furniture_3q.jpg) |
+| `SM_School_TeacherHouse_Furniture` | Mobilier des appartements des professeurs (même pivot) | 13.76 × 17.81 × 7.5 | 32 304 | 0 | ✅ | [voir](previews/SM_School_TeacherHouse_Furniture_3q.jpg) |
 | `SM_School_Storehouse` | Entrepôt kura 10 × 12 m (réserve d'armes maudites  archives scellées) : murs épais  porte blindée  talismans | 11.93 × 13.66 × 11.15 | 40 472 | 29 | ✅ | [voir](previews/SM_School_Storehouse_3q.jpg) |
 | `SM_School_Butai` | Plateforme sur piliers 32 × 140 m (plancher à +9 m)  7 × 15 piliers  nuki  garde-corps | 32.6 × 140.6 × 10.24 | 23 480 | 109 | ✅ | [voir](previews/SM_School_Butai_3q.jpg) |
 | `SM_School_Council` | Salle du conseil 20 × 28 m (h 6 5 m) : estrade des anciens  tables en U  paravents | 26.74 × 34.74 × 14.86 | 70 612 | 36 | ✅ | [voir](previews/SM_School_Council_3q.jpg) |
-| `SM_School_BarrierShrine` | Sanctuaire des barrières 14 × 18 m (h 6 m) : pilier de barrière ceint de shimenawa  autel  offrandes | 20.65 × 24.65 × 12.69 | 173 576 | 34 | ✅ | [voir](previews/SM_School_BarrierShrine_3q.jpg) |
+| `SM_School_BarrierShrine` | Sanctuaire des barrières 14 × 18 m (h 6 m) : pilier de barrière ceint de shimenawa  autel  offrandes | 20.65 × 24.65 × 12.69 | 173 396 | 34 | ✅ | [voir](previews/SM_School_BarrierShrine_3q.jpg) |
 
 ## Kit modulaire (murs, escaliers, clôtures)
 
@@ -122,4 +122,53 @@ Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensio
 | `SM_Prop_Planter` | Jardinière en bois garnie d'arbustes  1 6 m | 0.6 × 1.62 × 0.82 | 356 | 1 | ✅ | [voir](previews/SM_Prop_Planter_3q.jpg) |
 | `SM_Prop_RiceSacks` | Sacs de riz en paille et caisses empilés | 0.62 × 1.88 × 0.75 | 496 | 1 | ✅ | [voir](previews/SM_Prop_RiceSacks_3q.jpg) |
 | `SM_Prop_Hokora` | Petit oratoire de bord de chemin avec offrandes | 1.26 × 1.26 × 2.11 | 1 116 | 3 | ✅ | [voir](previews/SM_Prop_Hokora_3q.jpg) |
+
+## Décor intérieur
+
+| Modèle | Description | Taille (m) | Triangles | Collisions UCX | Fermé / posé | Aperçu |
+|---|---|---|---:|---:|---|---|
+| `SM_Decor_Kakejiku_Ink` | Rouleau suspendu  lavis de montagne (mural  sommet à 2 6 m) | 0.06 × 0.88 × 1.98 | 168 | 0 | ✅ | [voir](previews/SM_Decor_Kakejiku_Ink_3q.jpg) |
+| `SM_Decor_Kakejiku_Calligraphy` | Rouleau suspendu  calligraphie (mural) | 0.06 × 0.88 × 1.98 | 168 | 0 | ✅ | [voir](previews/SM_Decor_Kakejiku_Calligraphy_3q.jpg) |
+| `SM_Decor_Painting_Waves` | Peinture encadrée 1 6 × 1 m  vagues (mural  centre à 1 75 m) | 0.05 × 1.72 × 1.12 | 200 | 0 | ✅ | [voir](previews/SM_Decor_Painting_Waves_3q.jpg) |
+| `SM_Decor_Painting_Gold` | Peinture encadrée 1 6 × 1 m  fond or (mural) | 0.05 × 1.72 × 1.12 | 200 | 0 | ✅ | [voir](previews/SM_Decor_Painting_Gold_3q.jpg) |
+| `SM_Decor_Banner` | Bannière calligraphiée 0 9 × 2 6 m sur hampe (murale  hampe à 3 6 m) | 0.1 × 1.26 × 2.7 | 240 | 0 | ✅ | [voir](previews/SM_Decor_Banner_3q.jpg) |
+| `SM_Decor_WallClock` | Horloge murale à balancier | 0.14 × 0.44 × 1 | 300 | 0 | ✅ | [voir](previews/SM_Decor_WallClock_3q.jpg) |
+| `SM_Decor_Kamidana` | Autel shintō mural (étagère à 2 4 m) | 0.51 × 1.4 × 0.85 | 808 | 0 | ✅ | [voir](previews/SM_Decor_Kamidana_3q.jpg) |
+| `SM_Decor_Byobu` | Paravent peint à 6 panneaux  fond or | 0.23 × 3.07 × 1.66 | 432 | 1 | ✅ | [voir](previews/SM_Decor_Byobu_3q.jpg) |
+| `SM_Decor_Byobu_Waves` | Paravent peint à 6 panneaux  vagues | 0.23 × 3.07 × 1.66 | 432 | 1 | ✅ | [voir](previews/SM_Decor_Byobu_Waves_3q.jpg) |
+| `SM_Decor_Tansu` | Commode à tiroirs 1 2 × 1 m (dos au mur) | 0.48 × 1.21 × 1 | 308 | 1 | ✅ | [voir](previews/SM_Decor_Tansu_3q.jpg) |
+| `SM_Decor_TansuTall` | Grande commode 0 9 × 1 6 m | 0.48 × 0.91 × 1.6 | 416 | 1 | ✅ | [voir](previews/SM_Decor_TansuTall_3q.jpg) |
+| `SM_Decor_Ikebana` | Composition florale (camélias rouges) | 0.43 × 0.52 × 1.12 | 876 | 0 | ✅ | [voir](previews/SM_Decor_Ikebana_3q.jpg) |
+| `SM_Decor_TeaSet` | Plateau à thé : théière en fonte et tasses | 0.4 × 0.6 × 0.18 | 428 | 0 | ✅ | [voir](previews/SM_Decor_TeaSet_3q.jpg) |
+| `SM_Decor_Hibachi` | Brasero en céramique avec bouilloire | 0.66 × 0.65 × 0.71 | 440 | 1 | ✅ | [voir](previews/SM_Decor_Hibachi_3q.jpg) |
+| `SM_Decor_Zabuton` | Coussin de sol | 0.56 × 0.6 × 0.1 | 56 | 0 | ✅ | [voir](previews/SM_Decor_Zabuton_3q.jpg) |
+| `SM_Decor_KatanaStand` | Présentoir à 3 sabres | 0.3 × 1.25 × 0.55 | 444 | 0 | ✅ | [voir](previews/SM_Decor_KatanaStand_3q.jpg) |
+| `SM_Decor_FloorVase` | Grande jarre décorative avec branches sèches | 0.58 × 0.56 × 1.85 | 296 | 1 | ✅ | [voir](previews/SM_Decor_FloorVase_3q.jpg) |
+| `SM_Decor_UmbrellaStand` | Porte-parapluies et 3 wagasa roulés | 0.36 × 0.35 × 1.07 | 240 | 0 | ✅ | [voir](previews/SM_Decor_UmbrellaStand_3q.jpg) |
+| `SM_Decor_WritingDesk` | Écritoire basse avec pinceaux et encrier | 0.5 × 0.9 × 0.33 | 184 | 0 | ✅ | [voir](previews/SM_Decor_WritingDesk_3q.jpg) |
+| `SM_Decor_Tokonoma` | Alcôve : estrade  rouleau  ikebana  brûle-parfum (dos au mur) | 0.8 × 2.2 × 2.9 | 1 176 | 1 | ✅ | [voir](previews/SM_Decor_Tokonoma_3q.jpg) |
+| `SM_Decor_PlantPine_Small` | Bonsaï / petit pin en pot (intérieur) | 0.59 × 0.46 × 1.09 | 648 | 0 | ✅ | [voir](previews/SM_Decor_PlantPine_Small_3q.jpg) |
+
+## Portes coulissantes (un vantail ; pose : art/unreal/place_doors.py)
+
+| Modèle | Description | Taille (m) | Triangles | Collisions UCX | Fermé / posé | Aperçu |
+|---|---|---|---:|---:|---|---|
+| `SM_Door_Shoji_150x220` | Vantail coulissant Shoji pour ouverture 1.50 × 2.20 m (deux par porte  pose : art/doors/doors.json) | 0.04 × 0.79 × 2.12 | 352 | 1 | ✅ | [voir](previews/SM_Door_Shoji_150x220_3q.jpg) |
+| `SM_Door_Shoji_160x220` | Vantail coulissant Shoji pour ouverture 1.60 × 2.20 m (deux par porte  pose : art/doors/doors.json) | 0.04 × 0.84 × 2.12 | 352 | 1 | ✅ | [voir](previews/SM_Door_Shoji_160x220_3q.jpg) |
+| `SM_Door_Shoji_150x225` | Vantail coulissant Shoji pour ouverture 1.50 × 2.25 m (deux par porte  pose : art/doors/doors.json) | 0.04 × 0.79 × 2.17 | 364 | 1 | ✅ | [voir](previews/SM_Door_Shoji_150x225_3q.jpg) |
+| `SM_Door_Shoji_200x230` | Vantail coulissant Shoji pour ouverture 2.00 × 2.30 m (deux par porte  pose : art/doors/doors.json) | 0.04 × 1.04 × 2.22 | 376 | 1 | ✅ | [voir](previews/SM_Door_Shoji_200x230_3q.jpg) |
+| `SM_Door_Shoji_260x280` | Vantail coulissant Shoji pour ouverture 2.60 × 2.80 m (deux par porte  pose : art/doors/doors.json) | 0.04 × 1.34 × 2.72 | 400 | 1 | ✅ | [voir](previews/SM_Door_Shoji_260x280_3q.jpg) |
+| `SM_Door_Shoji_260x300` | Vantail coulissant Shoji pour ouverture 2.60 × 3.00 m (deux par porte  pose : art/doors/doors.json) | 0.04 × 1.34 × 2.92 | 412 | 1 | ✅ | [voir](previews/SM_Door_Shoji_260x300_3q.jpg) |
+| `SM_Door_Shoji_300x300` | Vantail coulissant Shoji pour ouverture 3.00 × 3.00 m (deux par porte  pose : art/doors/doors.json) | 0.04 × 1.54 × 2.92 | 412 | 1 | ✅ | [voir](previews/SM_Door_Shoji_300x300_3q.jpg) |
+| `SM_Door_Shoji_320x300` | Vantail coulissant Shoji pour ouverture 3.20 × 3.00 m (deux par porte  pose : art/doors/doors.json) | 0.04 × 1.64 × 2.92 | 424 | 1 | ✅ | [voir](previews/SM_Door_Shoji_320x300_3q.jpg) |
+| `SM_Door_Shoji_360x340` | Vantail coulissant Shoji pour ouverture 3.60 × 3.40 m (deux par porte  pose : art/doors/doors.json) | 0.04 × 1.84 × 3.32 | 436 | 1 | ✅ | [voir](previews/SM_Door_Shoji_360x340_3q.jpg) |
+| `SM_Door_Wood_150x220` | Vantail coulissant Wood pour ouverture 1.50 × 2.20 m (deux par porte  pose : art/doors/doors.json) | 0.06 × 0.79 × 2.12 | 376 | 1 | ✅ | [voir](previews/SM_Door_Wood_150x220_3q.jpg) |
+| `SM_Door_Wood_160x220` | Vantail coulissant Wood pour ouverture 1.60 × 2.20 m (deux par porte  pose : art/doors/doors.json) | 0.06 × 0.84 × 2.12 | 388 | 1 | ✅ | [voir](previews/SM_Door_Wood_160x220_3q.jpg) |
+| `SM_Door_Wood_150x225` | Vantail coulissant Wood pour ouverture 1.50 × 2.25 m (deux par porte  pose : art/doors/doors.json) | 0.06 × 0.79 × 2.17 | 376 | 1 | ✅ | [voir](previews/SM_Door_Wood_150x225_3q.jpg) |
+| `SM_Door_Wood_200x230` | Vantail coulissant Wood pour ouverture 2.00 × 2.30 m (deux par porte  pose : art/doors/doors.json) | 0.06 × 1.04 × 2.22 | 424 | 1 | ✅ | [voir](previews/SM_Door_Wood_200x230_3q.jpg) |
+| `SM_Door_Wood_260x280` | Vantail coulissant Wood pour ouverture 2.60 × 2.80 m (deux par porte  pose : art/doors/doors.json) | 0.06 × 1.34 × 2.72 | 472 | 1 | ✅ | [voir](previews/SM_Door_Wood_260x280_3q.jpg) |
+| `SM_Door_Wood_260x300` | Vantail coulissant Wood pour ouverture 2.60 × 3.00 m (deux par porte  pose : art/doors/doors.json) | 0.06 × 1.34 × 2.92 | 472 | 1 | ✅ | [voir](previews/SM_Door_Wood_260x300_3q.jpg) |
+| `SM_Door_Wood_300x300` | Vantail coulissant Wood pour ouverture 3.00 × 3.00 m (deux par porte  pose : art/doors/doors.json) | 0.06 × 1.54 × 2.92 | 496 | 1 | ✅ | [voir](previews/SM_Door_Wood_300x300_3q.jpg) |
+| `SM_Door_Wood_320x300` | Vantail coulissant Wood pour ouverture 3.20 × 3.00 m (deux par porte  pose : art/doors/doors.json) | 0.06 × 1.64 × 2.92 | 508 | 1 | ✅ | [voir](previews/SM_Door_Wood_320x300_3q.jpg) |
+| `SM_Door_Wood_360x340` | Vantail coulissant Wood pour ouverture 3.60 × 3.40 m (deux par porte  pose : art/doors/doors.json) | 0.06 × 1.84 × 3.32 | 544 | 1 | ✅ | [voir](previews/SM_Door_Wood_360x340_3q.jpg) |
 

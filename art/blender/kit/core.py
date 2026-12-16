@@ -197,6 +197,7 @@ class Mesh:
         self.col = []      # sommets des enveloppes convexes de collision (UCX)
         self.tags = []     # étiquette libre (pour le contrôle "flottant")
         self.sockets = []  # points d'intérêt (nom, position)
+        self.doors = []    # ouvertures de portes (pose des vantaux coulissants)
 
     # -------------------------------------------------------------- bas niveau
     def add(self, verts, faces, mat, M=None, uvmode='box', grain=None, tag='', col=False):
