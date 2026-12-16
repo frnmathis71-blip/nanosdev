@@ -3415,7 +3415,7 @@
   "desc": "Autel shintō mural (étagère à 2,4 m)",
   "tris": 808,
   "shells": 22,
-  "ucx": 0,
+  "ucx": 1,
   "materials": [
    "Ceramic",
    "Leaves",
@@ -3444,7 +3444,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/decor/SM_Decor_Kamidana.fbx",
-  "fbx_bytes": 72380,
+  "fbx_bytes": 73996,
   "preview": "previews/SM_Decor_Kamidana_3q.jpg"
  },
  "SM_Decor_Byobu": {
@@ -3709,7 +3709,7 @@
   "desc": "Présentoir à 3 sabres",
   "tris": 444,
   "shells": 12,
-  "ucx": 0,
+  "ucx": 1,
   "materials": [
    "Cloth_Indigo",
    "Lacquer_Red",
@@ -3734,7 +3734,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/decor/SM_Decor_KatanaStand.fbx",
-  "fbx_bytes": 45004,
+  "fbx_bytes": 46620,
   "preview": "previews/SM_Decor_KatanaStand_3q.jpg"
  },
  "SM_Decor_FloorVase": {
@@ -3773,7 +3773,7 @@
   "desc": "Porte-parapluies et 3 wagasa roulés",
   "tris": 240,
   "shells": 7,
-  "ucx": 0,
+  "ucx": 1,
   "materials": [
    "Ceramic",
    "Cloth_Indigo",
@@ -3799,7 +3799,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/decor/SM_Decor_UmbrellaStand.fbx",
-  "fbx_bytes": 43612,
+  "fbx_bytes": 45244,
   "preview": "previews/SM_Decor_UmbrellaStand_3q.jpg"
  },
  "SM_Decor_WritingDesk": {
@@ -3807,7 +3807,7 @@
   "desc": "Écritoire basse avec pinceaux et encrier",
   "tris": 184,
   "shells": 8,
-  "ucx": 0,
+  "ucx": 1,
   "materials": [
    "Bamboo",
    "Paper",
@@ -3832,7 +3832,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/decor/SM_Decor_WritingDesk.fbx",
-  "fbx_bytes": 33932,
+  "fbx_bytes": 35548,
   "preview": "previews/SM_Decor_WritingDesk_3q.jpg"
  },
  "SM_Decor_Tokonoma": {

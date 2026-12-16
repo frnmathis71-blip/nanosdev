@@ -42,6 +42,12 @@ def main():
         sm = a.static_mesh_component.static_mesh
         if not sm or sm.get_name() not in data:
             continue
+        # uniquement les modèles importés (/Game/JJK) et visibles : les acteurs de blockout cachés qui portent le même
+        # nom de mesh sont ignorés (sinon les portes sont posées deux fois)
+        if not sm.get_path_name().startswith('/Game/JJK/'):
+            continue
+        if a.is_hidden_ed() or a.is_temporarily_hidden_in_editor() or a.get_editor_property('hidden'):
+            continue
         buildings += 1
         bt = a.get_actor_transform()
         for row in data[sm.get_name()]:

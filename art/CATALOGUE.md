@@ -133,7 +133,7 @@ Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensio
 | `SM_Decor_Painting_Gold` | Peinture encadrée 1 6 × 1 m  fond or (mural) | 0.05 × 1.72 × 1.12 | 200 | 0 | ✅ | [voir](previews/SM_Decor_Painting_Gold_3q.jpg) |
 | `SM_Decor_Banner` | Bannière calligraphiée 0 9 × 2 6 m sur hampe (murale  hampe à 3 6 m) | 0.1 × 1.26 × 2.7 | 240 | 0 | ✅ | [voir](previews/SM_Decor_Banner_3q.jpg) |
 | `SM_Decor_WallClock` | Horloge murale à balancier | 0.14 × 0.44 × 1 | 300 | 0 | ✅ | [voir](previews/SM_Decor_WallClock_3q.jpg) |
-| `SM_Decor_Kamidana` | Autel shintō mural (étagère à 2 4 m) | 0.51 × 1.4 × 0.85 | 808 | 0 | ✅ | [voir](previews/SM_Decor_Kamidana_3q.jpg) |
+| `SM_Decor_Kamidana` | Autel shintō mural (étagère à 2 4 m) | 0.51 × 1.4 × 0.85 | 808 | 1 | ✅ | [voir](previews/SM_Decor_Kamidana_3q.jpg) |
 | `SM_Decor_Byobu` | Paravent peint à 6 panneaux  fond or | 0.23 × 3.07 × 1.66 | 432 | 1 | ✅ | [voir](previews/SM_Decor_Byobu_3q.jpg) |
 | `SM_Decor_Byobu_Waves` | Paravent peint à 6 panneaux  vagues | 0.23 × 3.07 × 1.66 | 432 | 1 | ✅ | [voir](previews/SM_Decor_Byobu_Waves_3q.jpg) |
 | `SM_Decor_Tansu` | Commode à tiroirs 1 2 × 1 m (dos au mur) | 0.48 × 1.21 × 1 | 308 | 1 | ✅ | [voir](previews/SM_Decor_Tansu_3q.jpg) |
@@ -142,10 +142,10 @@ Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensio
 | `SM_Decor_TeaSet` | Plateau à thé : théière en fonte et tasses | 0.4 × 0.6 × 0.18 | 428 | 0 | ✅ | [voir](previews/SM_Decor_TeaSet_3q.jpg) |
 | `SM_Decor_Hibachi` | Brasero en céramique avec bouilloire | 0.66 × 0.65 × 0.71 | 440 | 1 | ✅ | [voir](previews/SM_Decor_Hibachi_3q.jpg) |
 | `SM_Decor_Zabuton` | Coussin de sol | 0.56 × 0.6 × 0.1 | 56 | 0 | ✅ | [voir](previews/SM_Decor_Zabuton_3q.jpg) |
-| `SM_Decor_KatanaStand` | Présentoir à 3 sabres | 0.3 × 1.25 × 0.55 | 444 | 0 | ✅ | [voir](previews/SM_Decor_KatanaStand_3q.jpg) |
+| `SM_Decor_KatanaStand` | Présentoir à 3 sabres | 0.3 × 1.25 × 0.55 | 444 | 1 | ✅ | [voir](previews/SM_Decor_KatanaStand_3q.jpg) |
 | `SM_Decor_FloorVase` | Grande jarre décorative avec branches sèches | 0.58 × 0.56 × 1.85 | 296 | 1 | ✅ | [voir](previews/SM_Decor_FloorVase_3q.jpg) |
-| `SM_Decor_UmbrellaStand` | Porte-parapluies et 3 wagasa roulés | 0.36 × 0.35 × 1.07 | 240 | 0 | ✅ | [voir](previews/SM_Decor_UmbrellaStand_3q.jpg) |
-| `SM_Decor_WritingDesk` | Écritoire basse avec pinceaux et encrier | 0.5 × 0.9 × 0.33 | 184 | 0 | ✅ | [voir](previews/SM_Decor_WritingDesk_3q.jpg) |
+| `SM_Decor_UmbrellaStand` | Porte-parapluies et 3 wagasa roulés | 0.36 × 0.35 × 1.07 | 240 | 1 | ✅ | [voir](previews/SM_Decor_UmbrellaStand_3q.jpg) |
+| `SM_Decor_WritingDesk` | Écritoire basse avec pinceaux et encrier | 0.5 × 0.9 × 0.33 | 184 | 1 | ✅ | [voir](previews/SM_Decor_WritingDesk_3q.jpg) |
 | `SM_Decor_Tokonoma` | Alcôve : estrade  rouleau  ikebana  brûle-parfum (dos au mur) | 0.8 × 2.2 × 2.9 | 1 176 | 1 | ✅ | [voir](previews/SM_Decor_Tokonoma_3q.jpg) |
 | `SM_Decor_PlantPine_Small` | Bonsaï / petit pin en pot (intérieur) | 0.59 × 0.46 × 1.09 | 648 | 0 | ✅ | [voir](previews/SM_Decor_PlantPine_Small_3q.jpg) |
 
