@@ -11,9 +11,13 @@ Ce que fait le script :
     sens du courant (FlowDir), écume autour des rochers et des berges (Distance Fields) ; MI_Water.
  3. M_JJK_Waterfall : rideau de cascade translucide animé (stries d'écume qui descendent) ; MI_Waterfall.
  4. M_JJK_Foliage : feuillage masqué deux faces (translucidité des feuilles en contre-jour) + vent léger ; MI_Foliage_*.
- 5. Application au niveau ouvert : le matériau de terrain sur tous les Landscape ; l'eau sur les plans d'eau statiques
-    (les Water Bodies d'Epic gardent leur matériau, voir OVERRIDE_WATERBODY) dont le nom contient eau / water / river / riviere / bassin / pond / canal ; la cascade sur ceux qui
-    contiennent cascade / waterfall. Le récapitulatif s'affiche dans le journal (Output Log, catégorie [JJK]).
+ 5. M_JJK_Terrain (+ MI_JJK_Terrain) : même rendu pour un terrain en STATIC MESHES (SM_ExtTerrain_*, SM_Terrain_*) :
+    triplanaire monde pur, herbe sur le plat, mousse sur les pentes moyennes, roche sur les fortes pentes.
+ 6. Application au niveau ouvert : M_JJK_Landscape sur les Landscape, MI_JJK_Terrain sur les SM_ExtTerrain_* /
+    SM_Terrain_*, MI_Water / MI_Waterfall UNIQUEMENT sur nos meshes /Game/JJK/Meshes/nature/SM_Water_* (l'écume, la
+    brume et les cascades du blockout ne sont jamais touchées). Les Water Bodies d'Epic gardent leur matériau
+    (voir OVERRIDE_WATERBODY). Pour n'appliquer que le terrain : terrain_setup.py.
+    Le récapitulatif s'affiche dans le journal (Output Log, catégorie [JJK]).
 
 Après l'application : mode Landscape > Paint > pour chaque couche (Grass, Dirt, Forest, Gravel, Moss, Rock) cliquer « + »
 puis « Weight-Blended Layer (normal) » pour créer son Layer Info, puis peindre. Sans peinture : herbe + roche auto.
@@ -155,6 +159,31 @@ def world_uv(g, axes, tile_param, tile_m):
     return g.div(m, t), t
 
 
+def triplanar(g, nws, name, tname, tile_m):
+    """Échantillonnage triplanaire en coordonnées monde (3 projections pondérées par la normale^4) : aucune
+    texture étirée, quelle que soit la pente. Retourne (couleur, normale, rugosité)."""
+    rt = g.scalar(f'Tile_{name}', tile_m * 100.0, 'Tuiles (cm)')
+    an = g.one(unreal.MaterialExpressionAbs, nws)
+    p4 = g.n(unreal.MaterialExpressionPower)
+    g.link(an, p4, 'Base')
+    g.link(g.const(4.0), p4, 'Exp')
+    sm = g.n(unreal.MaterialExpressionDotProduct)
+    g.link(p4, sm, 'A')
+    g.link(g.vconst(1, 1, 1), sm, 'B')
+    wts = g.div(p4, sm)
+    w = (g.mask(wts, r=True), g.mask(wts, g=True), g.mask(wts, b=True))
+    planes = []
+    for axes in ('yz', 'xz', 'xy'):
+        uv, _ = world_uv(g, axes, rt, tile_m)
+        planes.append((g.tex(f'{name}_BC_{axes}', tex(f'T_{tname}_BC'), uv),
+                       g.tex(f'{name}_N_{axes}', tex(f'T_{tname}_N'), uv, 'normal'),
+                       g.tex(f'{name}_R_{axes}', tex(f'T_{tname}_R'), uv, 'gray')))
+
+    def tri(k, o):
+        return g.add(g.add(g.mul(planes[0][k], w[0], o), g.mul(planes[1][k], w[1], o)), g.mul(planes[2][k], w[2], o))
+    return tri(0, 'RGB'), tri(1, 'RGB'), tri(2, 'R')
+
+
 # ---------------------------------------------------------------- 1. terrain
 LAYERS = [('Dirt', 'Ground_Dirt', 3.0), ('Forest', 'Ground_Forest', 3.0), ('Gravel', 'Ground_Gravel', 2.0),
           ('Moss', 'Ground_Moss', 2.5)]
@@ -183,29 +212,8 @@ def landscape_material():
         rgh = g.lerp(rgh, r, w, rgh_out, 'R')
         nrm_out = rgh_out = ''
     # roche : couche peinte + pentes automatiques, projection triplanaire
-    rt = g.scalar('Tile_Rock', 400.0, 'Tuiles (cm)')
     nws = g.n(unreal.MaterialExpressionVertexNormalWS)
-    an = g.one(unreal.MaterialExpressionAbs, nws)
-    p4 = g.n(unreal.MaterialExpressionPower)
-    g.link(an, p4, 'Base')
-    g.link(g.const(4.0), p4, 'Exp')
-    sm = g.n(unreal.MaterialExpressionDotProduct)
-    g.link(p4, sm, 'A')
-    g.link(g.vconst(1, 1, 1), sm, 'B')
-    wts = g.div(p4, sm)
-    wx, wy, wz = g.mask(wts, r=True), g.mask(wts, g=True), g.mask(wts, b=True)
-    planes = []
-    for axes in ('yz', 'xz', 'xy'):
-        uv, _ = world_uv(g, axes, rt, 4.0)
-        planes.append((g.tex(f'Rock_BC_{axes}', tex('T_Ground_Rock_BC'), uv), g.tex(f'Rock_N_{axes}', tex('T_Ground_Rock_N'), uv, 'normal'),
-                       g.tex(f'Rock_R_{axes}', tex('T_Ground_Rock_R'), uv, 'gray')))
-
-    def tri(k, o):
-        a = g.mul(planes[0][k], wx, o)
-        b = g.mul(planes[1][k], wy, o)
-        c = g.mul(planes[2][k], wz, o)
-        return g.add(g.add(a, b), c)
-    rbc, rn, rr = tri(0, 'RGB'), tri(1, 'RGB'), tri(2, 'R')
+    rbc, rn, rr = triplanar(g, nws, 'Rock', 'Ground_Rock', 4.0)
     nz = g.mask(nws, b=True)
     slope = g.sat(g.mul(g.sub(g.scalar('SlopeStart', 0.8, 'Pentes'), nz), g.scalar('SlopeSharpness', 7.0, 'Pentes')))
     wrock = g.max(slope, g.n(unreal.MaterialExpressionLandscapeLayerSample, parameter_name='Rock', preview_weight=0.0))
@@ -221,6 +229,58 @@ def landscape_material():
     g.out(unreal.MaterialProperty.MP_NORMAL, nrm)
     g.out(unreal.MaterialProperty.MP_ROUGHNESS, rgh)
     return g.done()
+
+
+def terrain_material():
+    """M_JJK_Terrain : même rendu que M_JJK_Landscape pour un terrain en static meshes (SM_ExtTerrain_*, SM_Terrain_*).
+    Pas de couches peintes : tout dépend de la normale monde. Plat = herbe (deux échelles) avec plaques de sol forestier,
+    pentes moyennes = mousse, pentes fortes et falaises = roche. Herbe et sol forestier projetés d'en haut (ils ne
+    couvrent que le plat), mousse et roche en triplanaire : les UV du mesh ne servent pas, donc plus rien n'est étiré."""
+    g = G('M_JJK_Terrain')
+    nws = g.n(unreal.MaterialExpressionVertexNormalWS)
+    nz = g.mask(nws, b=True)
+    gbc, gn, gr = planar(g, 'Grass', 'Ground_Grass', 3.0)   # le plat seulement : les pentes passent en mousse/roche
+    uv2, _ = world_uv(g, 'xy', 'Tile_GrassFar', 11.0)
+    gbc2 = g.tex('Grass_BC_Far', tex('T_Ground_Grass_BC'), uv2)
+    col = g.lerp(gbc, gbc2, g.const(0.35), 'RGB', 'RGB')
+    nrm, rgh = gn, gr
+    # plaques de sol forestier pilotées par la texture macro
+    uvm, _ = world_uv(g, 'xy', 'Tile_Macro', 40.0)
+    mac = g.tex('Macro', tex('T_Ground_Macro_BC'), uvm)
+    wf = g.sat(g.mul(g.sub(g.mask(mac, r=True), g.scalar('ForestPatches', 0.55, 'Mélange')), g.const(6.0)))
+    fbc, fn, fr = planar(g, 'Forest', 'Ground_Forest', 3.0)
+    col, nrm, rgh = g.lerp(col, fbc, wf, '', 'RGB'), g.lerp(nrm, fn, wf, 'RGB', 'RGB'), g.lerp(rgh, fr, wf, 'R', 'R')
+    # mousse sur les pentes moyennes, roche sur les pentes fortes
+    wm = g.sat(g.mul(g.sub(g.scalar('MossStart', 0.9, 'Pentes'), nz), g.scalar('MossSharpness', 6.0, 'Pentes')))
+    mbc, mn, mr = triplanar(g, nws, 'Moss', 'Ground_Moss', 2.5)
+    col, nrm, rgh = g.lerp(col, mbc, wm), g.lerp(nrm, mn, wm), g.lerp(rgh, mr, wm)
+    wr = g.sat(g.mul(g.sub(g.scalar('SlopeStart', 0.75, 'Pentes'), nz), g.scalar('SlopeSharpness', 7.0, 'Pentes')))
+    rbc, rn, rr = triplanar(g, nws, 'Rock', 'Ground_Rock', 4.0)
+    rbc = g.mul(rbc, g.vec('RockTint', (1, 1, 1), 'Couleur'))
+    col, nrm, rgh = g.lerp(col, rbc, wr), g.lerp(nrm, rn, wr), g.lerp(rgh, rr, wr)
+    # variation à grande échelle ; relief atténué (normales en projection monde sur des UV de mesh arbitraires)
+    col = g.mul(col, g.lerp(g.scalar('MacroMin', 0.8, 'Variation'), g.scalar('MacroMax', 1.2, 'Variation'), mac, '', '', 'R'))
+    col = g.mul(col, g.vec('Tint', (1, 1, 1), 'Couleur'))
+    nrm = g.lerp(g.vconst(0, 0, 1), nrm, g.scalar('NormalStrength', 0.6, 'Relief'))
+    g.out(unreal.MaterialProperty.MP_BASE_COLOR, col)
+    g.out(unreal.MaterialProperty.MP_NORMAL, nrm)
+    g.out(unreal.MaterialProperty.MP_ROUGHNESS, rgh)
+    return g.done()
+
+
+def planar(g, name, tname, tile_m):
+    uv, _ = world_uv(g, 'xy', f'Tile_{name}', tile_m)
+    return (g.tex(f'{name}_BC', tex(f'T_{tname}_BC'), uv), g.tex(f'{name}_N', tex(f'T_{tname}_N'), uv, 'normal'),
+            g.tex(f'{name}_R', tex(f'T_{tname}_R'), uv, 'gray'))
+
+
+def material_instance(name, parent):
+    path = f'{ROOT}/Materials/{name}'
+    mi = eal.load_asset(path) if eal.does_asset_exist(path) else \
+        at.create_asset(name, ROOT + '/Materials', unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    mel.set_material_instance_parent(mi, parent)
+    eal.save_loaded_asset(mi)
+    return mi
 
 
 # ---------------------------------------------------------------- 2. eau
@@ -344,12 +404,41 @@ def reparent(prefixes, parent):
     return n
 
 
+TERRAIN_PREFIXES = ('SM_ExtTerrain_', 'SM_Terrain_')
+JJK_WATER = ROOT + '/Meshes/nature/SM_Water_'   # seuls NOS plans d'eau et cascades reçoivent MI_Water / MI_Waterfall
+
+
+def mesh_of(a):
+    if not isinstance(a, unreal.StaticMeshActor):
+        return None
+    return a.static_mesh_component.static_mesh
+
+
+def set_all(comp, mi):
+    for i in range(comp.get_num_materials()):
+        comp.set_material(i, mi)
+
+
+def apply_terrain(mi):
+    """M_JJK_Terrain (via MI_JJK_Terrain) sur les acteurs dont le mesh s'appelle SM_ExtTerrain_* ou SM_Terrain_*."""
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    n = 0
+    for a in eas.get_all_level_actors():
+        sm = mesh_of(a)
+        if sm and sm.get_name().startswith(TERRAIN_PREFIXES):
+            set_all(a.static_mesh_component, mi)
+            n += 1
+    log(f'terrain en static meshes : {n} acteurs')
+    return n
+
+
 def apply_level(land, water_mi, fall_mi):
+    """Landscape éventuels + NOS plans d'eau / cascades (mesh /Game/JJK/Meshes/nature/SM_Water_*). Les autres meshes
+    (écume, brume, cascades et plans d'eau du blockout) ne sont jamais touchés, quel que soit leur nom."""
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     nl = nw = nf = 0
     for a in eas.get_all_level_actors():
         cls = a.get_class().get_name()
-        label = a.get_actor_label().lower()
         if isinstance(a, unreal.LandscapeProxy):
             a.set_editor_property('landscape_material', land)
             nl += 1
@@ -365,24 +454,23 @@ def apply_level(land, water_mi, fall_mi):
                 except Exception:
                     continue
             continue
-        if not isinstance(a, unreal.StaticMeshActor):
+        sm = mesh_of(a)
+        if not sm or not sm.get_path_name().startswith(JJK_WATER):
             continue
-        fall = any(k in label for k in ('cascade', 'waterfall'))
-        wat = any(k in label for k in ('eau', 'water', 'river', 'riviere', 'rivière', 'bassin', 'pond', 'canal', 'torrent'))
-        if not (fall or wat):
-            continue
-        comp = a.static_mesh_component
+        fall = sm.get_name().startswith('SM_Water_Fall')
         mi = fall_mi if fall else water_mi
-        for i in range(comp.get_num_materials()):
-            comp.set_material(i, mi)
-        nf += fall
-        nw += wat and not fall
-    log(f'terrain : {nl} Landscape ; eau : {nw} acteurs ; cascades : {nf} acteurs')
+        if mi:
+            set_all(a.static_mesh_component, mi)
+            nf += fall
+            nw += not fall
+    log(f'Landscape : {nl} ; plans d\'eau JJK : {nw} ; cascades JJK : {nf}')
 
 
 def main():
     land = landscape_material()
-    log('M_JJK_Landscape créé')
+    terr = terrain_material()
+    terr_mi = material_instance('MI_JJK_Terrain', terr)
+    log('M_JJK_Landscape, M_JJK_Terrain et MI_JJK_Terrain créés')
     water = water_material()
     fall = waterfall_material()
     fol = foliage_material()
@@ -391,8 +479,11 @@ def main():
         f'{reparent(["Foliage_"], fol)} feuillages reparentées')
     water_mi = eal.load_asset(ROOT + '/Materials/MI_Water')
     fall_mi = eal.load_asset(ROOT + '/Materials/MI_Waterfall')
+    apply_terrain(terr_mi)
     apply_level(land, water_mi, fall_mi)
     unreal.log('[JJK] ' + ' | '.join(LOG))
 
 
-main()
+# Exécuté directement (Execute Python Script) : tout. Importé par terrain_setup.py : rien d'automatique.
+if __name__ != 'environment_setup':
+    main()

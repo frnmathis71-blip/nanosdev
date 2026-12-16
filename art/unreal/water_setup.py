@@ -16,7 +16,7 @@ Details > Water Spline Metadata). Le plugin creuse lui-même le lit dans le Land
 
 Matériau : celui d'Epic par défaut (transparence, réfraction, écume, vagues). Les plans d'eau statiques SM_Water_*
 et les cascades gardent les matériaux JJK posés par environment_setup.py.
-Cascade : le plugin n'en fournit pas ; poser SM_Water_Fall_A ou B (nom contenant « cascade ») au pied de la falaise.
+Cascade : le plugin n'en fournit pas ; poser SM_Water_Fall_A ou B au pied de la falaise.
 """
 import unreal
 
