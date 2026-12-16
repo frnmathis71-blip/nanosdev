@@ -307,7 +307,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/kit/SM_Fence_Plank_4m.fbx",
-  "fbx_bytes": 37148,
+  "fbx_bytes": 37132,
   "preview": "previews/SM_Fence_Plank_4m_3q.jpg"
  },
  "SM_Fence_Rope_4m": {
@@ -338,7 +338,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/kit/SM_Fence_Rope_4m.fbx",
-  "fbx_bytes": 33164,
+  "fbx_bytes": 33148,
   "preview": "previews/SM_Fence_Rope_4m_3q.jpg"
  },
  "SM_Village_House_A": {
@@ -376,7 +376,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_House_A.fbx",
-  "fbx_bytes": 1096620,
+  "fbx_bytes": 1096556,
   "preview": "previews/SM_Village_House_A_3q.jpg"
  },
  "SM_Village_House_B": {
@@ -414,7 +414,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_House_B.fbx",
-  "fbx_bytes": 960540,
+  "fbx_bytes": 961244,
   "preview": "previews/SM_Village_House_B_3q.jpg"
  },
  "SM_Village_House_C": {
@@ -451,7 +451,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_House_C.fbx",
-  "fbx_bytes": 1056860,
+  "fbx_bytes": 1056892,
   "preview": "previews/SM_Village_House_C_3q.jpg"
  },
  "SM_Village_Shed": {
@@ -484,7 +484,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_Shed.fbx",
-  "fbx_bytes": 112620,
+  "fbx_bytes": 112604,
   "preview": "previews/SM_Village_Shed_3q.jpg"
  },
  "SM_Village_Inn": {
@@ -524,7 +524,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_Inn.fbx",
-  "fbx_bytes": 4304428,
+  "fbx_bytes": 4304028,
   "preview": "previews/SM_Village_Inn_3q.jpg"
  },
  "SM_Village_RamenStand": {
@@ -562,7 +562,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_RamenStand.fbx",
-  "fbx_bytes": 223756,
+  "fbx_bytes": 223740,
   "preview": "previews/SM_Village_RamenStand_3q.jpg"
  },
  "SM_Village_Stall_Produce": {
@@ -629,7 +629,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_Stall_Tarp.fbx",
-  "fbx_bytes": 46860,
+  "fbx_bytes": 46844,
   "preview": "previews/SM_Village_Stall_Tarp_3q.jpg"
  },
  "SM_Village_Bridge_Red": {
@@ -662,7 +662,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_Bridge_Red.fbx",
-  "fbx_bytes": 374828,
+  "fbx_bytes": 374796,
   "preview": "previews/SM_Village_Bridge_Red_3q.jpg"
  },
  "SM_Village_Bridge_Canal": {
@@ -694,7 +694,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_Bridge_Canal.fbx",
-  "fbx_bytes": 245788,
+  "fbx_bytes": 245740,
   "preview": "previews/SM_Village_Bridge_Canal_3q.jpg"
  },
  "SM_Village_Torii_Red": {
@@ -799,7 +799,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_Shrine_Main.fbx",
-  "fbx_bytes": 4317276,
+  "fbx_bytes": 4317180,
   "preview": "previews/SM_Village_Shrine_Main_3q.jpg"
  },
  "SM_Village_Shrine_Annex": {
@@ -834,7 +834,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/village/SM_Village_Shrine_Annex.fbx",
-  "fbx_bytes": 527932,
+  "fbx_bytes": 527900,
   "preview": "previews/SM_Village_Shrine_Annex_3q.jpg"
  },
  "SM_Kit_StoneStairs_3m": {
@@ -927,7 +927,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/path/SM_Path_StoneBridge.fbx",
-  "fbx_bytes": 478780,
+  "fbx_bytes": 478716,
   "preview": "previews/SM_Path_StoneBridge_3q.jpg"
  },
  "SM_Path_Torii_Dark": {
@@ -1373,7 +1373,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/props/SM_Prop_NoticeBoard.fbx",
-  "fbx_bytes": 49388,
+  "fbx_bytes": 49372,
   "preview": "previews/SM_Prop_NoticeBoard_3q.jpg"
  },
  "SM_Prop_FoldingScreen": {
@@ -1440,87 +1440,6 @@
   "fbx_bytes": 56844,
   "preview": "previews/SM_Prop_LabTable_3q.jpg"
  },
- "SM_School_GrandHall": {
-  "group": "school",
-  "desc": "Grand Hall : socle de pierre, forêt de piliers, 3 niveaux de 5,5 m, butai, escalier monumental, toit irimoya (~42 m)",
-  "tris": 395660,
-  "shells": 11859,
-  "ucx": 478,
-  "materials": [
-   "Paper",
-   "Plaster",
-   "Roof_Slate",
-   "Roof_Slate_Pan",
-   "Stone",
-   "Stone_Clean",
-   "Wood_Dark",
-   "Wood_Floor",
-   "Wood_Raw"
-  ],
-  "size_m": [
-   89.45,
-   79.41,
-   42.31
-  ],
-  "min_m": [
-   -61.75,
-   -39.7,
-   0.0
-  ],
-  "max_m": [
-   27.7,
-   39.7,
-   42.31
-  ],
-  "open_shells": 0,
-  "floating": 0,
-  "fbx": "fbx/school/SM_School_GrandHall.fbx",
-  "fbx_bytes": 13449788,
-  "preview": "previews/SM_School_GrandHall_3q.jpg"
- },
- "SM_School_GrandHall_Furniture": {
-  "group": "school",
-  "desc": "Mobilier du Grand Hall (même pivot que SM_School_GrandHall)",
-  "tris": 320588,
-  "shells": 16142,
-  "ucx": 0,
-  "materials": [
-   "Bark",
-   "Blackboard",
-   "Canvas",
-   "Ceramic",
-   "Chalk",
-   "Cloth_Indigo",
-   "Lacquer_Red",
-   "Metal_Dark",
-   "Paper",
-   "Stone_Clean",
-   "Tatami",
-   "Wood_Dark",
-   "Wood_Floor",
-   "Wood_Raw"
-  ],
-  "size_m": [
-   39.2,
-   62.6,
-   29.09
-  ],
-  "min_m": [
-   -19.6,
-   -29.6,
-   0.08
-  ],
-  "max_m": [
-   19.6,
-   33.0,
-   29.18
-  ],
-  "open_shells": 0,
-  "floating": 0,
-  "fbx": "fbx/school/SM_School_GrandHall_Furniture.fbx",
-  "fbx_bytes": 8269404,
-  "preview": "previews/SM_School_GrandHall_Furniture_3q.jpg"
- },
  "SM_School_Pagoda": {
   "group": "school",
   "desc": "Pagode à 5 étages (~38 m), socle de pierre, rez-de-chaussée visitable",
@@ -1557,15 +1476,15 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Pagoda.fbx",
-  "fbx_bytes": 4792988,
+  "fbx_bytes": 4792780,
   "preview": "previews/SM_School_Pagoda_3q.jpg"
  },
  "SM_School_Refectory": {
   "group": "school",
-  "desc": "Réfectoire 34 × 18 m : grandes tables, cuisine, véranda",
-  "tris": 46288,
-  "shells": 1573,
-  "ucx": 42,
+  "desc": "Réfectoire 20 × 36 m (h 6 m) : salle, cuisine, véranda",
+  "tris": 47744,
+  "shells": 1643,
+  "ucx": 41,
   "materials": [
    "Paper",
    "Plaster",
@@ -1577,31 +1496,31 @@
    "Wood_Raw"
   ],
   "size_m": [
-   26.14,
-   42.14,
-   14.19
+   26.74,
+   42.74,
+   14.36
   ],
   "min_m": [
-   -13.07,
-   -21.07,
+   -13.37,
+   -21.37,
    0.0
   ],
   "max_m": [
-   13.07,
-   21.07,
-   14.19
+   13.37,
+   21.37,
+   14.36
   ],
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Refectory.fbx",
-  "fbx_bytes": 2095564,
+  "fbx_bytes": 2134940,
   "preview": "previews/SM_School_Refectory_3q.jpg"
  },
  "SM_School_Refectory_Furniture": {
   "group": "school",
   "desc": "Mobilier du réfectoire (même pivot)",
-  "tris": 15452,
-  "shells": 779,
+  "tris": 17600,
+  "shells": 906,
   "ucx": 0,
   "materials": [
    "Ceramic",
@@ -1612,71 +1531,32 @@
    "Wood_Raw"
   ],
   "size_m": [
-   16.83,
-   30.0,
+   17.83,
+   32.0,
    5.48
   ],
   "min_m": [
    -8.23,
-   -15.0,
+   -16.0,
    1.0
   ],
   "max_m": [
-   8.6,
-   15.0,
+   9.6,
+   16.0,
    6.48
   ],
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Refectory_Furniture.fbx",
-  "fbx_bytes": 391548,
+  "fbx_bytes": 439948,
   "preview": "previews/SM_School_Refectory_Furniture_3q.jpg"
- },
- "SM_School_Dojo_Indoor": {
-  "group": "school",
-  "desc": "Dojo couvert 30 × 20 m : parquet, râteliers, makiwara",
-  "tris": 46152,
-  "shells": 1575,
-  "ucx": 36,
-  "materials": [
-   "Paper",
-   "Plaster",
-   "Roof_Slate",
-   "Roof_Slate_Pan",
-   "Rope",
-   "Stone",
-   "Stone_Clean",
-   "Wood_Dark",
-   "Wood_Floor",
-   "Wood_Raw"
-  ],
-  "size_m": [
-   28.14,
-   38.14,
-   15.74
-  ],
-  "min_m": [
-   -14.07,
-   -19.07,
-   0.0
-  ],
-  "max_m": [
-   14.07,
-   19.07,
-   15.74
-  ],
-  "open_shells": 0,
-  "floating": 0,
-  "fbx": "fbx/school/SM_School_Dojo_Indoor.fbx",
-  "fbx_bytes": 2067388,
-  "preview": "previews/SM_School_Dojo_Indoor_3q.jpg"
  },
  "SM_School_Library": {
   "group": "school",
-  "desc": "Bibliothèque 28 × 16 m : rayonnages hauts, tables de lecture",
-  "tris": 41652,
-  "shells": 1404,
-  "ucx": 38,
+  "desc": "Bibliothèque 22 × 30 m sur 2 niveaux de 4,5 m : galerie en mezzanine autour d'un vide central",
+  "tris": 48300,
+  "shells": 1610,
+  "ucx": 58,
   "materials": [
    "Paper",
    "Plaster",
@@ -1688,173 +1568,61 @@
    "Wood_Raw"
   ],
   "size_m": [
-   24.14,
-   36.14,
-   14.14
+   28.74,
+   36.74,
+   17.91
   ],
   "min_m": [
-   -12.07,
-   -18.07,
+   -14.37,
+   -18.37,
    0.0
   ],
   "max_m": [
-   12.07,
-   18.07,
-   14.14
+   14.37,
+   18.37,
+   17.91
   ],
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Library.fbx",
-  "fbx_bytes": 1898236,
+  "fbx_bytes": 2121788,
   "preview": "previews/SM_School_Library_3q.jpg"
  },
  "SM_School_Library_Furniture": {
   "group": "school",
   "desc": "Mobilier de la bibliothèque (même pivot)",
-  "tris": 92356,
-  "shells": 5015,
+  "tris": 198456,
+  "shells": 10985,
   "ucx": 0,
   "materials": [
    "Canvas",
    "Cloth_Indigo",
    "Lacquer_Red",
+   "Metal_Dark",
    "Paper",
    "Wood_Dark",
    "Wood_Raw"
   ],
   "size_m": [
-   19.4,
-   17.5,
-   4.32
+   17.86,
+   26.81,
+   7.1
   ],
   "min_m": [
-   -8.0,
-   -8.75,
-   0.08
+   -8.93,
+   -13.88,
+   1.0
   ],
   "max_m": [
-   11.4,
-   8.75,
-   4.4
+   8.93,
+   12.93,
+   8.1
   ],
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Library_Furniture.fbx",
-  "fbx_bytes": 1792908,
+  "fbx_bytes": 3603260,
   "preview": "previews/SM_School_Library_Furniture_3q.jpg"
- },
- "SM_School_Dormitory": {
-  "group": "school",
-  "desc": "Dortoir 2 niveaux 48 × 14 m : 44 chambres individuelles, couloir central, 2 escaliers",
-  "tris": 85696,
-  "shells": 3021,
-  "ucx": 175,
-  "materials": [
-   "Paper",
-   "Plaster",
-   "Roof_Slate",
-   "Roof_Slate_Pan",
-   "Stone",
-   "Wood_Dark",
-   "Wood_Floor",
-   "Wood_Raw"
-  ],
-  "size_m": [
-   17.03,
-   51.03,
-   11.66
-  ],
-  "min_m": [
-   -8.51,
-   -25.52,
-   0.0
-  ],
-  "max_m": [
-   8.52,
-   25.52,
-   11.66
-  ],
-  "open_shells": 0,
-  "floating": 0,
-  "fbx": "fbx/school/SM_School_Dormitory.fbx",
-  "fbx_bytes": 3335372,
-  "preview": "previews/SM_School_Dormitory_3q.jpg"
- },
- "SM_School_Dormitory_Furniture": {
-  "group": "school",
-  "desc": "Mobilier des 44 chambres du dortoir (même pivot)",
-  "tris": 77536,
-  "shells": 5888,
-  "ucx": 0,
-  "materials": [
-   "Canvas",
-   "Cloth_Indigo",
-   "Lacquer_Red",
-   "Metal_Dark",
-   "Paper",
-   "Tatami",
-   "Wood_Dark",
-   "Wood_Raw"
-  ],
-  "size_m": [
-   13.7,
-   39.8,
-   6.3
-  ],
-  "min_m": [
-   -6.85,
-   -19.9,
-   0.6
-  ],
-  "max_m": [
-   6.85,
-   19.9,
-   6.9
-  ],
-  "open_shells": 0,
-  "floating": 0,
-  "fbx": "fbx/school/SM_School_Dormitory_Furniture.fbx",
-  "fbx_bytes": 1462924,
-  "preview": "previews/SM_School_Dormitory_Furniture_3q.jpg"
- },
- "SM_School_CursedArmory": {
-  "group": "school",
-  "desc": "Réserve d'armes maudites : entrepôt kura 12 × 8 m, murs épais, porte blindée, talismans",
-  "tris": 34572,
-  "shells": 309,
-  "ucx": 29,
-  "materials": [
-   "Lacquer_Red",
-   "Metal_Dark",
-   "Paper",
-   "Plaster",
-   "Roof_Slate",
-   "Stone",
-   "Stone_Clean",
-   "Wood_Dark",
-   "Wood_Floor",
-   "Wood_Raw"
-  ],
-  "size_m": [
-   9.93,
-   13.66,
-   10.62
-  ],
-  "min_m": [
-   -4.97,
-   -6.83,
-   0.0
-  ],
-  "max_m": [
-   4.97,
-   6.83,
-   10.62
-  ],
-  "open_shells": 0,
-  "floating": 0,
-  "fbx": "fbx/school/SM_School_CursedArmory.fbx",
-  "fbx_bytes": 1640060,
-  "preview": "previews/SM_School_CursedArmory_3q.jpg"
  },
  "SM_School_MainGate": {
   "group": "school",
@@ -1952,7 +1720,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/kit/SM_School_RetainingWall_8m.fbx",
-  "fbx_bytes": 191868,
+  "fbx_bytes": 191852,
   "preview": "previews/SM_School_RetainingWall_8m_3q.jpg"
  },
  "SM_School_CoveredWalkway_8m": {
@@ -1986,7 +1754,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/kit/SM_School_CoveredWalkway_8m.fbx",
-  "fbx_bytes": 539356,
+  "fbx_bytes": 539340,
   "preview": "previews/SM_School_CoveredWalkway_8m_3q.jpg"
  },
  "SM_School_CoveredBridge": {
@@ -2020,7 +1788,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_CoveredBridge.fbx",
-  "fbx_bytes": 1840108,
+  "fbx_bytes": 1840060,
   "preview": "previews/SM_School_CoveredBridge_3q.jpg"
  },
  "SM_School_Pond": {
@@ -2084,7 +1852,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_Estrade.fbx",
-  "fbx_bytes": 916300,
+  "fbx_bytes": 916284,
   "preview": "previews/SM_School_Estrade_3q.jpg"
  },
  "SM_School_DojoPavilion": {
@@ -2118,7 +1886,7 @@
   "open_shells": 0,
   "floating": 0,
   "fbx": "fbx/school/SM_School_DojoPavilion.fbx",
-  "fbx_bytes": 1244796,
+  "fbx_bytes": 1244812,
   "preview": "previews/SM_School_DojoPavilion_3q.jpg"
  },
  "SM_School_ArenaMarkings": {
@@ -2151,47 +1919,429 @@
   "fbx_bytes": 43836,
   "preview": "previews/SM_School_ArenaMarkings_3q.jpg"
  },
- "SM_School_Underground": {
+ "SM_School_Main": {
   "group": "school",
-  "desc": "Sous-sols : pavillon d'accès, escalier -6 m, couloir 37 m, morgue, caves, salle de confinement, chambre scellée",
-  "tris": 68756,
-  "shells": 2192,
-  "ucx": 53,
+  "desc": "Bâtiment principal : grand temple sur pilotis 54 × 78 m, 6 niveaux de 4,2 m, galeries derrière une forêt de piliers, balcon de couronnement, toit irimoya, 2 sous-sols",
+  "tris": 301148,
+  "shells": 11438,
+  "ucx": 1027,
   "materials": [
+   "Paper",
+   "Paving",
+   "Plaster",
+   "Roof_Slate",
+   "Roof_Slate_Pan",
+   "Stone",
+   "Stone_Clean",
+   "Wood_Dark",
+   "Wood_Floor",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   61.44,
+   85.44,
+   48.95
+  ],
+  "min_m": [
+   -30.72,
+   -42.72,
+   -8.8
+  ],
+  "max_m": [
+   30.72,
+   42.72,
+   40.15
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/school/SM_School_Main.fbx",
+  "fbx_bytes": 10252348,
+  "preview": "previews/SM_School_Main_3q.jpg"
+ },
+ "SM_School_Main_Furniture": {
+  "group": "school",
+  "desc": "Mobilier et éclairage du bâtiment principal (même pivot que SM_School_Main)",
+  "tris": 601832,
+  "shells": 28929,
+  "ucx": 8,
+  "materials": [
+   "Bark",
+   "Blackboard",
    "Canvas",
    "Ceramic",
    "Chalk",
+   "Cloth_Indigo",
    "Lacquer_Red",
    "Metal_Dark",
    "Paper",
-   "Paving",
+   "Rope",
+   "Stone",
+   "Stone_Clean",
+   "Tatami",
+   "Wood_Dark",
+   "Wood_Floor",
+   "Wood_Raw",
+   "Wood_Shingle"
+  ],
+  "size_m": [
+   52.18,
+   76.53,
+   33.2
+  ],
+  "min_m": [
+   -25.5,
+   -38.28,
+   -8.4
+  ],
+  "max_m": [
+   26.68,
+   38.25,
+   24.8
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/school/SM_School_Main_Furniture.fbx",
+  "fbx_bytes": 15621484,
+  "preview": "previews/SM_School_Main_Furniture_3q.jpg"
+ },
+ "SM_School_Gym": {
+  "group": "school",
+  "desc": "Gymnase / dojo couvert 26 × 36 m (h 8,2 m) : parquet, râteliers, makiwara, kamiza",
+  "tris": 55664,
+  "shells": 1959,
+  "ucx": 47,
+  "materials": [
+   "Chalk",
+   "Paper",
+   "Plaster",
+   "Roof_Slate",
+   "Roof_Slate_Pan",
+   "Rope",
+   "Stone",
+   "Stone_Clean",
+   "Wood_Dark",
+   "Wood_Floor",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   32.74,
+   42.74,
+   18.22
+  ],
+  "min_m": [
+   -16.37,
+   -21.37,
+   0.0
+  ],
+  "max_m": [
+   16.37,
+   21.37,
+   18.22
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/school/SM_School_Gym.fbx",
+  "fbx_bytes": 2414588,
+  "preview": "previews/SM_School_Gym_3q.jpg"
+ },
+ "SM_School_Dorm": {
+  "group": "school",
+  "desc": "Dortoir 16 × 44 m, 2 niveaux de 4,2 m : 36 chambres, couloir central, 2 escaliers (garçons et filles)",
+  "tris": 80940,
+  "shells": 2826,
+  "ucx": 163,
+  "materials": [
+   "Paper",
+   "Plaster",
+   "Roof_Slate",
+   "Roof_Slate_Pan",
+   "Stone",
+   "Wood_Dark",
+   "Wood_Floor",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   19.03,
+   47.03,
+   13.37
+  ],
+  "min_m": [
+   -9.51,
+   -23.52,
+   0.0
+  ],
+  "max_m": [
+   9.52,
+   23.52,
+   13.37
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/school/SM_School_Dorm.fbx",
+  "fbx_bytes": 3204604,
+  "preview": "previews/SM_School_Dorm_3q.jpg"
+ },
+ "SM_School_TeacherHouse": {
+  "group": "school",
+  "desc": "Logements des professeurs 14 × 26 m, 2 niveaux de 4,2 m : 12 appartements de 6 m",
+  "tris": 50312,
+  "shells": 1599,
+  "ucx": 91,
+  "materials": [
+   "Paper",
+   "Plaster",
+   "Roof_Slate",
+   "Roof_Slate_Pan",
+   "Stone",
+   "Wood_Dark",
+   "Wood_Floor",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   17.03,
+   29.03,
+   12.86
+  ],
+  "min_m": [
+   -8.51,
+   -14.52,
+   0.0
+  ],
+  "max_m": [
+   8.52,
+   14.52,
+   12.86
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/school/SM_School_TeacherHouse.fbx",
+  "fbx_bytes": 2118364,
+  "preview": "previews/SM_School_TeacherHouse_3q.jpg"
+ },
+ "SM_School_Dorm_Furniture": {
+  "group": "school",
+  "desc": "Mobilier des 36 chambres du dortoir (même pivot)",
+  "tris": 70224,
+  "shells": 5336,
+  "ucx": 0,
+  "materials": [
+   "Canvas",
+   "Cloth_Indigo",
+   "Lacquer_Red",
+   "Metal_Dark",
+   "Paper",
+   "Tatami",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   15.7,
+   35.8,
+   7.5
+  ],
+  "min_m": [
+   -7.85,
+   -17.9,
+   0.6
+  ],
+  "max_m": [
+   7.85,
+   17.9,
+   8.1
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/school/SM_School_Dorm_Furniture.fbx",
+  "fbx_bytes": 1345356,
+  "preview": "previews/SM_School_Dorm_Furniture_3q.jpg"
+ },
+ "SM_School_TeacherHouse_Furniture": {
+  "group": "school",
+  "desc": "Mobilier des appartements des professeurs (même pivot)",
+  "tris": 27552,
+  "shells": 2124,
+  "ucx": 0,
+  "materials": [
+   "Canvas",
+   "Cloth_Indigo",
+   "Lacquer_Red",
+   "Metal_Dark",
+   "Paper",
+   "Tatami",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   13.7,
+   17.8,
+   7.5
+  ],
+  "min_m": [
+   -6.85,
+   -8.9,
+   0.6
+  ],
+  "max_m": [
+   6.85,
+   8.9,
+   8.1
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/school/SM_School_TeacherHouse_Furniture.fbx",
+  "fbx_bytes": 534764,
+  "preview": "previews/SM_School_TeacherHouse_Furniture_3q.jpg"
+ },
+ "SM_School_Storehouse": {
+  "group": "school",
+  "desc": "Entrepôt kura 10 × 12 m (réserve d'armes maudites, archives scellées) : murs épais, porte blindée, talismans",
+  "tris": 40472,
+  "shells": 310,
+  "ucx": 29,
+  "materials": [
+   "Lacquer_Red",
+   "Metal_Dark",
+   "Paper",
+   "Plaster",
+   "Roof_Slate",
+   "Stone",
+   "Stone_Clean",
+   "Wood_Dark",
+   "Wood_Floor",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   11.93,
+   13.66,
+   11.15
+  ],
+  "min_m": [
+   -5.97,
+   -6.83,
+   0.0
+  ],
+  "max_m": [
+   5.97,
+   6.83,
+   11.15
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/school/SM_School_Storehouse.fbx",
+  "fbx_bytes": 1900028,
+  "preview": "previews/SM_School_Storehouse_3q.jpg"
+ },
+ "SM_School_Butai": {
+  "group": "school",
+  "desc": "Plateforme sur piliers 32 × 140 m (plancher à +9 m), 7 × 15 piliers, nuki, garde-corps",
+  "tris": 23480,
+  "shells": 543,
+  "ucx": 109,
+  "materials": [
+   "Stone",
+   "Wood_Dark",
+   "Wood_Floor",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   32.6,
+   140.6,
+   10.24
+  ],
+  "min_m": [
+   -16.3,
+   -70.3,
+   -0.1
+  ],
+  "max_m": [
+   16.3,
+   70.3,
+   10.14
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/school/SM_School_Butai.fbx",
+  "fbx_bytes": 732332,
+  "preview": "previews/SM_School_Butai_3q.jpg"
+ },
+ "SM_School_Council": {
+  "group": "school",
+  "desc": "Salle du conseil 20 × 28 m (h 6,5 m) : estrade des anciens, tables en U, paravents",
+  "tris": 70612,
+  "shells": 3496,
+  "ucx": 36,
+  "materials": [
+   "Ceramic",
+   "Cloth_Indigo",
+   "Paper",
+   "Plaster",
+   "Roof_Slate",
+   "Roof_Slate_Pan",
+   "Stone_Clean",
+   "Tatami",
+   "Wood_Dark",
+   "Wood_Floor",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   26.74,
+   34.74,
+   14.86
+  ],
+  "min_m": [
+   -13.37,
+   -17.37,
+   0.0
+  ],
+  "max_m": [
+   13.37,
+   17.37,
+   14.86
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/school/SM_School_Council.fbx",
+  "fbx_bytes": 2459516,
+  "preview": "previews/SM_School_Council_3q.jpg"
+ },
+ "SM_School_BarrierShrine": {
+  "group": "school",
+  "desc": "Sanctuaire des barrières 14 × 18 m (h 6 m) : pilier de barrière ceint de shimenawa, autel, offrandes",
+  "tris": 173576,
+  "shells": 832,
+  "ucx": 34,
+  "materials": [
+   "Chalk",
+   "Lacquer_Red",
+   "Paper",
    "Plaster",
    "Roof_Slate",
    "Rope",
    "Stone",
    "Stone_Clean",
    "Wood_Dark",
+   "Wood_Floor",
    "Wood_Raw"
   ],
   "size_m": [
-   50.57,
-   25.5,
-   12.09
+   20.65,
+   24.65,
+   12.69
   ],
   "min_m": [
-   -4.07,
-   -12.75,
-   -6.4
+   -10.32,
+   -12.32,
+   0.0
   ],
   "max_m": [
-   46.5,
-   12.75,
-   5.69
+   10.32,
+   12.32,
+   12.69
   ],
   "open_shells": 0,
   "floating": 0,
-  "fbx": "fbx/school/SM_School_Underground.fbx",
-  "fbx_bytes": 2715644,
-  "preview": "previews/SM_School_Underground_3q.jpg"
+  "fbx": "fbx/school/SM_School_BarrierShrine.fbx",
+  "fbx_bytes": 9108204,
+  "preview": "previews/SM_School_BarrierShrine_3q.jpg"
  }
 }

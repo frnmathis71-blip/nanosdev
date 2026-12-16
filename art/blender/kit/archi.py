@@ -468,11 +468,9 @@ def stairs(m, x, y, z0, z1, width, run, axis='x', sign=1, mat=WOOD, stringer=Tru
         poly.append(((i + 1) * tr, (i + 1) * rh))
     poly.append((run, 0.0))
     if not solid:
-        # escalier intérieur : dessous incliné (paillasse) au lieu d'un bloc plein
-        poly = [(0.0, 0.0)] + poly[1:-1] + [(run, max(H - 0.3, 0.0))]
-        poly = [p for p in poly]
-        poly.append((0.3, 0.0))
-        poly = poly[:1] + poly[1:-2] + [(run, H - 0.25), (0.25, 0.0)] if False else poly
+        # escalier intérieur : paillasse inclinée (dessous libre) pour pouvoir superposer les volées
+        d = 0.35
+        poly = poly[:-1] + [(run, H - d), (d * run / H, 0.0)]
     # repère : u le long de l'escalier, z vertical, épaisseur = largeur
     ang = {('x', 1): 0, ('x', -1): 180, ('y', 1): 90, ('y', -1): -90}[(axis, sign)]
     M = chain(T(x, y, z0), Rz(ang))
@@ -488,6 +486,11 @@ def stairs(m, x, y, z0, z1, width, run, axis='x', sign=1, mat=WOOD, stringer=Tru
         hw = width / 2 + 0.06
         pts = [(0, -hw, 0), (0, hw, 0), (run, -hw, 0), (run, hw, 0), (run, -hw, H), (run, hw, H),
                (-0.05, -hw, 0.0), (-0.05, hw, 0.0)]
+        if not solid:
+            # rampe inclinée seule : laisse libre l'échappée de la volée du dessous
+            d = 0.35
+            pts = [(-0.05, -hw, 0.0), (-0.05, hw, 0.0), (run, -hw, H), (run, hw, H),
+                   (run, -hw, H - d), (run, hw, H - d), (d * run / H, -hw, 0.0), (d * run / H, hw, 0.0)]
         m.collision_hull(pts, M=M)
     return M
 

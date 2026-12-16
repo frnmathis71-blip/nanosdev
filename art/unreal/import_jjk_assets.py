@@ -53,16 +53,27 @@ def import_textures():
 def master_material():
     path = ROOT + '/Materials/M_JJK_Master'
     if eal.does_asset_exist(path):
-        return eal.load_asset(path)
-    mat = at.create_asset('M_JJK_Master', ROOT + '/Materials', unreal.Material, unreal.MaterialFactoryNew())
+        # reconstruit le graphe (les versions précédentes n'avaient pas de textures par défaut)
+        mat = eal.load_asset(path)
+        mel.delete_all_material_expressions(mat)
+    else:
+        mat = at.create_asset('M_JJK_Master', ROOT + '/Materials', unreal.Material, unreal.MaterialFactoryNew())
+    # chaque paramètre de texture DOIT avoir une texture par défaut, sinon le matériau ne compile pas et
+    # Unreal affiche le damier par défaut sur tous les modèles
+    d_bc = eal.load_asset(f'{ROOT}/Textures/T_Stone_BC')
+    d_n = eal.load_asset(f'{ROOT}/Textures/T_Stone_N')
+    d_r = eal.load_asset(f'{ROOT}/Textures/T_Stone_R')
     bc = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -600, -200)
     bc.set_editor_property('parameter_name', 'BaseColor')
+    bc.set_editor_property('texture', d_bc)
     nm = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -600, 100)
     nm.set_editor_property('parameter_name', 'Normal')
     nm.set_editor_property('sampler_type', unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+    nm.set_editor_property('texture', d_n)
     rg = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -600, 400)
     rg.set_editor_property('parameter_name', 'Roughness')
     rg.set_editor_property('sampler_type', unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE)
+    rg.set_editor_property('texture', d_r)
     tint = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -600, -450)
     tint.set_editor_property('parameter_name', 'Tint')
     tint.set_editor_property('default_value', unreal.LinearColor(1, 1, 1, 1))
@@ -112,6 +123,11 @@ def material_instances(master):
 
 def import_meshes(mis):
     files = sorted(glob.glob(os.path.join(ART, 'fbx', '**', '*.fbx'), recursive=True))
+    # Unreal 5.5+ importe les FBX avec Interchange, qui ignore FbxImportUI et perd les collisions UCX_ :
+    # on force l'importeur FBX classique le temps de l'import.
+    for cv in ('Interchange.FeatureFlags.Import.FBX 0', 'Interchange.FeatureFlags.Import.FBX.ToLevel 0'):
+        unreal.SystemLibrary.execute_console_command(None, cv)
+    sml = unreal.EditorStaticMeshLibrary
     for f in files:
         group = os.path.basename(os.path.dirname(f))
         name = os.path.splitext(os.path.basename(f))[0]
@@ -145,11 +161,40 @@ def import_meshes(mis):
             continue
         # matériaux par nom d'emplacement (M_Wood_Dark -> MI_Wood_Dark)
         mats = mesh.get_editor_property('static_materials')
+        keys = sorted(mis, key=len, reverse=True)       # M_Stone_Clean avant M_Stone
         for i, sm_ in enumerate(mats):
-            slot = str(sm_.get_editor_property('material_slot_name'))
-            key = slot if slot in mis else 'M_' + slot.split('M_')[-1]
-            if key in mis:
+            names = [str(sm_.get_editor_property('material_slot_name')), str(sm_.get_editor_property('imported_material_slot_name'))]
+            mi_ = sm_.get_editor_property('material_interface')
+            if mi_:
+                names.append(mi_.get_name())
+            key = None
+            for nm_ in names:
+                core = nm_.split('.')[0]
+                for k in keys:
+                    if core == k or core.startswith(k + '_') or core == 'MI_' + k[2:] or core == k[2:]:
+                        key = k
+                        break
+                if key:
+                    break
+            if key:
                 mesh.set_material(i, mis[key])
+            else:
+                unreal.log_warning(f'[JJK] {name} : emplacement de matériau non relié {names}')
+        # contrôle des collisions UCX ; à défaut, collision complexe (maillage de rendu) utilisée comme simple
+        try:
+            n_cvx = sml.get_convex_collision_count(mesh)
+            n_simple = sml.get_simple_collision_count(mesh)
+        except Exception:
+            n_cvx = n_simple = -1
+        if n_cvx == 0 and n_simple == 0:
+            unreal.log_warning(f'[JJK] {name} : aucune collision UCX importée, bascule en collision complexe')
+            try:
+                bs = mesh.get_editor_property('body_setup')
+                bs.set_editor_property('collision_trace_flag', unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+            except Exception as e:
+                unreal.log_warning(f'[JJK] {name} : {e}')
+        else:
+            unreal.log(f'[JJK] {name} : {n_cvx} enveloppes convexes, {n_simple} formes simples')
         # Nanite sur les gros modèles
         try:
             tris = mesh.get_num_triangles(0)

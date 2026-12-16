@@ -126,7 +126,7 @@ def ucx_objects(mesh):
         loose = [v for v in bm.verts if not v.link_faces]
         if loose:
             bmesh.ops.delete(bm, geom=loose, context='VERTS')
-        me = bpy.data.meshes.new(f'UCX_{mesh.name}_{k:03d}')
+        me = bpy.data.meshes.new(f'UCX_{mesh.name}_{k:02d}')
         bm.to_mesh(me)
         bm.free()
         ob = bpy.data.objects.new(me.name, me)

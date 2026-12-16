@@ -23,7 +23,7 @@ Le catalogue complet, avec dimensions, nombre de triangles, résultat des contr�
 1. Récupérer le dossier `art/` du dépôt (branche de ce travail).
 2. Dans l'éditeur : **Tools > Execute Python Script…** et choisir `art/unreal/import_jjk_assets.py`
    (le plugin *Python Editor Script Plugin* doit être activé).
-3. Le script importe les textures dans `/Game/JJK/Textures`, crée le matériau maître `M_JJK_Master` et une instance `MI_<Nom>` par matériau, importe tous les FBX dans `/Game/JJK/Meshes/<village|path|school|kit|props>` avec leurs collisions, active Nanite sur les gros modèles et branche les bons matériaux.
+3. Le script force l'importeur FBX classique (Interchange, actif par défaut depuis UE 5.5, ignore les collisions `UCX_`), puis importe les textures dans `/Game/JJK/Textures`, crée le matériau maître `M_JJK_Master` et une instance `MI_<Nom>` par matériau, importe tous les FBX dans `/Game/JJK/Meshes/<village|path|school|kit|props>` avec leurs collisions, active Nanite sur les gros modèles et branche les bons matériaux.
 4. Glisser les modèles dans la map. Relancer le script après une régénération met tout à jour.
 
 Réglages utiles : instance `MI_Paper`, paramètre `EmissiveStrength` (0,15 par défaut) à monter la nuit pour faire luire lanternes et shoji ; paramètre `Tint` pour varier les teintes d'une maison à l'autre.
@@ -31,8 +31,7 @@ Réglages utiles : instance `MI_Paper`, paramètre `EmissiveStrength` (0,15 par 
 ## Notes de placement
 
 - **Village** (coordonnées `MAP_SPEC.md`, en cm) : auberge `(-300, 2400)`, stand de ramen `(900, 2100)`, étals `(1400, 1500)` et `(900, 900)`, Pont Rouge `(0, 0)`, passerelles `X ≈ -1500 / 300 / 2100` sur le canal, torii `(2600, 1450)`, sanctuaire `(4500, 2200, 700)`, annexe `(4600, 1100, 680)`, portique sud `(-2800, -700)`, maisons A/B/C à `(-900, -2700)`, `(800, -2700)`, `(2600, -2400)` (tourner de 90° pour qu'elles fassent face au canal), maisons en retrait : réutiliser A et B tournées.
-- **Grand Hall** : emprise totale 63 × 78 m (socle) + escalier monumental de 28 m vers le sud ; plancher du niveau 1 à **13,2 m**, niveaux 2 et 3 à 18,7 et 24,2 m, faîtage ≈ 42 m. Le prévoir sur une terrasse plane d'au moins 100 × 90 m.
-- **Sous-sols** (`SM_School_Underground`) : pivot au centre du pavillon d'accès, au sol. Le réseau est enterré (sol à −6 m, couverture à −2,4 m) et s'étend sur ~50 m vers +X : creuser un trou dans le Landscape au droit du pavillon (*Landscape Hole* / visibilité) et garder le terrain au-dessus du reste.
+- **École** : positions, pivots et dimensions de chaque bâtiment dans [`DIMENSIONS_ECOLE.md`](DIMENSIONS_ECOLE.md) (référence pour le blockout). Le bâtiment principal `SM_School_Main` est un temple sur pilotis de 54 × 78 m (6 niveaux de 4,2 m, 2 sous-sols) ; son mobilier est dans `SM_School_Main_Furniture` (même pivot).
 - **Bassin** : poser l'eau (Water Body Custom ou plan d'eau) à Z = −0,3 m par rapport au pivot.
 - **Arène** : `SM_School_ArenaMarkings` est un marquage à la chaux de 1 cm d'épaisseur à poser sur le sol du terrain d'entraînement.
 
@@ -49,4 +48,4 @@ python3 make_catalogue.py               # met à jour CATALOGUE.md
 - `kit/textures.py` : textures procédurales ; `kit/core.py` : solides fermés, UV, contrôle « fermé / posé » ;
   `kit/archi.py` : murs à colombages, fenêtres, toits tuilés (croupe, irimoya, pignon), escaliers, garde-corps, murs de pierre ;
   `kit/bio.py` : création Blender, collisions UCX, export FBX, rendus.
-- `assets/village.py`, `assets/path.py`, `assets/school_main.py` (Grand Hall), `assets/school_misc.py`, `assets/school_under.py`, `assets/furniture.py`, `assets/props.py` : un modèle = une fonction, les dimensions sont des constantes en tête de fonction.
+- `assets/village.py`, `assets/path.py`, `assets/school_main.py` (bâtiment principal), `assets/school_misc.py` (autres bâtiments), `assets/school_rooms.py` (aménagement des pièces), `assets/furniture.py`, `assets/props.py` : un modèle = une fonction, les dimensions sont des constantes en tête de fonction.

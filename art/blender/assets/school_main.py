@@ -1,446 +1,392 @@
-"""École d'exorcisme : Grand Hall (bâtiment principal démesuré).
+"""École d'exorcisme : bâtiment principal SM_School_Main, grand temple massif sur pilotis
+(demande de Mathis : « grand temple japonais sur pilotis, réellement géant »).
 
-Silhouette : socle de pierre (ishigaki) 4 m -> forêt de piliers en bois 9 m -> corps du bâtiment
-sur 3 grands niveaux de 5,5 m -> grand toit irimoya (faîtage ≈ 42 m). Terrasse (butai) en façade
-sud sur pilotis, escalier monumental en pierre depuis le parvis.
+Silhouette : soubassement en pierre (rez-de-chaussée, 54 × 78 m) -> 4 niveaux en retrait (48 × 72 m)
+entourés de galeries ouvertes derrière une forêt de piliers -> niveau de couronnement à l'aplomb des
+piliers avec balcon périphérique (butai) -> immense toit irimoya à deux pignons avant (chidori-hafu).
 
-Programme (voulu par Mathis : peu de pièces mais immenses) :
-  Niveau 1 (z 13,2) : grand hall + escalier, salle des professeurs (SO), infirmerie (NO), grande salle de réunion (E)
-  Niveau 2 (z 18,7) : salles de cours 1 (SO), 2 (NO), 3 (SE), laboratoire (NE)
-  Niveau 3 (z 24,2) : archives / bibliothèque (O), bureau du directeur (SE, tatamis), salle des poupées (NE)
+Pivot : centre de l'emprise, Z = 0 au sol du rez-de-chaussée (monde 22000, 23000, 6950 ;
+la terrasse est à −0,50 m local). Façade d'entrée vers −X (sud).
+  rez-de-chaussée          X ±27, Y ±39, murs de pierre, sol 0
+  niveaux 1 à 4            planchers 4,2 / 8,4 / 12,6 / 16,8 ; murs en X ±24, Y ±36 ; galeries jusqu'aux piliers (±27 / ±39)
+  niveau 5 (couronnement)  plancher 21,0, murs en X ±27, Y ±39, balcon jusqu'à X ±29,5, Y ±41,5
+  sous-sols                −1 (sol −4,2) et −2 (sol −8,4) sous X ±24, Y ±36
+Hall central (Y −6..6) sur toute la profondeur à chaque niveau ; deux volées droites superposées
+de 6,72 m (X −3,36..3,36) : couloir Y −5,6..−2,1 (monte vers +X) et couloir Y 2,1..5,6 (monte vers −X),
+du −2 au niveau 5.
 """
 import math
 import numpy as np
-from kit.core import Mesh, T, Rz, chain
+from kit.core import Mesh, Rz
 from kit import archi as A
-from kit.archi import win
 from kit.registry import asset
-from . import furniture as F
-from . import props as P
+from . import school_rooms as R
 
 W = 'Wood_Dark'
-BX0, BX1, BY0, BY1 = -20.0, 20.0, -32.0, 32.0      # corps du bâtiment
-VER = 3.0                                          # véranda périphérique (niveau 1)
-BUTAI_X0 = -32.0                                   # avant de la terrasse sud
-BUTAI_Y = 20.0                                     # demi-largeur de la terrasse
-Z_BASE = 4.0                                       # dessus du socle de pierre
-Z1 = 13.2                                          # plancher du niveau 1
-FH = 5.5                                           # hauteur d'étage
-Z2, Z3 = Z1 + FH, Z1 + 2 * FH
-ZTOP = Z1 + 3 * FH                                 # haut des murs
-SLAB = 0.45
-HALL_Y = 10.0                                      # demi-largeur du hall central
-WALL_T = 0.32
-SOCLE = (-36.0, 27.0, -39.0, 39.0)
-# escalier monumental
-ST_W = 10.0
-ST_FLIGHT = 7.2
-ST_LAND = 3.0
-ST_X0 = BUTAI_X0 - 3 * ST_FLIGHT - 2 * ST_LAND     # pied de l'escalier (≈ -59,6)
-
-ROOMS = {
-    1: [('Salle des professeurs', (BX0, 0, BY0, -HALL_Y)), ('Infirmerie', (0, BX1, BY0, -HALL_Y)),
-        ('Grande salle de réunion', (BX0, BX1, HALL_Y, BY1))],
-    2: [('Salle de cours 1', (BX0, 0, BY0, -HALL_Y)), ('Salle de cours 2', (0, BX1, BY0, -HALL_Y)),
-        ('Salle de cours 3', (BX0, 0, HALL_Y, BY1)), ('Laboratoire', (0, BX1, HALL_Y, BY1))],
-    3: [('Archives et bibliothèque', (BX0, BX1, BY0, -HALL_Y)), ('Bureau du directeur', (BX0, 0, HALL_Y, BY1)),
-        ('Salle des poupées', (0, BX1, HALL_Y, BY1))],
-}
-STAIR1 = (-4.0, 7.0, -8.0, -3.0)   # niveau 1 -> 2 (monte vers +X)
-STAIR2 = (-4.0, 7.0, 3.0, 8.0)     # niveau 2 -> 3 (monte vers -X)
+SC = 'Stone_Clean'
+FH = 4.2
+NL = 6                                   # niveaux hors sol (0..5)
+LV = [k * FH for k in range(NL)]
+ZTOP = NL * FH                           # 25,2 : haut des murs du couronnement
+SLAB = 0.4
+GX, GY = 27.0, 39.0                      # ligne des piliers / murs du RDC et du couronnement
+BXh, BYh = 24.0, 36.0                    # corps en retrait (niveaux 1 à 4)
+BAL = 2.5                                # balcon du couronnement
+SX = 3.36                                # demi-longueur des volées
+LANES = [(-5.6, -2.1, 1), (2.1, 5.6, -1)]  # (y0, y1, sens de montée en X)
+HALL = 6.0
+BL = ((-8.4, -4.65), (-4.2, -1.2))       # (sol, sous-face du plafond) des sous-sols −2 et −1
+B_ROOF = (-1.2, -0.6)
 
 
-def _socle(m):
-    x0, x1, y0, y1 = SOCLE
-    # âme pleine + parements en blocs (talus léger)
-    m.box((x0 + 0.4, y0 + 0.4, 0), (x1 - 0.4, y1 - 0.4, Z_BASE), 'Stone')
-    m.collision_box(((x0 + x1) / 2, (y0 + y1) / 2, Z_BASE / 2), (x1 - x0, y1 - y0, Z_BASE))
-    for a, b in (((x0, y0), (x0, y1)), ((x0, y1), (x1, y1)), ((x1, y1), (x1, y0)), ((x1, y0), (x0, y0))):
-        A.stone_wall(m, a, b, 0, Z_BASE, t=0.8, block=(1.1, 0.55), faces=(1,), batter=0.25, col=False, seed=11)
-    # dallage du dessus
-    m.box((x0 + 0.05, y0 + 0.05, Z_BASE), (x1 - 0.05, y1 - 0.05, Z_BASE + 0.12), 'Stone_Clean', bevel=0.03)
+def holes():
+    return [(-SX, SX, y0, y1) for (y0, y1, _) in LANES]
 
 
-def _stilts(m):
-    """Forêt de piliers sous le plancher du niveau 1 (corps + véranda + butai)."""
-    zb = Z_BASE + 0.12
-    xs = np.arange(BUTAI_X0, BX1 + VER + 0.01, 4.0)
-    ys = np.linspace(BY0 - VER, BY1 + VER, 17)
-
-    def under(x, y):
-        in_body = (BX0 - VER - 0.1 <= x <= BX1 + VER + 0.1) and (BY0 - VER - 0.1 <= y <= BY1 + VER + 0.1)
-        in_butai = (BUTAI_X0 - 0.1 <= x <= BX0) and abs(y) <= BUTAI_Y + 0.1
-        return in_body or in_butai
-    pts = [(x, y) for x in xs for y in ys if under(x, y)]
-    zt = Z1 - 1.05
-    for x, y in pts:
-        m.box((x - 0.75, y - 0.75, zb), (x + 0.75, y + 0.75, zb + 0.45), 'Stone', bevel=0.06)
-        m.cyl((x, y, zb + 0.45), (x, y, zt), 0.42, W, seg=16)
-    m.collision_hull  # (les piliers ont une collision auto côté Unreal si besoin)
-    for (x, y) in pts:
-        m.collision_box((x, y, (zb + zt) / 2), (0.84, 0.84, zt - zb))
-    # nuki : traverses horizontales dans les deux directions (2 niveaux)
-    S = set(pts)
-    for zz in (Z_BASE + 3.2, Z_BASE + 6.0):
-        for x in xs:
-            col = sorted(y for (xx, y) in pts if abs(xx - x) < 1e-6)
-            for a, b in zip(col, col[1:]):
-                if b - a < 5.0:
-                    m.box((x - 0.14, a, zz), (x + 0.14, b, zz + 0.42), W, bevel=0.02)
-        for y in ys:
-            row = sorted(x for (x, yy) in pts if abs(yy - y) < 1e-6)
-            for a, b in zip(row, row[1:]):
-                if b - a < 4.5:
-                    m.box((a, y - 0.13, zz + 0.45), (b, y + 0.13, zz + 0.85), W, bevel=0.02)
-    # poutres maîtresses (selon X) + solives (selon Y) + plancher
-    for y in ys:
-        row = sorted(x for (x, yy) in pts if abs(yy - y) < 1e-6)
-        if row:
-            m.box((row[0] - 0.6, y - 0.3, zt), (row[-1] + 0.6, y + 0.3, zt + 0.7), W, bevel=0.03)
-    x0, x1 = BUTAI_X0 - 0.6, BX1 + VER + 0.6
-    for x in np.arange(x0 + 0.5, x1, 1.2):
-        if x < BX0 - VER:
-            y0, y1 = -BUTAI_Y - 0.6, BUTAI_Y + 0.6
-        else:
-            y0, y1 = BY0 - VER - 0.6, BY1 + VER + 0.6
-        m.box((x - 0.12, y0, zt + 0.7), (x + 0.12, y1, zt + 0.92), W)
-    # platelage du niveau 1 (véranda + butai) ; le corps a son propre plancher
-    zf0 = zt + 0.92
-    m.box((BX0 - VER - 0.6, BY0 - VER - 0.6, zf0), (BX1 + VER + 0.6, BY1 + VER + 0.6, Z1), 'Wood_Floor', col=True)
-    m.box((BUTAI_X0 - 0.6, -BUTAI_Y - 0.6, zf0), (BX0 - VER - 0.6, BUTAI_Y + 0.6, Z1), 'Wood_Floor', col=True)
-    # garde-corps du butai et de la véranda (ouvert en haut de l'escalier)
-    e = 0.45
-    xa = BUTAI_X0 - 0.6 + e
-    yb = BUTAI_Y + 0.6 - e
-    xv = BX0 - VER - 0.6 + e
-    yv = BY1 + VER + 0.6 - e
-    xn = BX1 + VER + 0.6 - e
-    A.railing(m, [(xa, -ST_W / 2 - 0.3), (xa, -yb), (xv, -yb), (xv, -yv), (xn, -yv), (xn, yv), (xv, yv), (xv, yb),
-                  (xa, yb), (xa, ST_W / 2 + 0.3)], Z1, h=1.15, post=0.16, step=2.2, rails=3)
-    for y in (-yv, yv):
-        m.collision_box(((xv + xn) / 2, y, Z1 + 0.6), (xn - xv, 0.2, 1.2))
-    for x in (xn,):
-        m.collision_box((x, 0, Z1 + 0.6), (0.2, 2 * yv, 1.2))
-
-
-def _grand_stairs(m):
-    """Escalier monumental en pierre : 3 volées + 2 paliers, massif jusqu'au sol, joues et tōrō."""
-    H = Z1
-    n_f = 3
-    rise = H / n_f
-    nst = round(rise / 0.18)
-    rh = rise / nst
-    tr = ST_FLIGHT / nst
-    poly = [(0.0, 0.0)]
-    x = 0.0
-    z = 0.0
-    for f in range(n_f):
-        for i in range(nst):
-            z += rh
-            poly.append((x, z))
-            x += tr
-            poly.append((x, z))
-        if f < n_f - 1:
-            x += ST_LAND
-            poly.append((x, z))
-    poly.append((x + 0.6, z))
-    poly.append((x + 0.6, 0.0))
-    M = T(ST_X0, 0, 0)
-    m.prism(poly, -ST_W / 2, ST_W / 2, 'Stone', M=chain(M, A._UZ), grain=0)
-    # joues latérales (dessus en pente + paliers)
-    for s in (-1, 1):
-        cheek = [(-0.4, 0.0), (-0.4, 0.9)]
-        xx = 0.0
-        zz = 0.0
-        for f in range(n_f):
-            cheek.append((xx + ST_FLIGHT, zz + rise + 0.9))
-            xx += ST_FLIGHT
-            zz += rise
-            if f < n_f - 1:
-                cheek.append((xx + ST_LAND, zz + 0.9))
-                xx += ST_LAND
-        cheek += [(xx + 0.6, zz + 0.9), (xx + 0.6, 0.0)]
-        y0 = s * ST_W / 2
-        y1 = s * (ST_W / 2 + 0.9)
-        m.prism(cheek, min(y0, y1), max(y0, y1), 'Stone_Clean', M=chain(M, A._UZ))
-    # tōrō au pied et sur les paliers
-    for s in (-1, 1):
-        A.toro(m, ST_X0 - 1.5, s * (ST_W / 2 + 1.5), 0.0, s=1.3)
-    # collision : rampes lisses par volée + paliers
-    xx, zz = 0.0, 0.0
-    for f in range(n_f):
-        pts = []
-        for (px, pz) in ((xx, zz), (xx + ST_FLIGHT, zz + rise)):
-            for py in (-ST_W / 2 - 0.9, ST_W / 2 + 0.9):
-                pts += [(ST_X0 + px, py, pz), (ST_X0 + px, py, 0.0)]
-        m.collision_hull(pts)
-        xx += ST_FLIGHT
-        zz += rise
-        if f < n_f - 1:
-            m.collision_box((ST_X0 + xx + ST_LAND / 2, 0, zz / 2), (ST_LAND, ST_W + 1.8, zz))
-            xx += ST_LAND
-
-
-def _openings_ext(L, z0, kind_main='shoji', doors=(), step=6.0, w=4.0, sill=1.0, h=3.2):
+def _openings(L, z0, doors, sill=0.9, h=2.3, w=2.8, step=4.6, kind='shoji'):
     ops = []
-    u = 2.5
-    while u + w < L - 2.0:
-        if not any(d['u0'] - 0.6 < u + w and u < d['u1'] + 0.6 for d in doors):
-            ops.append(dict(u0=u, u1=u + w, z0=z0 + sill, z1=z0 + sill + h, kind=kind_main))
+    u = 2.2
+    while u + w < L - 1.8:
+        if not any(d['u0'] - 0.8 < u + w and u < d['u1'] + 0.8 for d in doors):
+            ops.append(dict(u0=u, u1=u + w, z0=z0 + sill, z1=z0 + sill + h, kind=kind))
         u += step
-    return sorted(ops + list(doors), key=lambda o: o['u0'])
+    return sorted(ops + doors, key=lambda o: o['u0'])
 
 
-def _body(m):
-    walls = A.footprint_walls(BX1 - BX0, BY1 - BY0)
-    for lvl, z0 in ((1, Z1), (2, Z2), (3, Z3)):
-        z1 = (z0 + FH - SLAB) if lvl < 3 else ZTOP
-        for sd in A.SIDES:
-            a, b = walls[sd]
-            L = float(np.hypot(b[0] - a[0], b[1] - a[1]))
-            doors = []
-            if sd == 'S' and lvl == 1:
-                # 3 grandes portes du hall (sur le butai)
-                for c in (-6.0, 0.0, 6.0):
-                    u = (c - BY0) - 1.8
-                    doors.append(dict(u0=u, u1=u + 3.6, z0=z0, z1=z0 + 3.8, kind='door', leaf_side=1))
-            if sd in ('E', 'W') and lvl == 1:
-                u = L / 2 - 1.6
-                doors.append(dict(u0=u, u1=u + 3.2, z0=z0, z1=z0 + 3.4, kind='door', leaf_side=1))
-            if sd == 'N' and lvl == 1:
-                for c in (-HALL_Y + 3.0, HALL_Y - 3.0):
-                    u = (BY1 - c) - 1.6
-                    doors.append(dict(u0=u, u1=u + 3.2, z0=z0, z1=z0 + 3.4, kind='door', leaf_side=1))
-            ops = _openings_ext(L, z0, doors=doors, h=min(3.2, z1 - z0 - 1.4))
-            A.wall(m, a, b, z0, z1, t=WALL_T, openings=ops, post=0.34, step=3.0, wainscot=1.0)
-        # planchers (niveaux 2 et 3) entre les murs, avec trémies d'escalier
-        if lvl == 1:
-            A.slab(m, BX0 + WALL_T / 2, BX1 - WALL_T / 2, BY0 + WALL_T / 2, BY1 - WALL_T / 2, Z1 - 0.06, Z1 + 0.02, 'Wood_Floor')
+def _rect_walls(m, hx, hy, z0, z1, t, doors, wkind='shoji', sill=0.9, wh=2.3, **kw):
+    """Murs extérieurs d'un rectangle ; doors : {côté: [(centre le long du mur, en coordonnée monde, largeur, kind, h)]}."""
+    for sd, (a, b) in A.footprint_walls(2 * hx, 2 * hy).items():
+        L = float(np.hypot(b[0] - a[0], b[1] - a[1]))
+        ds = []
+        for (c, w, kind, h) in doors.get(sd, []):
+            u = {'S': c + hy, 'E': c + hx, 'N': hy - c, 'W': hx - c}[sd]
+            ds.append(dict(u0=u - w / 2, u1=u + w / 2, z0=z0, z1=z0 + h, kind=kind, leaf_side=1))
+        ops = _openings(L, z0, ds, kind=wkind, sill=sill, h=wh)
+        A.wall(m, a, b, z0, z1, t=t, openings=ops, **kw)
+
+
+# ---------------------------------------------------------------- sous-sols
+def _basement(m):
+    A.slab(m, -BXh - 0.6, BXh + 0.6, -BYh - 0.6, BYh + 0.6, -8.8, -8.4, 'Paving')
+    A.slab(m, -BXh, BXh, -BYh, BYh, -4.65, -4.2, 'Paving', holes=holes(), under='Stone')
+    A.slab(m, -BXh - 0.6, BXh + 0.6, -BYh - 0.6, BYh + 0.6, B_ROOF[0], B_ROOF[1], 'Stone', holes=holes())
+    for sd, (a, b) in A.footprint_walls(2 * BXh + 0.6, 2 * BYh + 0.6).items():
+        A.wall(m, a, b, -8.4, B_ROOF[0], t=0.6, frame=False, mat=SC)
+    for lvl, (zf, zc) in zip((-2, -1), BL):
+        def door(u, w=2.4):
+            return dict(u0=u - w / 2, u1=u + w / 2, z0=zf, z1=zf + 2.5, kind='open')
+
+        def sw(a, b, ops=()):
+            A.wall(m, a, b, zf, zc, t=0.4, openings=sorted(ops, key=lambda o: o['u0']), frame=False, mat=SC)
+        # murs du couloir central (y = ±6), portes vers les pièces
+        if lvl == -1:
+            dw = [door(c + BXh) for c in (-18.0, -6.0, 6.0, 18.0)]
+            de = [door(c + BXh) for c in (-16.0, 0.0, 16.0)]
         else:
-            hole = STAIR1 if lvl == 2 else STAIR2
-            hx0, hx1, hy0, hy1 = hole
-            A.slab(m, BX0 + WALL_T / 2, BX1 - WALL_T / 2, BY0 + WALL_T / 2, BY1 - WALL_T / 2, z0 - SLAB, z0,
-                   'Wood_Floor', holes=[(hx0 - 0.3, hx1 + 0.3, hy0, hy1)], under='Wood_Raw')
-            # garde-corps autour de la trémie
-            if lvl == 2:
-                A.railing(m, [(hx0 - 0.25, hy0 + 0.05), (hx0 - 0.25, hy1 - 0.05), (hx1 + 0.25, hy1 - 0.05)], z0, h=1.05)
-                A.railing(m, [(hx0 - 0.25, hy0 + 0.05), (hx1 - 2.0, hy0 + 0.05)], z0, h=1.05)
-            else:
-                A.railing(m, [(hx1 + 0.25, hy1 - 0.05), (hx1 + 0.25, hy0 + 0.05), (hx0 - 0.25, hy0 + 0.05)], z0, h=1.05)
-                A.railing(m, [(hx1 + 0.25, hy1 - 0.05), (hx0 + 2.0, hy1 - 0.05)], z0, h=1.05)
-            # poutres de rive sous le plancher (visibles depuis l'étage du dessous)
-            for y in np.arange(BY0 + 4, BY1 - 1, 4.0):
-                if not (hy0 - 0.5 < y < hy1 + 0.5):
-                    m.box((BX0 + WALL_T / 2, y - 0.2, z0 - SLAB - 0.5), (BX1 - WALL_T / 2, y + 0.2, z0 - SLAB), W, bevel=0.02)
-        # cloisons intérieures
-        zc0 = z0 + (0.02 if lvl == 1 else 0.0)
-        zc1 = z1
-        _partitions(m, lvl, zc0, zc1)
-        # piliers intérieurs dans les grandes salles
-        for (name, (x0, x1, y0, y1)) in ROOMS[lvl]:
-            for px in np.arange(x0 + 7.0, x1 - 3.0, 7.0):
-                for py in np.arange(y0 + 7.0, y1 - 3.0, 7.5):
-                    m.cyl((px, py, zc0), (px, py, zc1), 0.32, W, seg=16)
-                    m.collision_box((px, py, (zc0 + zc1) / 2), (0.64, 0.64, zc1 - zc0))
-    # plafond fermé sous le toit
-    A.ceiling(m, BX0 + WALL_T / 2, BX1 - WALL_T / 2, BY0 + WALL_T / 2, BY1 - WALL_T / 2, ZTOP - 0.3, beams=3.0)
-    # escaliers intérieurs monumentaux du hall
-    hx0, hx1, hy0, hy1 = STAIR1
-    A.stairs(m, hx0, (hy0 + hy1) / 2, Z1 + 0.02, Z2, hy1 - hy0 - 0.12, hx1 - hx0, axis='x', sign=1, mat=W)
-    hx0, hx1, hy0, hy1 = STAIR2
-    A.stairs(m, hx1, (hy0 + hy1) / 2, Z2, Z3, hy1 - hy0 - 0.12, hx1 - hx0, axis='x', sign=-1, mat=W)
-    # rampes des escaliers
-    for (hx0, hx1, hy0, hy1), zlo, s in ((STAIR1, Z1, 1), (STAIR2, Z2, -1)):
-        for y in (hy0 - 0.02, hy1 + 0.02):
-            xa, xb = (hx0, hx1) if s > 0 else (hx1, hx0)
-            m.beam((xa, y, zlo + 1.0), (xb, y, zlo + FH + 1.0), 0.08, 0.1, W)
-            for k in range(1, 6):
-                t = k / 6
-                xx = xa + (xb - xa) * t
-                zz = zlo + FH * t
-                m.box((xx - 0.04, y - 0.04, zz - 0.3), (xx + 0.04, y + 0.04, zz + 1.0), W)
+            dw = [door(c + BXh) for c in (-18.0, -6.0)] + [door(13.0 + BXh, 1.8)]
+            de = [door(c + BXh) for c in (-18.0, -6.0, 6.0, 18.0)]
+        sw((-BXh, -HALL), (BXh, -HALL), dw)
+        sw((-BXh, HALL), (BXh, HALL), de)
+        # cloisons
+        sw((0.0, -BYh), (0.0, -HALL - 0.2))
+        if lvl == -2:
+            sw((0.0, HALL + 0.2), (0.0, BYh))
+            # salle de confinement (x 6..20, y −22..−6), porte lourde sur le couloir central
+            sw((6.0, -22.0), (6.0, -HALL - 0.2))
+            sw((20.0, -22.0), (20.0, -HALL - 0.2))
+            sw((5.8, -22.0), (20.2, -22.0))
+        # poutres de plafond et poteaux
+        for x in np.arange(-22.5, 23.0, 3.5):
+            m.box((x - 0.14, -BYh, zc - 0.28), (x + 0.14, BYh, zc), W, bevel=0.02)
+        for x in (-16.0, -8.0, 8.0, 16.0):
+            for y in (-21.0, 21.0):
+                if lvl == -2 and 5.5 < x < 20.5 and y < 0:
+                    continue
+                m.box((x - 0.25, y - 0.25, zf), (x + 0.25, y + 0.25, zc - 0.28), W, bevel=0.03, col=True)
 
 
-def _partitions(m, lvl, z0, z1):
-    D = dict(z0=z0, z1=z0 + 3.4, kind='door', leaf_side=1)
+# ---------------------------------------------------------------- escaliers du hall central
+def _stairs(m):
+    levels = [-8.4, -4.2] + LV
+    for (y0, y1, sgn) in LANES:
+        yc = (y0 + y1) / 2
+        x0 = -SX if sgn > 0 else SX
+        for z0, z1 in zip(levels, levels[1:]):
+            A.stairs(m, x0, yc, z0, z1, 3.4, 2 * SX, axis='x', sign=sgn, mat=W, solid=False, stringer=False)
+            for yr in (y0 + 0.05, y1 - 0.05):
+                m.beam((x0, yr, z0 + 1.0), (-x0, yr, z1 + 1.0), 0.07, 0.09, W)
+        # garde-corps le long des trémies, à chaque niveau desservi par en dessous
+        for z in [-4.2] + LV:
+            for yr in (y0 - 0.06, y1 + 0.06):
+                A.railing(m, [(-SX, yr), (SX, yr)], z, h=1.05)
+                m.collision_box((0, yr, z + 0.55), (2 * SX, 0.12, 1.1))
+        # dernier niveau : fermeture du départ (plus de volée au-dessus)
+        xe = -SX - 0.06 if sgn > 0 else SX + 0.06
+        A.railing(m, [(xe, y0), (xe, y1)], LV[-1], h=1.05)
+        m.collision_box((xe, yc, LV[-1] + 0.55), (0.12, y1 - y0, 1.1))
 
-    def dd(u):
-        o = dict(D)
-        o['u0'] = u
-        o['u1'] = u + 3.0
-        return o
-    # cloisons hall / ailes (y = ±HALL_Y), de BX0 à BX1 ; portes vers chaque salle
+
+# ---------------------------------------------------------------- soubassement et RDC
+GF_DOORS = {'S': [(0.0, 6.0, 'open', 3.6), (-20.0, 3.0, 'door', 3.0), (20.0, 3.0, 'door', 3.0)],
+            'N': [(0.0, 3.0, 'door', 3.0)], 'E': [(-13.0, 3.0, 'door', 3.0)], 'W': [(-13.0, 3.0, 'door', 3.0)]}
+
+
+def _base(m):
+    E = 1.2
+    A.slab(m, -GX - E, GX + E, -GY - E, GY + E, -0.6, -0.04, 'Stone', holes=holes())
+    A.slab(m, -GX + 0.4, GX - 0.4, -GY + 0.4, GY - 0.4, -0.04, 0.0, 'Wood_Floor', holes=holes(), col=False)
+    _rect_walls(m, GX, GY, -0.04, FH - SLAB, 0.8, GF_DOORS, wkind='bars', sill=1.2, wh=1.6, frame=False, mat='Stone')
+    # encadrement monumental de l'entrée principale
     for s in (-1, 1):
-        y = s * HALL_Y
-        rooms = [r for r in ROOMS[lvl] if (r[1][2] < 0) == (s < 0)]
-        doors = []
-        for (name, (x0, x1, y0, y1)) in rooms:
-            if x1 - x0 > 30:
-                doors += [dd(4.0), dd(BX1 - BX0 - 7.0)]
+        m.box((-GX - 0.75, s * 3.45 - 0.45, -0.04), (-GX + 0.45, s * 3.45 + 0.45, FH - SLAB), W, bevel=0.03)
+    m.box((-GX - 0.8, -3.9, 3.56), (-GX + 0.45, 3.9, FH - SLAB), W, bevel=0.03)
+    # marches devant les portes (terrasse à −0,5)
+    d0 = E + 0.05
+    for sd, lst in GF_DOORS.items():
+        for (c, w, _k, _h) in lst:
+            hw = w / 2 + 0.8
+            if sd == 'S':
+                box = ((-GX - d0 - 0.8, c - hw), (-GX - d0, c + hw))
+            elif sd == 'N':
+                box = ((GX + d0, c - hw), (GX + d0 + 0.8, c + hw))
+            elif sd == 'E':
+                box = ((c - hw, GY + d0), (c + hw, GY + d0 + 0.8))
             else:
-                doors.append(dd((x0 + x1) / 2 - BX0 - 1.5))
-        a, b = ((BX0 + WALL_T / 2, y), (BX1 - WALL_T / 2, y))
-        A.wall(m, a, b, z0, z1, t=0.22, openings=doors, post=0.26, step=3.0, wainscot=1.0)
-    # cloisons entre salles d'une même aile (x = 0)
-    for s in (-1, 1):
-        rooms = [r for r in ROOMS[lvl] if (r[1][2] < 0) == (s < 0)]
-        if len(rooms) == 2:
-            ya, yb = (BY0 + WALL_T / 2, -HALL_Y - 0.11) if s < 0 else (HALL_Y + 0.11, BY1 - WALL_T / 2)
-            A.wall(m, (0.0, ya), (0.0, yb), z0, z1, t=0.22, openings=[dd(abs(yb - ya) - 6.0)], post=0.26, step=3.0, wainscot=1.0)
+                box = ((c - hw, -GY - d0 - 0.8), (c + hw, -GY - d0))
+            m.box((box[0][0], box[0][1], -0.6), (box[1][0], box[1][1], -0.28), SC, bevel=0.03, col=True)
+    # corniche de pierre taillée en tête du soubassement
+    for sd, (a, b) in A.footprint_walls(2 * GX, 2 * GY).items():
+        M, L = A._frame(a, b)
+        m.box((-0.6, 0.4, FH - SLAB - 0.45), (L + 0.6, 0.65, FH - SLAB), SC, M=M)
+
+
+# ---------------------------------------------------------------- niveaux 1 à 5
+def _ring():
+    xs = np.linspace(-GX, GX, 13)
+    ys = np.linspace(-GY, GY, 19)
+    return [(x, -GY) for x in xs] + [(x, GY) for x in xs] + [(-GX, y) for y in ys[1:-1]] + [(GX, y) for y in ys[1:-1]]
+
+
+def _levels(m):
+    for k in range(1, NL):
+        z0 = LV[k]
+        top = k == NL - 1
+        ext = BAL if top else 0.3
+        A.slab(m, -GX - ext, GX + ext, -GY - ext, GY + ext, z0 - SLAB, z0, 'Wood_Floor', holes=holes(), under='Wood_Raw')
+        if top:
+            doors = {sd: [(c, 3.0, 'door', 3.0) for c in cs] for sd, cs in
+                     (('S', (-24.0, 0.0, 24.0)), ('N', (-24.0, 0.0, 24.0)), ('E', (-15.0, 15.0)), ('W', (-15.0, 15.0)))}
+            _rect_walls(m, GX, GY, z0, ZTOP, 0.32, doors, post=0.34, step=2.3, wainscot=1.0)
+        else:
+            doors = {sd: [(c, 2.6, 'door', 2.8) for c in cs] for sd, cs in
+                     (('S', (-18.0, 0.0, 18.0)), ('N', (-18.0, 0.0, 18.0)), ('E', (-12.0, 12.0)), ('W', (-12.0, 12.0)))}
+            _rect_walls(m, BXh, BYh, z0, z0 + FH - SLAB, 0.28, doors, post=0.32, step=2.3, wainscot=0.9)
+        # solives apparentes sous le plancher
+        for x in np.arange(-24.0, 24.5, 4.0):
+            if abs(x) < SX + 0.5:
+                continue
+            m.box((x - 0.15, -GY + 0.2, z0 - SLAB - 0.35), (x + 0.15, GY - 0.2, z0 - SLAB), W, bevel=0.02)
+    ring = _ring()
+    # piliers, poutres de rive, nuki et garde-corps des galeries (niveaux 1 à 4)
+    for k in range(1, NL - 1):
+        z0, z1 = LV[k], LV[k + 1] - SLAB
+        for (x, y) in ring:
+            m.cyl((x, y, z0), (x, y, z1), 0.42, W, seg=16)
+            m.collision_box((x, y, (z0 + z1) / 2), (0.84, 0.84, z1 - z0))
+        for zz, h in ((z1 - 0.55, 0.55), (z0 + 2.4, 0.3)):
+            m.box((-GX - 0.2, -GY - 0.2, zz), (GX + 0.2, -GY + 0.2, zz + h), W, bevel=0.02)
+            m.box((-GX - 0.2, GY - 0.2, zz), (GX + 0.2, GY + 0.2, zz + h), W, bevel=0.02)
+            m.box((-GX - 0.2, -GY + 0.2, zz), (-GX + 0.2, GY - 0.2, zz + h), W, bevel=0.02)
+            m.box((GX - 0.2, -GY + 0.2, zz), (GX + 0.2, GY - 0.2, zz + h), W, bevel=0.02)
+        e, f = GX - 0.7, GY - 0.7
+        A.railing(m, [(-e, -f), (-e, f), (e, f), (e, -f), (-e, -f)], z0, h=1.1, post=0.12, step=2.2, rails=3)
+        for (cx, cy, sx, sy) in ((-e, 0, 0.15, 2 * f), (e, 0, 0.15, 2 * f), (0, -f, 2 * e, 0.15), (0, f, 2 * e, 0.15)):
+            m.collision_box((cx, cy, z0 + 0.55), (sx, sy, 1.1))
+    # consoles du balcon de couronnement
+    zb = LV[-1] - SLAB
+    for (x, y) in ring:
+        dx = float(np.sign(x)) if abs(abs(x) - GX) < 0.01 else 0.0
+        dy = float(np.sign(y)) if abs(abs(y) - GY) < 0.01 else 0.0
+        if dx and dy:
+            continue
+        m.beam((x, y, zb - 1.6), (x + dx * (BAL - 0.3), y + dy * (BAL - 0.3), zb - 0.12), 0.24, 0.3, W)
+    e, f = GX + BAL - 0.25, GY + BAL - 0.25
+    A.railing(m, [(-e, -f), (-e, f), (e, f), (e, -f), (-e, -f)], LV[-1], h=1.1, post=0.16, step=2.0, rails=3)
+    for (cx, cy, sx, sy) in ((-e, 0, 0.18, 2 * f), (e, 0, 0.18, 2 * f), (0, -f, 2 * e, 0.18), (0, f, 2 * e, 0.18)):
+        m.collision_box((cx, cy, LV[-1] + 0.55), (sx, sy, 1.1))
+    A.ceiling(m, -GX + 0.16, GX - 0.16, -GY + 0.16, GY - 0.16, ZTOP - 0.3, beams=3.0)
+
+
+SPLIT = {0: True, 1: True, 2: True, 3: False}
+
+
+def _inner(k):
+    if k in (0, NL - 1):
+        return GX - 0.4, GY - 0.4
+    return BXh - 0.14, BYh - 0.14
+
+
+def _partitions(m):
+    """Cloisons : hall central (y = ±6) et séparation des salles (x = 0) selon le niveau."""
+    for k in range(0, 4):
+        z0 = LV[k]
+        z1 = z0 + FH - SLAB
+        hx, hy = _inner(k)
+        D = dict(z0=z0, z1=z0 + 3.0, kind='door', leaf_side=1)
+        cs = (-hx + 5.0, -5.0, 5.0, hx - 5.0) if SPLIT[k] else (-hx + 5.0, -8.0, 8.0, hx - 5.0)
+        for y in (-HALL, HALL):
+            ops = [dict(D, u0=c + hx - 1.3, u1=c + hx + 1.3) for c in cs]
+            A.wall(m, (-hx, y), (hx, y), z0, z1, t=0.22, openings=ops, post=0.24, step=2.4, wainscot=1.0)
+        if SPLIT[k]:
+            for s in (-1, 1):
+                ya, yb = sorted((s * (HALL + 0.11), s * hy))
+                L = yb - ya
+                A.wall(m, (0.0, ya), (0.0, yb), z0, z1, t=0.22, openings=[dict(D, u0=L / 2 - 1.3, u1=L / 2 + 1.3)],
+                       post=0.24, step=2.4, wainscot=1.0)
+    # poteaux intérieurs des grands volumes (niveaux 4 et 5)
+    for k in (4, 5):
+        z0 = LV[k]
+        z1 = (z0 + FH - SLAB) if k < NL - 1 else ZTOP - 0.3
+        hx = BXh if k < NL - 1 else GX
+        for x in np.arange(-hx + 6.0, hx - 3.0, 6.0):
+            for y in (-21.0, -12.0, 12.0, 21.0):
+                m.cyl((x, y, z0), (x, y, z1), 0.32, W, seg=16)
+                m.collision_box((x, y, (z0 + z1) / 2), (0.64, 0.64, z1 - z0))
+
+
+# ---------------------------------------------------------------- toitures
+PITCH, OVER = 28, 3.6
 
 
 def _roofs(m):
-    # grand toit irimoya (tuiles plates + couvre-joints en relief)
+    m.box((-GX - 0.3, -GY - 0.3, ZTOP - 0.05), (GX + 0.3, GY + 0.3, ZTOP + 0.12), W)
     sub = Mesh('r')
-    A.hip_roof(sub, 0, 0, ZTOP, BY1 - BY0, BX1 - BX0, pitch_deg=31, over=4.2, mat='Roof_Slate', irimoya=0.55,
-               upturn=0.9, tiles='ribs', rafters=0.6)
+    A.hip_roof(sub, 0.0, 0.0, ZTOP, 2 * GY, 2 * GX, pitch_deg=PITCH, over=OVER, mat='Roof_Slate', irimoya=0.5,
+               upturn=1.1, tiles='ribs', rafters=0.6)
     m.merge(sub, M=Rz(90))
-    # sablière périphérique sur le haut des murs
-    m.box((BX0 - 0.3, BY0 - 0.3, ZTOP - 0.05), (BX1 + 0.3, BY1 + 0.3, ZTOP + 0.12), W)
-    # auvents intermédiaires (mokoshi) au droit des planchers 2 et 3, et auvent de véranda au niveau 1
-    tan = math.tan(math.radians(24))
-    for zl, D in ((Z2 - 0.6, 2.6), (Z3 - 0.6, 2.2)):
-        _skirt(m, zl, D, tan)
-    _skirt(m, Z1 + 4.6, VER + 0.6, tan)
+    # deux pignons avant (chidori-hafu) posés sur le pan sud
+    tan = math.tan(math.radians(PITCH))
+    for yc in (-20.0, 20.0):
+        xf = -GX + 0.5
+        zb = ZTOP + 0.12 + (xf + GX) * tan + 0.3
+        A.gable_roof(m, xf + 7.0, yc, zb, 14.0, 15.0, pitch_deg=38, over=0.9, over_end=1.0, mat='Roof_Slate',
+                     axis='x', gable_mat='Wood_Raw', upturn=0.3, tiles='ribs')
 
 
-def _skirt(m, z_attach, D, tan):
-    """Appentis tuilé tout autour du corps, accroché au mur à z_attach (arêtiers à 45°)."""
-    hx = (BX1 - BX0) / 2
-    hy = (BY1 - BY0) / 2
-    zo = z_attach - D * tan
-    for oy, sdir, ax in ((-hy - D, (0, 1), (1, 0)), (hy + D, (0, -1), (1, 0))):
-        A.roof_plane(m, (0, oy, zo), ax, sdir, D, D * tan, lambda v, D=D: -hx - D + v * D, lambda v, D=D: hx + D - v * D,
-                     mat='Roof_Slate', tiles='ribs', rafters=0.6, wall_d=D)
-    for ox, sdir, ax in ((-hx - D, (1, 0), (0, 1)), (hx + D, (-1, 0), (0, 1))):
-        A.roof_plane(m, (ox, 0, zo), ax, sdir, D, D * tan, lambda v, D=D: -hy - D + v * D, lambda v, D=D: hy + D - v * D,
-                     mat='Roof_Slate', tiles='ribs', rafters=0.6, wall_d=D)
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            m.cyl((sx * (hx + D), sy * (hy + D), zo + 0.15), (sx * hx, sy * hy, z_attach + 0.12), 0.09, 'Roof_Slate', seg=8)
-    # consoles (bras) sous l'appentis, ancrées dans le mur
-    for x in np.arange(-hx + 1.5, hx, 3.0):
-        for s in (-1, 1):
-            m.beam((x, s * hy, z_attach - 0.55), (x, s * (hy + D - 0.3), zo + 0.25 - 0.55 * 0 - 0.12), 0.16, 0.22, W)
-    for y in np.arange(-hy + 1.5, hy, 3.0):
-        for s in (-1, 1):
-            m.beam((s * hx, y, z_attach - 0.55), (s * (hx + D - 0.3), y, zo + 0.13), 0.16, 0.22, W)
+def _skirt(m, poly, H, za, D, tan):
+    """Appentis tuilé autour d'un contour rectangulaire (sens horaire, extérieur à gauche), arêtiers aux angles."""
+    n = len(poly)
+    P = [np.array(p, float) for p in poly]
+    zo = za - D * tan
+    for i in range(n):
+        a, b = P[i], P[(i + 1) % n]
+        d = b - a
+        L = float(np.hypot(*d))
+        ux = d / L
+        nout = np.array([-ux[1], ux[0]])
+        mid = (a + b) / 2 + nout * (H + D)
+        Le = L / 2 + H
+        A.roof_plane(m, (mid[0], mid[1], zo), tuple(ux), tuple(-nout), D, D * tan,
+                     lambda v, Le=Le: -Le - D + v * D, lambda v, Le=Le: Le + D - v * D, mat='Roof_Slate',
+                     tiles='ribs', rafters=0.6, wall_d=D)
+        for u in np.arange(2.0, L - 1.0, 4.5):
+            p = a + ux * u
+            q = p + nout * (H + D - 0.35)
+            p2 = p + nout * H
+            m.beam((p2[0], p2[1], za - 0.6), (q[0], q[1], zo + 0.35 * tan - 0.16), 0.16, 0.2, W)
+    for i in range(n):
+        prev = P[i] - P[i - 1]
+        nxt = P[(i + 1) % n] - P[i]
+        n1 = np.array([-prev[1], prev[0]]) / np.hypot(*prev)
+        n2 = np.array([-nxt[1], nxt[0]]) / np.hypot(*nxt)
+        c0 = P[i] + (n1 + n2) * H
+        c1 = P[i] + (n1 + n2) * (H + D)
+        m.cyl((c1[0], c1[1], zo + 0.15), (c0[0], c0[1], za + 0.12), 0.09, 'Roof_Slate', seg=8)
 
 
-@asset('SM_School_GrandHall', 'school', 'Grand Hall : socle de pierre, forêt de piliers, 3 niveaux de 5,5 m, butai, escalier monumental, toit irimoya (~42 m)')
-def grand_hall():
-    m = Mesh('SM_School_GrandHall')
-    _socle(m)
-    _stilts(m)
-    _grand_stairs(m)
-    _body(m)
+@asset('SM_School_Main', 'school', 'Bâtiment principal : grand temple sur pilotis 54 × 78 m, 6 niveaux de 4,2 m, '
+       'galeries derrière une forêt de piliers, balcon de couronnement, toit irimoya, 2 sous-sols')
+def school_main():
+    m = Mesh('SM_School_Main')
+    _basement(m)
+    _base(m)
+    _stairs(m)
+    _levels(m)
+    _partitions(m)
     _roofs(m)
     return m
 
 
-@asset('SM_School_GrandHall_Furniture', 'school', 'Mobilier du Grand Hall (même pivot que SM_School_GrandHall)')
-def grand_hall_furniture():
-    m = Mesh('SM_School_GrandHall_Furniture')
-    for lvl, z in ((1, Z1 + 0.02), (2, Z2), (3, Z3)):
-        for (name, (x0, x1, y0, y1)) in ROOMS[lvl]:
-            x0i, x1i = x0 + 0.4, x1 - 0.4
-            y0i, y1i = y0 + 0.4, y1 - 0.4
-            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-            if name.startswith('Salle de cours'):
-                # tableau sur le mur nord ou sud selon l'aile ; élèves face au tableau
-                bx = x1i if x1 > 1 else x0i
-                rot = 180 if x1 > 1 else 0
-                F.blackboard(m, bx, cy, z, rot=rot, w=8.0, h=2.0)
-                m.box((bx - (3.0 if rot == 180 else 0.0), cy - 6, z), (bx + (0.0 if rot == 180 else 3.0), cy + 6, z + 0.25), W)
-                F.desk(m, bx + (-1.8 if rot == 180 else 1.8), cy, z + 0.25, rot=rot, w=1.8, d=0.8)
-                F.chair(m, bx + (-1.0 if rot == 180 else 1.0), cy, z + 0.25, rot=rot)
-                d = -1 if rot == 180 else 1
-                for i in range(4):
-                    for j in range(4):
-                        xx = bx + d * (6.0 + i * 2.6)
-                        yy = cy - 6.0 + j * 4.0
-                        F.desk(m, xx, yy, z, rot=rot, book=(i + j) % 3 == 0)
-                        F.chair(m, xx + d * 0.6, yy, z, rot=rot)
-                F.shelf(m, cx, y0i + 0.25 if y0 > 0 else y1i - 0.25, z, rot=90, w=6.0)
-            elif name == 'Salle des professeurs':
-                for gx in (cx - 4.5, cx + 4.5):
-                    for i in range(3):
-                        for s in (-1, 1):
-                            F.desk(m, gx + s * 0.45, cy - 3 + i * 3, z, rot=90 if s > 0 else -90, w=1.4, d=0.9)
-                            F.chair(m, gx + s * 1.2, cy - 3 + i * 3, z, rot=180 if s > 0 else 0)
-                for k in range(5):
-                    F.shelf(m, x0i + 0.25, y0i + 3 + k * 2.2, z, rot=0, w=2.0, kind='books' if k % 2 else 'scrolls')
-                F.low_table(m, x1i - 3, y0i + 4, z)
-            elif name == 'Infirmerie':
-                for i in range(4):
-                    for s in (-1, 1):
-                        F.bed(m, cx + (-6 + i * 4), cy + s * 6.5, z, rot=90 if s < 0 else -90)
-                        F.screen(m, cx + (-6 + i * 4) + 1.6, cy + s * 6.0, z, rot=0)
-                F.desk(m, x1i - 2, cy, z, w=1.6, d=0.8)
-                F.chair(m, x1i - 1.3, cy, z, rot=180)
-                for k in range(3):
-                    F.shelf(m, x1i - 0.25, y1i - 2 - k * 2.2, z, rot=180, kind='jars')
-            elif name == 'Grande salle de réunion':
-                F.long_table(m, cx, cy, z, L=24.0, wd=2.0, rot=0)
-                F.shelf(m, x1i - 0.25, cy - 4, z, rot=180, kind='scrolls')
-                F.shelf(m, x1i - 0.25, cy + 4, z, rot=180, kind='scrolls')
-                for x in np.linspace(x0i + 2, x1i - 2, 5):
-                    F.andon(m, x, y1i - 0.4, z)
-            elif name == 'Laboratoire':
-                for i in range(2):
-                    for j in range(3):
-                        F.lab_table(m, cx - 4 + i * 8, cy - 6 + j * 6, z, rot=0, seed=i * 3 + j)
-                for k in range(7):
-                    F.shelf(m, x1i - 0.25, y0i + 2 + k * 2.4, z, rot=180, kind='jars', seed=k)
-            elif name == 'Archives et bibliothèque':
-                for i in range(6):
-                    for j in range(5):
-                        F.shelf(m, x0i + 4 + i * 5.4, y0i + 3 + j * 3.4, z, rot=90, w=4.0, h=3.2, d=0.5,
-                                kind='books' if (i + j) % 3 else 'scrolls', seed=i * 7 + j)
-                F.long_table(m, cx, y1i - 2.5, z, L=10.0, wd=1.4, rot=90)
-            elif name == 'Bureau du directeur':
-                F.tatami_floor(m, x0i, x1i, y0i, y1i, z)
-                zt = z + 0.05
-                # jōdan (estrade basse) au fond (côté ouest de la salle : x min)
-                m.box((x0i, y0i, zt), (x0i + 5.0, y1i, zt + 0.18), 'Wood_Floor')
-                zj = zt + 0.18
-                F.desk(m, x0i + 2.6, cy, zj, rot=0, w=3.0, d=1.2, h=0.8)
-                m.box((x0i + 1.2, cy - 0.45, zj), (x0i + 1.9, cy + 0.45, zj + 0.5), 'Cloth_Indigo', bevel=0.05)
-                m.box((x0i + 1.2, cy - 0.45, zj + 0.5), (x0i + 1.35, cy + 0.45, zj + 1.5), 'Cloth_Indigo', bevel=0.04)
-                # tokonoma : alcôve avec rouleau et bonsaï
-                m.box((x0i + 0.02, cy + 3.0, zj), (x0i + 0.9, cy + 5.4, zj + 0.18), W)
-                m.box((x0i + 0.02, cy + 3.8, zj + 1.0), (x0i + 0.05, cy + 4.6, zj + 2.6), 'Paper')
-                m.lathe([(0.15, 0), (0.22, 0.25), (0.12, 0.3)], (x0i + 0.5, cy + 3.5, zj + 0.18), 'Ceramic', seg=12)
-                m.sphere((x0i + 0.5, cy + 3.5, zj + 0.75), 0.3, 'Bark', sz=0.6)
-                m.cyl((x0i + 0.5, cy + 3.5, zj + 0.45), (x0i + 0.5, cy + 3.5, zj + 0.6), 0.05, 'Bark')
-                for k in range(3):
-                    F.shelf(m, x0i + 6 + k * 2.2, y1i - 0.25, zt, rot=-90, kind='books' if k != 1 else 'scrolls')
-                F.low_table(m, x1i - 4, cy - 4, zt)
-                for (ax, ay) in ((x1i - 0.6, y0i + 0.6), (x1i - 0.6, y1i - 0.6), (x0i + 5.6, y0i + 0.6)):
-                    F.andon(m, ax, ay, zt)
-                F.screen(m, x0i + 5.8, cy - 3.5, zt, rot=90)
-            elif name == 'Salle des poupées':
-                for k in range(8):
-                    F.shelf(m, x1i - 0.25, y0i + 1.5 + k * 2.4, z, rot=180, kind='dolls', seed=k)
-                for k in range(4):
-                    F.shelf(m, x0i + 4 + k * 3.6, y1i - 0.25, z, rot=-90, kind='dolls', seed=20 + k)
-                F.long_table(m, cx, cy, z, L=8.0, wd=1.6, rot=90, chairs=False)
-                for i in range(6):
-                    F.chair(m, cx - 1.2, cy - 3 + i * 1.2, z, rot=0)
-        # lanternes suspendues au plafond de chaque salle et du hall
-        zc = (z - 0.02 + FH - SLAB) if lvl < 3 else ZTOP - 0.3 - 0.22
-        if lvl == 1:
-            zc = Z2 - SLAB
-        for (name, (x0, x1, y0, y1)) in ROOMS[lvl] + [('hall', (BX0, BX1, -HALL_Y, HALL_Y))]:
-            for px in np.arange(x0 + 3.5, x1 - 2.0, 7.0):
-                for py in np.arange(y0 + 3.75, y1 - 2.0, 7.5):
-                    if name == 'hall' and STAIR1[0] - 1 < px < STAIR1[1] + 1:
-                        continue
-                    A.hanging_lantern_box(m, px, py, zc - (0.5 if lvl < 3 else 0.0), s=0.4, h=0.6)
-    # lanternes de sol au pied des escaliers du hall
-    for y in (-9.0, -2.0):
-        F.andon(m, STAIR1[0] - 1.0, y, Z1 + 0.02)
-    for t in m.tags:
-        pass
-    m.tags = ['free'] * len(m.V)   # le mobilier repose sur les planchers du bâtiment (fichier séparé)
+# ---------------------------------------------------------------- mobilier
+ROOMS = {
+    0: [('Salle de cours 1', 'W', 0), ('Salle de cours 2', 'W', 1), ('Salle de cours 3', 'E', 0), ('Laboratoire', 'E', 1)],
+    1: [('Salle des professeurs', 'W', 0), ('Bureau du directeur', 'W', 1), ('Infirmerie', 'E', 0), ('Salle de réunion', 'E', 1)],
+    2: [('Archives', 'W', 0), ('Salle des poupées', 'W', 1), ('Bibliothèque des techniques', 'E', 0), ('Salle de méditation', 'E', 1)],
+    3: [('Dojo intérieur', 'W', None), ("Salle d'entraînement", 'E', None)],
+    4: [('Grande salle (libre)', 'A', None)],
+    5: [('Salle de cérémonie', 'A', None)],
+}
+
+
+def room_rect(k, side, half):
+    hx, hy = _inner(k)
+    if side == 'A':
+        return (-hx, hx, -hy, hy)
+    y0, y1 = (-hy, -HALL - 0.11) if side == 'W' else (HALL + 0.11, hy)
+    if half is None:
+        return (-hx, hx, y0, y1)
+    return (-hx, -0.11, y0, y1) if half == 0 else (0.11, hx, y0, y1)
+
+
+@asset('SM_School_Main_Furniture', 'school', 'Mobilier et éclairage du bâtiment principal (même pivot que SM_School_Main)')
+def school_main_furniture():
+    m = Mesh('SM_School_Main_Furniture')
+    fn = {'Laboratoire': R.laboratory, 'Salle des professeurs': R.staff_room, 'Bureau du directeur': R.principal_office,
+          'Infirmerie': R.infirmary, 'Salle des poupées': R.dolls_room, 'Salle de réunion': R.meeting_hall,
+          'Salle de méditation': R.meditation}
+    for k, rooms in ROOMS.items():
+        z = LV[k]
+        zc = (z + FH - SLAB - 0.35) if k < NL - 1 else ZTOP - 0.52
+        for nm, side, half in rooms:
+            x0, x1, y0, y1 = room_rect(k, side, half)
+            i0, i1, j0, j1 = x0 + 0.3, x1 - 0.3, y0 + 0.3, y1 - 0.3
+            if nm.startswith('Salle de cours'):
+                R.classroom(m, i0, i1, j0, j1, z)
+            elif nm in ('Archives', 'Bibliothèque des techniques'):
+                R.archives(m, i0, i1, j0, j1, z, kind_mod=3 if nm == 'Archives' else 2)
+            elif nm == 'Dojo intérieur':
+                R.dojo(m, i0, i1, j0 + 2.0, j1 - 2.0, z)
+            elif nm == "Salle d'entraînement":
+                R.training_under(m, i0, i1, j0, j1, z)
+            elif nm == 'Salle de cérémonie':
+                m.box((x1 - 6.0, -10.0, z), (x1 - 0.3, 10.0, z + 0.45), W, bevel=0.03)
+                m.box((x1 - 0.35, -3.0, z + 1.6), (x1 - 0.3, 3.0, z + 3.8), 'Paper')
+                for x in np.arange(x0 + 6.0, x1 - 9.0, 3.0):
+                    for y in np.arange(-20.0, 20.5, 2.5):
+                        if abs(y) < 7.0 or any(abs(y - c) < 0.8 for c in (-21.0, -12.0, 12.0, 21.0)):
+                            continue
+                        m.box((x - 0.35, y - 0.35, z), (x + 0.35, y + 0.35, z + 0.12), 'Cloth_Indigo', bevel=0.04)
+            elif nm in fn:
+                fn[nm](m, i0, i1, j0, j1, z)
+            R.lanterns(m, x0, x1, y0, y1, zc, step=7.0)
+        if k < NL - 1:
+            hx, _ = _inner(k)
+            for x in np.arange(-hx + 4.0, hx - 2.0, 7.0):
+                if abs(x) < SX + 1.0:
+                    continue
+                A.hanging_lantern_box(m, x, 0.0, zc, s=0.4, h=0.6)
+    # sous-sols
+    for lvl, (zf, zc) in zip((-2, -1), BL):
+        zl = zc - 0.28
+        if lvl == -1:
+            R.caves(m, -BXh + 0.3, -0.5, -BYh + 0.5, -HALL - 0.5, zf)
+            R.sealed_chamber(m, 0.5, BXh - 0.3, -BYh + 0.5, -HALL - 0.5, zf, zl)
+            R.training_under(m, -BXh + 0.5, BXh - 0.5, HALL + 0.5, BYh - 0.5, zf)
+        else:
+            R.morgue(m, -BXh + 0.3, -0.5, -BYh + 0.5, -HALL - 0.5, zf, zl)
+            R.confinement(m, 6.2, 19.8, -21.8, -HALL - 0.2, zf, zl, 13.0, 0.4, door_side='y1')
+            R.cells(m, -BXh, -0.5, HALL + 0.4, BYh, zf, zl)
+            R.ritual(m, 6.0, 18.0, 15.0, 27.0, zf)
+        R.lanterns(m, -BXh, BXh, -BYh, BYh, zl, step=8.0, s=0.3, h=0.42)
+    m.tags = ['free'] * len(m.V)
     return m

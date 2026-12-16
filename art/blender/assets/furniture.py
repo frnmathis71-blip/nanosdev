@@ -40,7 +40,7 @@ def shelf(m, x, y, z, rot=0.0, w=1.8, d=0.4, h=2.2, fill=True, seed=0, kind='boo
     m.box((-d / 2, w / 2 - 0.04, 0), (d / 2, w / 2, h), W, M=M, grain=2)
     m.box((d / 2 - 0.02, -w / 2 + 0.04, 0), (d / 2, w / 2 - 0.04, h), W, M=M)
     n = 5
-    rng = np.random.default_rng(seed + int(abs(x) * 10 + abs(y)))
+    rng = np.random.default_rng(abs(int(seed)) + int(abs(x) * 10 + abs(y)))
     for i in range(n + 1):
         zz = 0.08 + (h - 0.12) * i / n
         m.box((-d / 2, -w / 2 + 0.04, zz - 0.03), (d / 2 - 0.02, w / 2 - 0.04, zz), W, M=M)
@@ -57,7 +57,7 @@ def shelf(m, x, y, z, rot=0.0, w=1.8, d=0.4, h=2.2, fill=True, seed=0, kind='boo
                     m.box((-d / 2 + 0.05, u, zz), (d / 2 - 0.06, u + bw - 0.004, zz + bh), mat, M=M)
                     u += bw
                 elif kind == 'scrolls':
-                    m.cyl((-d / 2 + 0.03, u + 0.04, zz + 0.045), (d / 2 - 0.05, u + 0.04, zz + 0.045), 0.04, 'Paper', seg=8)
+                    m.cyl(apply_pt(M, (-d / 2 + 0.03, u + 0.04, zz + 0.045)), apply_pt(M, (d / 2 - 0.05, u + 0.04, zz + 0.045)), 0.04, 'Paper', seg=8)
                     u += 0.1
                 elif kind == 'jars':
                     hh = 0.12 + rng.random() * 0.14
