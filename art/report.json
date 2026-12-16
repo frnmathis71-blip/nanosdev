@@ -2343,5 +2343,820 @@
   "fbx": "fbx/school/SM_School_BarrierShrine.fbx",
   "fbx_bytes": 9108204,
   "preview": "previews/SM_School_BarrierShrine_3q.jpg"
+ },
+ "SM_Prop_Cart": {
+  "group": "props",
+  "desc": "Charrette à bras (2 roues) chargée de sacs de riz",
+  "tris": 2800,
+  "shells": 65,
+  "ucx": 1,
+  "materials": [
+   "Canvas",
+   "Metal_Dark",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   3.32,
+   1.56,
+   1.17
+  ],
+  "min_m": [
+   -0.9,
+   -0.78,
+   -0.04
+  ],
+  "max_m": [
+   2.42,
+   0.78,
+   1.14
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_Cart.fbx",
+  "fbx_bytes": 129452,
+  "preview": "previews/SM_Prop_Cart_3q.jpg"
+ },
+ "SM_Prop_Laundry_4m": {
+  "group": "props",
+  "desc": "Étendoir à linge 4 m : perches, draps et kimonos",
+  "tris": 328,
+  "shells": 17,
+  "ucx": 2,
+  "materials": [
+   "Cloth_Indigo",
+   "Cloth_White",
+   "Noren",
+   "Stone",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.5,
+   4.5,
+   2.1
+  ],
+  "min_m": [
+   -0.25,
+   -2.25,
+   0.0
+  ],
+  "max_m": [
+   0.25,
+   2.25,
+   2.1
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_Laundry_4m.fbx",
+  "fbx_bytes": 45964,
+  "preview": "previews/SM_Prop_Laundry_4m_3q.jpg"
+ },
+ "SM_Prop_SignStand": {
+  "group": "props",
+  "desc": "Enseigne posée en A (kanban) devant une boutique",
+  "tris": 48,
+  "shells": 4,
+  "ucx": 1,
+  "materials": [
+   "Signboard",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.5,
+   0.66,
+   1.13
+  ],
+  "min_m": [
+   -0.25,
+   -0.33,
+   0.0
+  ],
+  "max_m": [
+   0.25,
+   0.33,
+   1.13
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_SignStand.fbx",
+  "fbx_bytes": 25916,
+  "preview": "previews/SM_Prop_SignStand_3q.jpg"
+ },
+ "SM_Prop_SignPost": {
+  "group": "props",
+  "desc": "Enseigne verticale sur poteau (3 m)",
+  "tris": 104,
+  "shells": 6,
+  "ucx": 1,
+  "materials": [
+   "Signboard",
+   "Stone",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.6,
+   1.0,
+   3.0
+  ],
+  "min_m": [
+   -0.3,
+   -0.5,
+   0.0
+  ],
+  "max_m": [
+   0.3,
+   0.5,
+   3.0
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_SignPost.fbx",
+  "fbx_bytes": 29964,
+  "preview": "previews/SM_Prop_SignPost_3q.jpg"
+ },
+ "SM_Prop_Noren": {
+  "group": "props",
+  "desc": "Rideau d'entrée (noren) 1,8 m, 3 pans ; pivot = tringle (à poser sous un linteau)",
+  "tris": 68,
+  "shells": 4,
+  "ucx": 0,
+  "materials": [
+   "Noren",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.04,
+   1.96,
+   0.92
+  ],
+  "min_m": [
+   -0.02,
+   -0.98,
+   -0.9
+  ],
+  "max_m": [
+   0.02,
+   0.98,
+   0.02
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_Noren.fbx",
+  "fbx_bytes": 24412,
+  "preview": "previews/SM_Prop_Noren_3q.jpg"
+ },
+ "SM_Prop_PlantPine": {
+  "group": "props",
+  "desc": "Pin taillé en pot",
+  "tris": 648,
+  "shells": 9,
+  "ucx": 1,
+  "materials": [
+   "Bark",
+   "Ceramic",
+   "Earth",
+   "Leaves"
+  ],
+  "size_m": [
+   0.98,
+   0.77,
+   1.78
+  ],
+  "min_m": [
+   -0.3,
+   -0.47,
+   0.0
+  ],
+  "max_m": [
+   0.67,
+   0.3,
+   1.78
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_PlantPine.fbx",
+  "fbx_bytes": 60860,
+  "preview": "previews/SM_Prop_PlantPine_3q.jpg"
+ },
+ "SM_Prop_PlantBall": {
+  "group": "props",
+  "desc": "Buis boule en pot",
+  "tris": 352,
+  "shells": 4,
+  "ucx": 1,
+  "materials": [
+   "Bark",
+   "Ceramic",
+   "Earth",
+   "Leaves"
+  ],
+  "size_m": [
+   0.84,
+   0.84,
+   1.29
+  ],
+  "min_m": [
+   -0.42,
+   -0.42,
+   0.0
+  ],
+  "max_m": [
+   0.42,
+   0.42,
+   1.29
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_PlantBall.fbx",
+  "fbx_bytes": 43660,
+  "preview": "previews/SM_Prop_PlantBall_3q.jpg"
+ },
+ "SM_Prop_PlantBamboo": {
+  "group": "props",
+  "desc": "Bambous en pot (~2 m)",
+  "tris": 1240,
+  "shells": 22,
+  "ucx": 1,
+  "materials": [
+   "Bamboo",
+   "Ceramic",
+   "Earth",
+   "Leaves"
+  ],
+  "size_m": [
+   0.83,
+   0.7,
+   2.27
+  ],
+  "min_m": [
+   -0.39,
+   -0.33,
+   0.0
+  ],
+  "max_m": [
+   0.44,
+   0.36,
+   2.27
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_PlantBamboo.fbx",
+  "fbx_bytes": 84332,
+  "preview": "previews/SM_Prop_PlantBamboo_3q.jpg"
+ },
+ "SM_Fence_Bamboo_4m": {
+  "group": "kit",
+  "desc": "Clôture de bambou (yotsume-gaki), 4 m × 1,6 m",
+  "tris": 740,
+  "shells": 40,
+  "ucx": 1,
+  "materials": [
+   "Bamboo",
+   "Rope"
+  ],
+  "size_m": [
+   0.11,
+   4.09,
+   1.65
+  ],
+  "min_m": [
+   -0.07,
+   -2.04,
+   0.0
+  ],
+  "max_m": [
+   0.04,
+   2.04,
+   1.65
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/kit/SM_Fence_Bamboo_4m.fbx",
+  "fbx_bytes": 39660,
+  "preview": "previews/SM_Fence_Bamboo_4m_3q.jpg"
+ },
+ "SM_Prop_Well": {
+  "group": "props",
+  "desc": "Puits : margelle de pierre, toit, poulie, seaux",
+  "tris": 2152,
+  "shells": 23,
+  "ucx": 3,
+  "materials": [
+   "Earth",
+   "Metal_Dark",
+   "Roof_Slate",
+   "Rope",
+   "Stone",
+   "Stone_Clean",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   2.39,
+   2.76,
+   3.36
+  ],
+  "min_m": [
+   -1.02,
+   -1.38,
+   0.0
+  ],
+  "max_m": [
+   1.37,
+   1.38,
+   3.36
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_Well.fbx",
+  "fbx_bytes": 133724,
+  "preview": "previews/SM_Prop_Well_3q.jpg"
+ },
+ "SM_Prop_LanternString_6m": {
+  "group": "props",
+  "desc": "Guirlande de 6 lanternes rouges entre deux poteaux (6 m, h 3 m)",
+  "tris": 1952,
+  "shells": 36,
+  "ucx": 2,
+  "materials": [
+   "Lacquer_Red",
+   "Metal_Dark",
+   "Rope",
+   "Stone",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.4,
+   6.4,
+   3.15
+  ],
+  "min_m": [
+   -0.2,
+   -3.2,
+   0.0
+  ],
+  "max_m": [
+   0.2,
+   3.2,
+   3.15
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_LanternString_6m.fbx",
+  "fbx_bytes": 101836,
+  "preview": "previews/SM_Prop_LanternString_6m_3q.jpg"
+ },
+ "SM_Prop_LanternPost": {
+  "group": "props",
+  "desc": "Poteau de bois avec lanterne en papier (2,4 m)",
+  "tris": 348,
+  "shells": 7,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Paper",
+   "Stone",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.9,
+   0.4,
+   2.4
+  ],
+  "min_m": [
+   -0.2,
+   -0.2,
+   0.0
+  ],
+  "max_m": [
+   0.7,
+   0.2,
+   2.4
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_LanternPost.fbx",
+  "fbx_bytes": 42844,
+  "preview": "previews/SM_Prop_LanternPost_3q.jpg"
+ },
+ "SM_Prop_Jizo": {
+  "group": "props",
+  "desc": "Statue de Jizō au bavoir rouge",
+  "tris": 496,
+  "shells": 6,
+  "ucx": 1,
+  "materials": [
+   "Ceramic",
+   "Lacquer_Red",
+   "Stone",
+   "Stone_Clean"
+  ],
+  "size_m": [
+   0.75,
+   0.6,
+   1.22
+  ],
+  "min_m": [
+   -0.45,
+   -0.3,
+   0.0
+  ],
+  "max_m": [
+   0.3,
+   0.3,
+   1.22
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_Jizo.fbx",
+  "fbx_bytes": 51932,
+  "preview": "previews/SM_Prop_Jizo_3q.jpg"
+ },
+ "SM_Prop_Guardian": {
+  "group": "props",
+  "desc": "Gardien de pierre (komainu) sur socle, à poser par paire (miroir)",
+  "tris": 816,
+  "shells": 10,
+  "ucx": 1,
+  "materials": [
+   "Stone",
+   "Stone_Clean"
+  ],
+  "size_m": [
+   1.05,
+   0.8,
+   1.79
+  ],
+  "min_m": [
+   -0.5,
+   -0.4,
+   0.0
+  ],
+  "max_m": [
+   0.55,
+   0.4,
+   1.79
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_Guardian.fbx",
+  "fbx_bytes": 62780,
+  "preview": "previews/SM_Prop_Guardian_3q.jpg"
+ },
+ "SM_Prop_OfferingBox": {
+  "group": "props",
+  "desc": "Tronc à offrandes avec grelot et corde de prière",
+  "tris": 444,
+  "shells": 17,
+  "ucx": 1,
+  "materials": [
+   "Metal_Dark",
+   "Rope",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.94,
+   1.54,
+   2.62
+  ],
+  "min_m": [
+   -0.47,
+   -0.77,
+   0.0
+  ],
+  "max_m": [
+   0.47,
+   0.77,
+   2.62
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_OfferingBox.fbx",
+  "fbx_bytes": 46796,
+  "preview": "previews/SM_Prop_OfferingBox_3q.jpg"
+ },
+ "SM_Prop_SakeBarrels": {
+  "group": "props",
+  "desc": "Mur de tonneaux de saké offerts (3 rangs, 4 m)",
+  "tris": 3084,
+  "shells": 49,
+  "ucx": 1,
+  "materials": [
+   "Cloth_White",
+   "Rope",
+   "Signboard",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.8,
+   4.0,
+   2.16
+  ],
+  "min_m": [
+   -0.4,
+   -2.0,
+   0.0
+  ],
+  "max_m": [
+   0.4,
+   2.0,
+   2.16
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_SakeBarrels.fbx",
+  "fbx_bytes": 100156,
+  "preview": "previews/SM_Prop_SakeBarrels_3q.jpg"
+ },
+ "SM_Prop_Basin": {
+  "group": "props",
+  "desc": "Bassin d'ablutions (chōzubachi) avec déversoir de bambou et louches",
+  "tris": 256,
+  "shells": 10,
+  "ucx": 1,
+  "materials": [
+   "Bamboo",
+   "Metal_Dark",
+   "Stone"
+  ],
+  "size_m": [
+   1.12,
+   1.8,
+   1.0
+  ],
+  "min_m": [
+   -0.5,
+   -0.9,
+   0.0
+  ],
+  "max_m": [
+   0.62,
+   0.9,
+   1.0
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_Basin.fbx",
+  "fbx_bytes": 36556,
+  "preview": "previews/SM_Prop_Basin_3q.jpg"
+ },
+ "SM_Prop_EmaRack": {
+  "group": "props",
+  "desc": "Présentoir à plaquettes votives (ema), 2 m",
+  "tris": 1448,
+  "shells": 48,
+  "ucx": 3,
+  "materials": [
+   "Roof_Slate",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.83,
+   2.76,
+   2.58
+  ],
+  "min_m": [
+   -0.42,
+   -1.38,
+   0.0
+  ],
+  "max_m": [
+   0.42,
+   1.38,
+   2.58
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_EmaRack.fbx",
+  "fbx_bytes": 87356,
+  "preview": "previews/SM_Prop_EmaRack_3q.jpg"
+ },
+ "SM_Prop_Woodpile": {
+  "group": "props",
+  "desc": "Tas de bûches (2 m)",
+  "tris": 1228,
+  "shells": 39,
+  "ucx": 1,
+  "materials": [
+   "Bark",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   0.8,
+   2.1,
+   1.01
+  ],
+  "min_m": [
+   -0.4,
+   -1.05,
+   0.0
+  ],
+  "max_m": [
+   0.4,
+   1.05,
+   1.01
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_Woodpile.fbx",
+  "fbx_bytes": 47852,
+  "preview": "previews/SM_Prop_Woodpile_3q.jpg"
+ },
+ "SM_Prop_Wagasa": {
+  "group": "props",
+  "desc": "Ombrelle de papier rouge sur pied (2,5 m)",
+  "tris": 476,
+  "shells": 19,
+  "ucx": 1,
+  "materials": [
+   "Bamboo",
+   "Lacquer_Red",
+   "Stone"
+  ],
+  "size_m": [
+   2.4,
+   2.4,
+   2.5
+  ],
+  "min_m": [
+   -1.2,
+   -1.2,
+   0.0
+  ],
+  "max_m": [
+   1.2,
+   1.2,
+   2.5
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_Wagasa.fbx",
+  "fbx_bytes": 49340,
+  "preview": "previews/SM_Prop_Wagasa_3q.jpg"
+ },
+ "SM_Prop_Signpost": {
+  "group": "props",
+  "desc": "Poteau indicateur à trois flèches",
+  "tris": 48,
+  "shells": 4,
+  "ucx": 1,
+  "materials": [
+   "Signboard",
+   "Wood_Dark"
+  ],
+  "size_m": [
+   1.46,
+   1.4,
+   2.3
+  ],
+  "min_m": [
+   -0.66,
+   -0.84,
+   0.0
+  ],
+  "max_m": [
+   0.8,
+   0.56,
+   2.3
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_Signpost.fbx",
+  "fbx_bytes": 26044,
+  "preview": "previews/SM_Prop_Signpost_3q.jpg"
+ },
+ "SM_Prop_StoneBench": {
+  "group": "props",
+  "desc": "Banc de pierre 1,8 m",
+  "tris": 132,
+  "shells": 3,
+  "ucx": 1,
+  "materials": [
+   "Stone",
+   "Stone_Clean"
+  ],
+  "size_m": [
+   0.5,
+   1.8,
+   0.48
+  ],
+  "min_m": [
+   -0.25,
+   -0.9,
+   0.0
+  ],
+  "max_m": [
+   0.25,
+   0.9,
+   0.48
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_StoneBench.fbx",
+  "fbx_bytes": 28124,
+  "preview": "previews/SM_Prop_StoneBench_3q.jpg"
+ },
+ "SM_Prop_Planter": {
+  "group": "props",
+  "desc": "Jardinière en bois garnie d'arbustes, 1,6 m",
+  "tris": 356,
+  "shells": 5,
+  "ucx": 1,
+  "materials": [
+   "Earth",
+   "Leaves",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.6,
+   1.62,
+   0.82
+  ],
+  "min_m": [
+   -0.3,
+   -0.82,
+   0.0
+  ],
+  "max_m": [
+   0.3,
+   0.8,
+   0.82
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_Planter.fbx",
+  "fbx_bytes": 42428,
+  "preview": "previews/SM_Prop_Planter_3q.jpg"
+ },
+ "SM_Prop_RiceSacks": {
+  "group": "props",
+  "desc": "Sacs de riz en paille et caisses empilés",
+  "tris": 496,
+  "shells": 9,
+  "ucx": 1,
+  "materials": [
+   "Rope",
+   "Wood_Dark",
+   "Wood_Raw"
+  ],
+  "size_m": [
+   0.62,
+   1.88,
+   0.75
+  ],
+  "min_m": [
+   -0.31,
+   -0.63,
+   0.0
+  ],
+  "max_m": [
+   0.31,
+   1.25,
+   0.75
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_RiceSacks.fbx",
+  "fbx_bytes": 46876,
+  "preview": "previews/SM_Prop_RiceSacks_3q.jpg"
+ },
+ "SM_Prop_Hokora": {
+  "group": "props",
+  "desc": "Petit oratoire de bord de chemin avec offrandes",
+  "tris": 1116,
+  "shells": 22,
+  "ucx": 3,
+  "materials": [
+   "Ceramic",
+   "Lacquer_Red",
+   "Metal_Dark",
+   "Stone",
+   "Wood_Dark",
+   "Wood_Raw",
+   "Wood_Shingle"
+  ],
+  "size_m": [
+   1.26,
+   1.26,
+   2.11
+  ],
+  "min_m": [
+   -0.63,
+   -0.63,
+   0.0
+  ],
+  "max_m": [
+   0.63,
+   0.63,
+   2.11
+  ],
+  "open_shells": 0,
+  "floating": 0,
+  "fbx": "fbx/props/SM_Prop_Hokora.fbx",
+  "fbx_bytes": 86172,
+  "preview": "previews/SM_Prop_Hokora_3q.jpg"
  }
 }

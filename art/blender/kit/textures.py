@@ -310,6 +310,164 @@ def bark():
     return col, f, 0.9 + 0 * f
 
 
+# ---------------------------------------------------------------- images peintes (non tuilées, UV 0..1)
+def _h(c):
+    return np.array(hex2(c), float)
+
+
+def _paper_bg(tone='#e8dfc8'):
+    fib = fbm(6, 8, 0.7)
+    return colorize(fib, _h(tone) * 0.94, _h(tone)), fib
+
+
+def _paint(col, mask, color, alpha=1.0):
+    m = np.clip(mask, 0, 1)[..., None] * alpha
+    return col * (1 - m) + (np.asarray(color, float) / 255)[None, None, :] * m
+
+
+def _stroke_mask(rng, n, w0, w1, curv=0.3, box=(0.0, 0.0, 1.0, 1.0)):
+    """Coups de pinceau : polylignes épaisses à bord irrégulier."""
+    from PIL import ImageDraw
+    img = Image.new('L', (S, S), 0)
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = box
+    for _ in range(n):
+        px, py = x0 + rng.random() * (x1 - x0), y0 + rng.random() * (y1 - y0)
+        ang = rng.uniform(0, 2 * np.pi)
+        L = rng.uniform(0.06, 0.2)
+        w = rng.uniform(w0, w1)
+        pts = []
+        for k in range(8):
+            t = k / 7
+            ang += rng.normal(0, curv)
+            pts.append(((px + np.cos(ang) * L * t) * S, (py + np.sin(ang) * L * t) * S))
+        for k, (a, b) in enumerate(zip(pts, pts[1:])):
+            d.line([a, b], fill=255, width=max(1, int(w * S * (1.0 - 0.6 * k / 7))))
+    m = np.asarray(img, float) / 255
+    return np.clip(blur(m, 1.2) * 1.3, 0, 1)
+
+
+def scroll_ink():
+    """Rouleau suspendu (kakejiku) : montagnes au lavis, pins, sceau rouge, montage de soie."""
+    rng = np.random.default_rng(11)
+    col, fib = _paper_bg('#e9e0c8')
+    x, y = grid_uv()
+    for k, (base, amp, tone) in enumerate(((0.38, 0.10, 0.55), (0.55, 0.08, 0.38), (0.72, 0.06, 0.22))):
+        ridge = base - amp * np.abs(np.sin(x * (3 + k) * np.pi + k)) - 0.06 * (fbm(5, 40 + 10 * k, 0.5)[0][None, :] - 0.5)
+        mask = (y > ridge) * np.clip(1 - (y - ridge) * (3 + k), 0, 1)
+        mask = mask * (0.6 + 0.4 * fbm(5, 20, 0.6))
+        col = _paint(col, mask, _h('#1d1d1f'), tone)
+    col = _paint(col, _stroke_mask(rng, 50, 0.004, 0.01, curv=0.15, box=(0.18, 0.5, 0.4, 0.7)), _h('#202418'), 0.85)
+    col = _paint(col, _stroke_mask(rng, 6, 0.008, 0.014, curv=0.1, box=(0.8, 0.1, 0.86, 0.35)), _h('#141414'), 0.95)
+    seal = (np.abs(x - 0.84) < 0.035) & (np.abs(y - 0.46) < 0.035)
+    col = _paint(col, seal * 1.0, _h('#a3271f'), 0.9)
+    silk = fbm(4, 6, 0.5)
+    for (a, b) in ((0.0, 0.07), (0.93, 1.0)):
+        band = (y >= a) & (y <= b)
+        col = np.where(band[..., None], colorize(silk, _h('#2f4a46'), _h('#3f5f59')), col)
+    edge = (x < 0.03) | (x > 0.97)
+    col = np.where(edge[..., None], colorize(silk, _h('#2f4a46'), _h('#3f5f59')), col)
+    return col, fib * 0.2, 0.85 + 0 * fib
+
+
+def painting_waves():
+    """Peinture horizontale : grandes vagues stylisées, écume, mont lointain."""
+    rng = np.random.default_rng(5)
+    col, fib = _paper_bg('#efe6cf')
+    x, y = grid_uv()
+    col = _paint(col, (np.abs(x - 0.7) * 1.2 + (y - 0.55) * -1.6 < 0.1) * (y < 0.55) * 1.0, _h('#8a96a3'), 0.7)
+    for k in range(7):
+        ph = rng.uniform(0, 6)
+        yy = 0.45 + k * 0.08
+        crest = yy + 0.04 * np.sin(x * (6 + k) * np.pi + ph) + 0.02 * np.sin(x * 23 + ph)
+        band = (y > crest) & (y < crest + 0.09)
+        col = _paint(col, band * 1.0, _h('#1f3d6b') * (0.8 + 0.05 * k), 0.95)
+        foam = (np.abs(y - crest) < 0.008)
+        col = _paint(col, foam * 1.0, _h('#f4f1e8'), 1.0)
+    frame = (x < 0.025) | (x > 0.975) | (y < 0.04) | (y > 0.96)
+    col = np.where(frame[..., None], _h('#3a2a1e') / 255, col)
+    return col, fib * 0.2, 0.8 + 0 * fib
+
+
+def painting_gold():
+    """Paravent peint : fond de feuille d'or, nuages, pin et grues."""
+    rng = np.random.default_rng(8)
+    n = fbm(6, 30, 0.55)
+    col = colorize(n, _h('#b8913c'), _h('#e0c36e'))
+    x, y = grid_uv()
+    clouds = (np.sin(x * 9 + np.sin(y * 7)) * 0.5 + 0.5) * (np.abs(y - 0.25) < 0.08)
+    col = _paint(col, clouds, _h('#f2e2a6'), 0.7)
+    trunk = _stroke_mask(rng, 60, 0.01, 0.03, curv=0.15, box=(0.15, 0.4, 0.35, 0.95))
+    col = _paint(col, trunk, _h('#3b2a1c'), 1.0)
+    needles = _stroke_mask(rng, 400, 0.004, 0.01, curv=0.6, box=(0.05, 0.3, 0.55, 0.6))
+    col = _paint(col, needles, _h('#2d4a2a'), 0.95)
+    for (cx, cy) in ((0.7, 0.45), (0.8, 0.6)):
+        body = ((x - cx) ** 2 / 0.003 + (y - cy) ** 2 / 0.0012) < 1
+        col = _paint(col, body * 1.0, _h('#f5f2ea'), 1.0)
+        col = _paint(col, (((x - cx - 0.05) ** 2 + (y - cy + 0.03) ** 2) < 0.0001) * 1.0, _h('#b8241c'), 1.0)
+    for k in range(1, 6):
+        col = np.where((np.abs(x - k / 6) < 0.003)[..., None], col * 0.6, col)
+    return col, n * 0.3, 0.45 + 0.2 * n
+
+
+def calligraphy():
+    """Calligraphie au pinceau (traits abstraits) sur papier, sceau rouge."""
+    rng = np.random.default_rng(21)
+    col, fib = _paper_bg('#ede5d0')
+    for (cy) in (0.22, 0.48, 0.74):
+        col = _paint(col, _stroke_mask(rng, 4, 0.03, 0.06, curv=0.25, box=(0.3, cy - 0.1, 0.7, cy + 0.08)), _h('#111111'), 0.95)
+    x, y = grid_uv()
+    seal = (np.abs(x - 0.72) < 0.04) & (np.abs(y - 0.9) < 0.03)
+    col = _paint(col, seal * 1.0, _h('#a3271f'), 0.9)
+    return col, fib * 0.2, 0.85 + 0 * fib
+
+
+def noren():
+    """Rideau d'entrée (noren) indigo à blason blanc."""
+    x, y = grid_uv()
+    n = fbm(5, 4, 0.6)
+    col = colorize(n, _h('#1e2c4a'), _h('#2a3c63'))
+    r = np.sqrt((x - 0.5) ** 2 + (y - 0.45) ** 2)
+    crest = (np.abs(r - 0.16) < 0.025) | ((r < 0.09) & (np.abs(x - 0.5) > 0.02))
+    col = _paint(col, crest * 1.0, _h('#ece6d6'), 1.0)
+    weave = (np.sin(x * S * 0.8) * np.sin(y * S * 0.8)) * 0.5 + 0.5
+    return col, weave * 0.3 + n * 0.2, 0.9 + 0 * n
+
+
+def signboard():
+    """Enseigne en bois (kanban) : bois clair, grands traits peints."""
+    rng = np.random.default_rng(31)
+    col, h, r = wood(_h('#a88a62'), _h('#6b5338'), weather=0.3)
+    col = _paint(col, _stroke_mask(rng, 6, 0.04, 0.07, curv=0.2, box=(0.3, 0.15, 0.7, 0.75)), _h('#17120e'), 0.95)
+    x, y = grid_uv()
+    frame = (x < 0.04) | (x > 0.96) | (y < 0.06) | (y > 0.94)
+    col = np.where(frame[..., None], col * 0.55, col)
+    return col, h, r
+
+
+def cloth_white():
+    n = fbm(5, 4, 0.6)
+    return colorize(n, _h('#d8d2c4'), _h('#f0ebe0')), n * 0.3, 0.9 + 0 * n
+
+
+def leaves():
+    """Feuillage (buis, pins taillés) : petites feuilles serrées."""
+    cid, d1, d2 = voronoi_cells(900, seed=4)
+    t = np.clip((d2 - d1) * 40, 0, 1)
+    n = fbm(5, 20, 0.6)
+    col = colorize(n * 0.6 + t * 0.4, _h('#24391f'), _h('#5d7d3a'))
+    return col, t * 0.7 + n * 0.3, 0.75 + 0.1 * n
+
+
+def bamboo():
+    x, y = grid_uv()
+    n = fbm(5, 30, 0.5, aniso=(0.1, 3.0))
+    col = colorize(n, _h('#8a9a4e'), _h('#b8b46a'))
+    node = (np.abs((y * 3) % 1 - 0.5) < 0.012)
+    col = np.where(node[..., None], col * 0.7, col)
+    return col, n * 0.5 + node * 0.5, 0.5 + 0.2 * n
+
+
 MATERIALS = {
     # nom : (fonction, taille de répétition en mètres)
     'Wood_Dark':       (lambda: wood(hex2('#73523a'), hex2('#3a281b'), weather=0.25), 2.0),
@@ -335,6 +493,15 @@ MATERIALS = {
     'Bark':            (bark, 2.0),
     'Canvas':          (canvas, 2.0),
     'Roof_Slate_Pan':  (lambda: roof_pan(roof_slate), 4.0),
+    'Scroll_Ink':      (scroll_ink, 1.0),
+    'Painting_Waves':  (painting_waves, 1.0),
+    'Painting_Gold':   (painting_gold, 1.0),
+    'Calligraphy':     (calligraphy, 1.0),
+    'Noren':           (noren, 1.0),
+    'Signboard':       (signboard, 1.0),
+    'Cloth_White':     (cloth_white, 1.0),
+    'Leaves':          (leaves, 1.0),
+    'Bamboo':          (bamboo, 1.0),
 }
 
 NORMAL_STRENGTH = {'Plaster': 4, 'Paper': 2, 'Blackboard': 1, 'Chalk': 2}

@@ -2,7 +2,7 @@
 
 Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensions en mètres (X nord-sud × Y est-ouest × Z hauteur), pivot au centre de l'emprise au niveau du sol. « Fermé » et « posé » : résultat du contrôle automatique (chaque pièce est un solide fermé ; chaque pièce touche le sol ou une autre pièce qui le touche).
 
-**69 modèles.**
+**94 modèles.**
 
 ## Village
 
@@ -71,6 +71,7 @@ Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensio
 | `SM_School_EnclosureWall_8m` | Mur d'enceinte 8 m : soubassement pierre  crépi  chaperon de tuiles (h 3 6 m) | 1.63 × 8.26 × 3.89 | 9 676 | 4 | ✅ | [voir](previews/SM_School_EnclosureWall_8m_3q.jpg) |
 | `SM_School_RetainingWall_8m` | Mur de soutènement en blocs (ishigaki) 8 m × 4 m  léger fruit | 1.9 × 8 × 4 | 6 040 | 1 | ✅ | [voir](previews/SM_School_RetainingWall_8m_3q.jpg) |
 | `SM_School_CoveredWalkway_8m` | Galerie couverte (kairō) 8 m : plancher surélevé  poteaux  toit tuilé | 5.12 × 8.6 × 4.92 | 11 760 | 3 | ✅ | [voir](previews/SM_School_CoveredWalkway_8m_3q.jpg) |
+| `SM_Fence_Bamboo_4m` | Clôture de bambou (yotsume-gaki)  4 m × 1 6 m | 0.11 × 4.09 × 1.65 | 740 | 1 | ✅ | [voir](previews/SM_Fence_Bamboo_4m_3q.jpg) |
 
 ## Objets
 
@@ -97,4 +98,28 @@ Généré par `art/blender/make_catalogue.py` depuis `art/report.json`. Dimensio
 | `SM_Prop_NoticeBoard` | Panneau d'affichage à auvent | 0.86 × 2.56 × 2.96 | 540 | 3 | ✅ | [voir](previews/SM_Prop_NoticeBoard_3q.jpg) |
 | `SM_Prop_FoldingScreen` | Paravent à 3 panneaux | 0.23 × 1.7 × 1.68 | 432 | 0 | ✅ | [voir](previews/SM_Prop_FoldingScreen_3q.jpg) |
 | `SM_Prop_LabTable` | Table de laboratoire avec bocaux | 1.3 × 4.1 × 1.22 | 580 | 1 | ✅ | [voir](previews/SM_Prop_LabTable_3q.jpg) |
+| `SM_Prop_Cart` | Charrette à bras (2 roues) chargée de sacs de riz | 3.32 × 1.56 × 1.17 | 2 800 | 1 | ✅ | [voir](previews/SM_Prop_Cart_3q.jpg) |
+| `SM_Prop_Laundry_4m` | Étendoir à linge 4 m : perches  draps et kimonos | 0.5 × 4.5 × 2.1 | 328 | 2 | ✅ | [voir](previews/SM_Prop_Laundry_4m_3q.jpg) |
+| `SM_Prop_SignStand` | Enseigne posée en A (kanban) devant une boutique | 0.5 × 0.66 × 1.13 | 48 | 1 | ✅ | [voir](previews/SM_Prop_SignStand_3q.jpg) |
+| `SM_Prop_SignPost` | Enseigne verticale sur poteau (3 m) | 0.6 × 1 × 3 | 104 | 1 | ✅ | [voir](previews/SM_Prop_SignPost_3q.jpg) |
+| `SM_Prop_Noren` | Rideau d'entrée (noren) 1 8 m  3 pans ; pivot = tringle (à poser sous un linteau) | 0.04 × 1.96 × 0.92 | 68 | 0 | ✅ | [voir](previews/SM_Prop_Noren_3q.jpg) |
+| `SM_Prop_PlantPine` | Pin taillé en pot | 0.98 × 0.77 × 1.78 | 648 | 1 | ✅ | [voir](previews/SM_Prop_PlantPine_3q.jpg) |
+| `SM_Prop_PlantBall` | Buis boule en pot | 0.84 × 0.84 × 1.29 | 352 | 1 | ✅ | [voir](previews/SM_Prop_PlantBall_3q.jpg) |
+| `SM_Prop_PlantBamboo` | Bambous en pot (~2 m) | 0.83 × 0.7 × 2.27 | 1 240 | 1 | ✅ | [voir](previews/SM_Prop_PlantBamboo_3q.jpg) |
+| `SM_Prop_Well` | Puits : margelle de pierre  toit  poulie  seaux | 2.39 × 2.76 × 3.36 | 2 152 | 3 | ✅ | [voir](previews/SM_Prop_Well_3q.jpg) |
+| `SM_Prop_LanternString_6m` | Guirlande de 6 lanternes rouges entre deux poteaux (6 m  h 3 m) | 0.4 × 6.4 × 3.15 | 1 952 | 2 | ✅ | [voir](previews/SM_Prop_LanternString_6m_3q.jpg) |
+| `SM_Prop_LanternPost` | Poteau de bois avec lanterne en papier (2 4 m) | 0.9 × 0.4 × 2.4 | 348 | 1 | ✅ | [voir](previews/SM_Prop_LanternPost_3q.jpg) |
+| `SM_Prop_Jizo` | Statue de Jizō au bavoir rouge | 0.75 × 0.6 × 1.22 | 496 | 1 | ✅ | [voir](previews/SM_Prop_Jizo_3q.jpg) |
+| `SM_Prop_Guardian` | Gardien de pierre (komainu) sur socle  à poser par paire (miroir) | 1.05 × 0.8 × 1.79 | 816 | 1 | ✅ | [voir](previews/SM_Prop_Guardian_3q.jpg) |
+| `SM_Prop_OfferingBox` | Tronc à offrandes avec grelot et corde de prière | 0.94 × 1.54 × 2.62 | 444 | 1 | ✅ | [voir](previews/SM_Prop_OfferingBox_3q.jpg) |
+| `SM_Prop_SakeBarrels` | Mur de tonneaux de saké offerts (3 rangs  4 m) | 0.8 × 4 × 2.16 | 3 084 | 1 | ✅ | [voir](previews/SM_Prop_SakeBarrels_3q.jpg) |
+| `SM_Prop_Basin` | Bassin d'ablutions (chōzubachi) avec déversoir de bambou et louches | 1.12 × 1.8 × 1 | 256 | 1 | ✅ | [voir](previews/SM_Prop_Basin_3q.jpg) |
+| `SM_Prop_EmaRack` | Présentoir à plaquettes votives (ema)  2 m | 0.83 × 2.76 × 2.58 | 1 448 | 3 | ✅ | [voir](previews/SM_Prop_EmaRack_3q.jpg) |
+| `SM_Prop_Woodpile` | Tas de bûches (2 m) | 0.8 × 2.1 × 1.01 | 1 228 | 1 | ✅ | [voir](previews/SM_Prop_Woodpile_3q.jpg) |
+| `SM_Prop_Wagasa` | Ombrelle de papier rouge sur pied (2 5 m) | 2.4 × 2.4 × 2.5 | 476 | 1 | ✅ | [voir](previews/SM_Prop_Wagasa_3q.jpg) |
+| `SM_Prop_Signpost` | Poteau indicateur à trois flèches | 1.46 × 1.4 × 2.3 | 48 | 1 | ✅ | [voir](previews/SM_Prop_Signpost_3q.jpg) |
+| `SM_Prop_StoneBench` | Banc de pierre 1 8 m | 0.5 × 1.8 × 0.48 | 132 | 1 | ✅ | [voir](previews/SM_Prop_StoneBench_3q.jpg) |
+| `SM_Prop_Planter` | Jardinière en bois garnie d'arbustes  1 6 m | 0.6 × 1.62 × 0.82 | 356 | 1 | ✅ | [voir](previews/SM_Prop_Planter_3q.jpg) |
+| `SM_Prop_RiceSacks` | Sacs de riz en paille et caisses empilés | 0.62 × 1.88 × 0.75 | 496 | 1 | ✅ | [voir](previews/SM_Prop_RiceSacks_3q.jpg) |
+| `SM_Prop_Hokora` | Petit oratoire de bord de chemin avec offrandes | 1.26 × 1.26 × 2.11 | 1 116 | 3 | ✅ | [voir](previews/SM_Prop_Hokora_3q.jpg) |
 
