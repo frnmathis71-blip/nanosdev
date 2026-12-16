@@ -12,6 +12,7 @@ Direction artistique unifiée : **3D stylisée semi-réaliste (AAA Manga / JRPG)
 
 ## Structure du dépôt
 
+- [`docs/MOVEMENT_SPEC.md`](./docs/MOVEMENT_SPEC.md) — Cahier des charges complet des **déplacements joueur & animations** (UE5 + nanos world, caméra TPS/Lock-On, double jauge Endurance/Énergie Occulte, parkour JJK, course sur l'eau et architecture Lua Client/Serveur).
 - [`map/CLAUDE_PROMPT.md`](./map/CLAUDE_PROMPT.md) — Prompt prêt à copier-coller pour confier la création de la map complète à Claude dans UE5.
 - [`map/MAP_SPEC.md`](./map/MAP_SPEC.md) — Spécification complète du **Village Naruto** (coordonnées UE5, zones, splines d'eau, matériaux, éclairage).
 - [`map/references/`](./map/references/) — **6 vues 3D** du village (couverture 360° + Top-Down).
