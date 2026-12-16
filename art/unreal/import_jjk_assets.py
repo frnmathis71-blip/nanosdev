@@ -102,7 +102,7 @@ def master_material():
 
 
 def material_instances(master):
-    names = sorted({os.path.basename(p)[2:-6] for p in glob.glob(os.path.join(ART, 'textures', 'T_*_BC.png'))})
+    names = sorted({os.path.basename(p)[2:-len('_BC.png')] for p in glob.glob(os.path.join(ART, 'textures', 'T_*_BC.png'))})
     out = {}
     for n in names:
         path = f'{ROOT}/Materials/MI_{n}'
@@ -208,6 +208,30 @@ def import_meshes(mis):
         unreal.log(f'[JJK] {name} importé dans {dest}')
 
 
+OBSOLETE = ['school/SM_School_GrandHall', 'school/SM_School_GrandHall_Furniture', 'school/SM_School_Underground',
+            'school/SM_School_Dormitory', 'school/SM_School_Dormitory_Furniture', 'school/SM_School_Dojo_Indoor',
+            'school/SM_School_CursedArmory']
+
+
+def remove_obsolete():
+    """Supprime les modèles remplacés lors des versions précédentes (s'ils ne sont plus utilisés dans une map)."""
+    for rel in OBSOLETE:
+        path = f'{ROOT}/Meshes/{rel}'
+        if not eal.does_asset_exist(path):
+            continue
+        refs = [r for r in eal.find_package_referencers_for_asset(path, False) if not str(r).startswith(ROOT + '/Materials')]
+        if refs:
+            unreal.log_warning(f'[JJK] {path} est obsolète mais encore utilisé par {refs} : à remplacer puis supprimer')
+            continue
+        eal.delete_asset(path)
+        unreal.log(f'[JJK] supprimé (obsolète) : {path}')
+    # anciennes instances au nom erroné (MI_Wood_Dark_ ...) créées par la version précédente du script
+    for a in eal.list_assets(ROOT + '/Materials', recursive=False):
+        n = a.split('/')[-1].split('.')[0]
+        if n.startswith('MI_') and n.endswith('_') and not eal.find_package_referencers_for_asset(a.split('.')[0], False):
+            eal.delete_asset(a.split('.')[0])
+
+
 def main():
     with unreal.ScopedSlowTask(4, 'Import JJK (village + école)') as task:
         task.make_dialog(True)
@@ -219,6 +243,7 @@ def main():
         mis = material_instances(master)
         task.enter_progress_frame(1, 'Modèles FBX')
         import_meshes(mis)
+        remove_obsolete()
 
 
 main()
