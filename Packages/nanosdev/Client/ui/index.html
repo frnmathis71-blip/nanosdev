@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nanosdev HUD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Bas gauche : identité, vie, énergie occulte (toujours visible) -->
+<section id="status" class="anchor anchor--bottom-left" aria-label="État du personnage">
+	<div class="status__id">
+		<span id="player-name" class="status__name">Exorciste</span>
+		<span id="player-grade" class="status__grade">Grade 4</span>
+	</div>
+
+	<div class="bar bar--health" role="meter" aria-label="Vie" aria-valuemin="0" id="health">
+		<div class="bar__trail"></div>
+		<div class="bar__fill"></div>
+		<span class="bar__value">100 / 100</span>
+	</div>
+
+	<div class="bar bar--energy" role="meter" aria-label="Énergie occulte" aria-valuemin="0" id="energy">
+		<div class="bar__fill"></div>
+		<span class="bar__label">ÉNERGIE OCCULTE</span>
+		<span class="bar__value">100 %</span>
+	</div>
+
+	<div class="bar bar--stamina" role="meter" aria-label="Endurance" aria-valuemin="0" id="stamina">
+		<div class="bar__fill"></div>
+		<span class="bar__value" hidden></span>
+	</div>
+</section>
+
+<!-- Bas centre : barre de sorts (J5). Cachée tant que le mode combat n'existe pas. -->
+<section id="spellbar" class="anchor anchor--bottom-center" aria-label="Barre de sorts" hidden>
+	<div class="spell" data-key="1"></div>
+	<div class="spell" data-key="2"></div>
+	<div class="spell" data-key="3"></div>
+	<div class="spell" data-key="4"></div>
+	<div class="spell" data-key="5"></div>
+</section>
+
+<!-- Milieu droite : barre d'items (J4). Cachée tant que l'inventaire n'existe pas. -->
+<section id="itembar" class="anchor anchor--middle-right" aria-label="Barre d'items" hidden>
+	<div class="item item--side"></div>
+	<div class="item item--current"></div>
+	<div class="item item--side"></div>
+</section>
+
+<!-- Milieu gauche : emplacement réservé à la chatbox (étape 4) -->
+<section id="chat" class="anchor anchor--middle-left" aria-label="Chat" hidden></section>
+
+<script src="hud.js"></script>
+</body>
+</html>
