@@ -70,7 +70,8 @@ end)
 local regen_per_tick = NANOSDEV.ENERGY_REGEN_PER_SECOND * NANOSDEV.ENERGY_TICK_MS / 1000
 Timer.SetInterval(function()
 	for player, value in pairs(energy) do
-		if player:IsValid() and value < NANOSDEV.ENERGY_MAX then
+		-- Pas de recharge passive pendant la canalisation (gérée par le module de déplacement)
+		if player:IsValid() and value < NANOSDEV.ENERGY_MAX and not player:GetValue("CEChanneling") then
 			energy[player] = clamp(value + regen_per_tick)
 			send(player)
 		end

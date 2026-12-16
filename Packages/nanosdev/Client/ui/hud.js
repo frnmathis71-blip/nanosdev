@@ -6,6 +6,8 @@
 	  "HUD:SetPlayer"  (name, grade)       nom et grade affichés en bas à gauche
 	  "HUD:SetHealth"  (current, max)      barre de vie
 	  "HUD:SetEnergy"  (current, max)      barre d'énergie occulte
+	  "HUD:SetStamina" (current, max)      fine barre d'endurance
+	  "HUD:SetChanneling" (active)         illumine la barre d'énergie pendant la canalisation
 	  "HUD:SetVisible" (visible)           cache ou montre tout le HUD
 
 	Ouverte dans un navigateur (hors nanos world), la page passe en mode démo
@@ -63,6 +65,7 @@
 
 	var health = new Bar('health', function (c, m) { return Math.round(c) + ' / ' + Math.round(m); });
 	var energy = new Bar('energy', function (c, m, r) { return Math.round(r * 100) + ' %'; });
+	var stamina = new Bar('stamina', function (c, m, r) { return Math.round(r * 100) + ' %'; });
 
 	var nameEl = document.getElementById('player-name');
 	var gradeEl = document.getElementById('player-grade');
@@ -82,6 +85,13 @@
 			var r = energy.set(current, max);
 			energy.el.classList.toggle('is-empty', r <= 0);
 		},
+		setStamina: function (current, max) {
+			var r = stamina.set(current, max);
+			stamina.el.classList.toggle('is-full', r >= 1);
+		},
+		setChanneling: function (active) {
+			energy.el.classList.toggle('is-channeling', !!active);
+		},
 		setVisible: function (visible) {
 			document.body.style.visibility = visible ? 'visible' : 'hidden';
 		}
@@ -95,6 +105,8 @@
 		Events.Subscribe('HUD:SetPlayer', HUD.setPlayer);
 		Events.Subscribe('HUD:SetHealth', HUD.setHealth);
 		Events.Subscribe('HUD:SetEnergy', HUD.setEnergy);
+		Events.Subscribe('HUD:SetStamina', HUD.setStamina);
+		Events.Subscribe('HUD:SetChanneling', HUD.setChanneling);
 		Events.Subscribe('HUD:SetVisible', HUD.setVisible);
 		return;
 	}
@@ -106,12 +118,14 @@
 	HUD.setPlayer('Ren Takeda', 'Grade 3');
 	HUD.setHealth(state.hp, state.hpMax);
 	HUD.setEnergy(state.en, state.enMax);
+	HUD.setStamina(70, 100);
 
 	var actions = [
 		['Coup −120', function () { state.hp = Math.max(0, state.hp - 120); HUD.setHealth(state.hp, state.hpMax); }],
 		['Soin', function () { state.hp = state.hpMax; HUD.setHealth(state.hp, state.hpMax); }],
 		['Technique −20', function () { state.en = Math.max(0, state.en - 20); HUD.setEnergy(state.en, state.enMax); }],
 		['Énergie 100', function () { state.en = state.enMax; HUD.setEnergy(state.en, state.enMax); }],
+		['Canalisation', function () { HUD.setChanneling(!energy.el.classList.contains('is-channeling')); }],
 		['Sorts / items', function () {
 			document.getElementById('spellbar').hidden = !document.getElementById('spellbar').hidden;
 			document.getElementById('itembar').hidden = !document.getElementById('itembar').hidden;

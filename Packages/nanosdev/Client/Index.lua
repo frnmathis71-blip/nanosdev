@@ -45,6 +45,15 @@ Events.SubscribeRemote("NANOSDEV:Energy", function(value, max)
 	hud_call("HUD:SetEnergy", value, max)
 end)
 
+-- ---------- Endurance et canalisation : appelées par le module de déplacement ----------
+function HUD_SetStamina(current, max)
+	hud_call("HUD:SetStamina", current, max)
+end
+
+function HUD_SetChanneling(active)
+	hud_call("HUD:SetChanneling", active and true or false)
+end
+
 -- ---------- Page prête : valeurs de départ ----------
 HUD:Subscribe("Ready", function()
 	hud_ready = true
