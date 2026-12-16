@@ -1,0 +1,21 @@
+# Package game-mode principal du serveur nanosdev (univers Jujutsu Kaisen).
+# Doc : https://docs.nanos.world/docs/core-concepts/packages/packages-guide
+
+[meta]
+    title = "nanosdev"
+    author = "Mathis"
+    version = "0.1.0"
+
+[game_mode]
+    # true : le game-mode n'exige pas de package map (on utilise la map du Config.toml)
+    force_no_map_package = false
+    # nettoie les entités créées par ce package quand il est déchargé
+    auto_cleanup = true
+    load_level_entities = false
+    # À aligner sur la version de nanos world installée (le serveur l'indique au démarrage s'il ne correspond pas)
+    compatibility_version = "1.25"
+    packages_requirements = []
+    assets_requirements = []
+    compatible_maps = []
+
+[custom_settings]

@@ -1,0 +1,121 @@
+/*
+	nanosdev HUD, direction « Énergie occulte » (maquette B2).
+	Toutes les tailles sont pensées pour un écran de 1280×720 ;
+	hud.js calcule --k pour agrandir le HUD en 1920×1080 et plus.
+*/
+:root {
+	--k: 1;
+	--violet: #8b7bff;
+	--violet-soft: rgba(185, 173, 255, .28);
+	--glass: rgba(12, 10, 24, .62);
+	--health: #ff5a6e;
+	--text: #ffffff;
+	--muted: #c9c3e6;
+	--font: 'Inter', 'Segoe UI', system-ui, sans-serif;
+	--font-title: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+	margin: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: transparent;
+	font-family: var(--font);
+	color: var(--text);
+	user-select: none;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- Ancrages : chaque bloc grandit depuis son coin ---------- */
+.anchor { position: fixed; }
+.anchor--bottom-left   { left: 36px;  bottom: 28px; transform: scale(var(--k)); transform-origin: left bottom; }
+.anchor--bottom-center { left: 50%;   bottom: 34px; transform: translateX(-50%) scale(var(--k)); transform-origin: center bottom; }
+.anchor--middle-right  { right: 28px; top: 50%;     transform: translateY(-50%) scale(var(--k)); transform-origin: right center; }
+.anchor--middle-left   { left: 36px;  top: 28%;     transform: scale(var(--k)); transform-origin: left top; }
+
+/* ---------- Identité + barres ---------- */
+#status { width: 320px; display: flex; flex-direction: column; gap: 8px; }
+
+.status__id { display: flex; align-items: baseline; gap: 10px; padding-left: 2px; }
+.status__name {
+	font-family: var(--font-title); font-weight: 700; font-size: 17px;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
+	max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.status__grade {
+	font-size: 12px; font-weight: 600; color: #e9e5ff;
+	background: rgba(12, 10, 24, .6); border: 1px solid rgba(185, 173, 255, .35);
+	border-radius: 999px; padding: 1px 8px; white-space: nowrap;
+}
+
+.bar {
+	position: relative; overflow: hidden;
+	background: var(--glass);
+	border: 1px solid rgba(255, 255, 255, .12);
+}
+.bar__fill, .bar__trail { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; }
+.bar__fill  { transition: width .18s ease-out; }
+.bar__trail { background: rgba(255, 255, 255, .55); transition: width .5s ease-in .35s; }
+.bar__label, .bar__value {
+	position: absolute; top: 0; bottom: 0; display: flex; align-items: center;
+	font-size: 11px; font-weight: 600; letter-spacing: .04em;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
+}
+.bar__label { left: 10px; }
+.bar__value { right: 10px; font-variant-numeric: tabular-nums; }
+
+.bar--health { height: 18px; border-radius: 9px; }
+.bar--health .bar__fill { background: var(--health); box-shadow: 0 0 12px rgba(255, 90, 110, .7); }
+
+.bar--energy { height: 22px; border-radius: 11px; border-color: rgba(185, 173, 255, .25); }
+.bar--energy .bar__fill { background: var(--violet); box-shadow: 0 0 14px rgba(139, 123, 255, .9); }
+
+/* Vie basse : la barre pulse */
+.bar--health.is-low .bar__fill { animation: low-pulse 1s ease-in-out infinite; }
+@keyframes low-pulse { 50% { filter: brightness(1.5); } }
+
+/* Énergie vide : la barre devient terne */
+.bar--energy.is-empty { border-color: rgba(255, 90, 110, .6); }
+
+/* ---------- Barre de sorts (J5) ---------- */
+#spellbar { display: flex; gap: 14px; align-items: flex-end; }
+.spell {
+	position: relative; width: 62px; height: 62px; border-radius: 50%;
+	background: rgba(12, 10, 24, .6); border: 1px solid rgba(185, 173, 255, .35);
+}
+.spell::after {
+	content: attr(data-key);
+	position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%);
+	font-size: 11px; font-weight: 700; color: #e9e5ff;
+	background: rgba(12, 10, 24, .85); border-radius: 6px; padding: 0 6px;
+}
+.spell.is-active { border: 2px solid var(--violet); box-shadow: 0 0 16px rgba(139, 123, 255, .7); }
+
+/* ---------- Barre d'items (J4) ---------- */
+#itembar { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.item { border-radius: 10px; background: rgba(12, 10, 24, .45); border: 1px solid rgba(185, 173, 255, .25); }
+.item--side { width: 40px; height: 40px; }
+.item--current {
+	width: 56px; height: 56px; border-radius: 14px;
+	background: rgba(12, 10, 24, .6); border-color: var(--violet);
+	box-shadow: 0 0 16px rgba(139, 123, 255, .6);
+}
+
+/* ---------- Mode démo (navigateur uniquement) ---------- */
+body.is-demo {
+	background: #1d2a22 radial-gradient(ellipse at 70% 30%, #4b6b4a 0%, #1d2a22 70%);
+}
+.demo-panel {
+	position: fixed; top: 16px; right: 16px; z-index: 10;
+	display: flex; flex-wrap: wrap; gap: 6px; max-width: 360px;
+	padding: 10px; border-radius: 10px;
+	background: rgba(0, 0, 0, .7); font: 12px var(--font);
+}
+.demo-panel button {
+	font: inherit; color: #fff; cursor: pointer;
+	background: #2c2850; border: 1px solid var(--violet); border-radius: 6px; padding: 5px 9px;
+}
